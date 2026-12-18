@@ -3,28 +3,42 @@
   "version": "0.1.0",
   "description": "Shared points-playground React components on Vercel UI SDK, themed by @pp/tokens",
   "type": "module",
-  "sideEffects": ["*.css"],
-  "files": ["dist", "registry.json"],
+  "sideEffects": [
+    "*.css"
+  ],
+  "files": [
+    "dist",
+    "registry.json"
+  ],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
-    ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
     "./styles.css": "./dist/styles.css",
     "./components.css": "./dist/components.css",
     "./registry.json": "./registry.json",
-    "./*": { "types": "./dist/*.d.ts", "default": "./dist/*.js" }
+    "./*": {
+      "types": "./dist/*.d.ts",
+      "default": "./dist/*.js"
+    }
   },
   "scripts": {
     "build": "rm -rf dist && vite build && tsc -p tsconfig.build.json && node ../../scripts/copy-css.mjs src dist"
   },
   "peerDependencies": {
+    "@pp/tokens": "^0.1.0",
     "react": ">=19",
     "react-dom": ">=19"
   },
   "dependencies": {
-    "@pp/tokens": "0.1.0",
     "@ui-sdk/core": "0.1.0-beta.25",
     "@ui-sdk/react": "0.1.0-beta.25",
     "lucide-react": "^1.94.0"
+  },
+  "devDependencies": {
+    "@pp/tokens": "0.1.0"
   }
 }

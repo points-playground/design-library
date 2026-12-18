@@ -133,14 +133,15 @@ function ThemeFoundations({ theme }: { theme: Theme }) {
   )
 }
 
-const INSTALL = `# The packages are private and not on the npm registry. Build tarballs here:
-cd design-library && npm ci && npm run pack:packages
-# packs/pp-tokens-0.1.0.tgz and packs/pp-ui-0.1.0.tgz
+const INSTALL = `# @pp/* are private and not on the npm registry. From the product repo:
+node ../design-library/scripts/sync-to-consumer.mjs .
+# writes vendor/design-library/pp-tokens.tgz, pp-ui.tgz and VERSION.json
 
-# Copy them into the product repo and install both, tokens first:
-mkdir -p vendor && cp ../design-library/packs/*.tgz vendor/
-npm install ./vendor/pp-tokens-0.1.0.tgz ./vendor/pp-ui-0.1.0.tgz react react-dom
-# @ui-sdk/core, @ui-sdk/react and lucide-react come along from the public registry`
+# package.json, once:
+"@pp/tokens": "file:./vendor/design-library/pp-tokens.tgz",
+"@pp/ui": "file:./vendor/design-library/pp-ui.tgz"
+
+npm install   # commit vendor/design-library and the lockfile`
 
 const GLOBAL_CSS = `/* app/globals.css, with Tailwind v4 already set up */
 @import "@ui-sdk/core/layer.css";
@@ -183,7 +184,7 @@ export function Foundations() {
         </h2>
         <ol className="flex flex-col gap-6">
           {[
-            ["Pack the private packages and install them", INSTALL],
+            ["Vendor the private packages and install them", INSTALL],
             ["Import the layer, tokens and components into the global stylesheet", GLOBAL_CSS],
             ["Choose the product's theme once and import components from the barrel", USAGE],
             ["Add a component and ship it to the Studio", NEW_COMPONENT],

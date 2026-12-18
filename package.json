@@ -17,7 +17,7 @@
     "registry:generate": "node scripts/generate-registry.mjs",
     "new:component": "node scripts/new-component.mjs",
     "check:visual": "node scripts/visual-check.mjs",
-    "pack:packages": "npm run build -w @pp/tokens && npm run build -w @pp/ui && mkdir -p packs && npm pack -w @pp/tokens -w @pp/ui --pack-destination packs"
+    "sync:consumer": "node scripts/sync-to-consumer.mjs"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.5",

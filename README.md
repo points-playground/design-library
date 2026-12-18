@@ -15,25 +15,28 @@ npm run typecheck
 npm test                   # vitest, including tests/anti-slop.test.ts
 npm run build              # tokens, ui, registry.json, Studio
 npm run check:visual -- <screenshot dir>   # Playwright pass over apps/studio/dist at 1440, 768 and 390 wide
-npm run pack:packages      # private tarballs in packs/ for product repos
+npm run sync:consumer -- <product dir>   # vendor private tarballs into a product repo
 npm run new:component -- RateBadge --category "Data and product patterns" --used-by park-slip-maps
 ```
 
 ## Using it in a product
 
-`@pp/ui` and `@pp/tokens` are private. They are not published to the npm registry, so `npm install @pp/ui` will 404. Install them from tarballs built in this repo:
+`@pp/ui` and `@pp/tokens` are private and not on the npm registry, so `npm install @pp/ui` will 404. Product repos vendor them as tarballs with stable names:
 
 ```sh
-# in design-library
-npm ci
-npm run pack:packages      # writes packs/pp-tokens-0.1.0.tgz and packs/pp-ui-0.1.0.tgz
-
-# in the product repo (for example opening-radar)
-mkdir -p vendor && cp ../design-library/packs/*.tgz vendor/
-npm install ./vendor/pp-tokens-0.1.0.tgz ./vendor/pp-ui-0.1.0.tgz react react-dom
+# from anywhere, pointing at the folder that holds the product's package.json
+node /home/einar/Development/design-library/scripts/sync-to-consumer.mjs ../opening-radar/web
+# writes vendor/design-library/pp-tokens.tgz, pp-ui.tgz and VERSION.json (sha, builtAt, componentsCount)
 ```
 
-Commit `vendor/*.tgz` so CI installs the same build. To upgrade, rerun `npm run pack:packages`, copy the new tarballs and reinstall. The public dependencies (`@ui-sdk/core`, `@ui-sdk/react`, `lucide-react`) come from the npm registry as usual. Both packages ship built ESM with `.d.ts` types, so TypeScript resolves `import { Button } from "@pp/ui"` with `moduleResolution` set to `bundler` or `node16`.
+The product's `package.json` points at them once:
+
+```json
+"@pp/tokens": "file:./vendor/design-library/pp-tokens.tgz",
+"@pp/ui": "file:./vendor/design-library/pp-ui.tgz"
+```
+
+Commit `vendor/design-library/` and the lockfile, so `npm ci` in CI or an isolated Docker build never asks the public registry for `@pp/*`. To upgrade, rerun the script and `npm install` (add `--install` to have the script do it). `@pp/ui` lists `@pp/tokens`, `react` and `react-dom` as peer dependencies; `@ui-sdk/core`, `@ui-sdk/react` and `lucide-react` come from the public registry. Both packages ship ESM with `.d.ts` types, so `import { Button } from "@pp/ui"` resolves with `moduleResolution` set to `bundler` or `node16`.
 
 Then wire up the CSS once, in the global stylesheet of an app that already uses Tailwind v4:
 
