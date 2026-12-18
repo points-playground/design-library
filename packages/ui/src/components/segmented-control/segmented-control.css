@@ -98,3 +98,24 @@
     background-color: #161719;
   }
 }
+
+@layer components {
+  .pp-segmented-item {
+    transition:
+      color 140ms ease,
+      background-color 140ms ease,
+      transform 60ms ease;
+  }
+  .pp-segmented-item:hover:not([data-disabled]):not([data-checked]):not([data-selected]):not([aria-checked="true"]) {
+    background-color: var(--pp-pressed);
+  }
+  .pp-segmented-item:active:not([data-disabled]) {
+    transform: translateY(1px);
+    color: var(--pp-ink);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pp-segmented-item:active:not([data-disabled]) {
+      transform: none;
+    }
+  }
+}

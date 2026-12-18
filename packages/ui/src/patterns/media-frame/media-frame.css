@@ -1,0 +1,51 @@
+@layer components {
+  .pp-media-frame {
+    position: relative;
+    display: block;
+    width: 100%;
+    margin: 0;
+    overflow: hidden;
+    border-radius: var(--pp-radius-lg);
+    background-color: var(--pp-muted);
+  }
+  .pp-media-frame[data-radius="md"] {
+    border-radius: var(--pp-radius);
+  }
+  .pp-media-frame[data-radius="none"] {
+    border-radius: 0;
+  }
+  .pp-media-frame-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .pp-media-frame-caption {
+    position: absolute;
+    inset-inline-start: 12px;
+    max-width: calc(100% - 24px);
+    box-sizing: border-box;
+    padding: 5px 9px;
+    border: 1px solid var(--pp-hairline);
+    border-radius: var(--pp-radius-sm);
+    background-color: var(--pp-surface);
+    color: var(--pp-ink);
+    font-size: 12.5px;
+    font-weight: 500;
+    line-height: 1.3;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .pp-media-frame-caption[data-placement="bottom-start"] {
+    bottom: 12px;
+  }
+  .pp-media-frame-caption[data-placement="top-start"] {
+    top: 12px;
+  }
+  .pp-media-frame-caption[data-mono] {
+    font-family: var(--pp-font-mono);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0;
+  }
+}

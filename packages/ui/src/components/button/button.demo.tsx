@@ -1,4 +1,5 @@
-import { ArrowRight } from "lucide-react"
+import { ArrowRight, Check } from "lucide-react"
+import { useEffect, useState } from "react"
 import { bool, str, type DemoMeta, type DemoProps } from "../../demo"
 import { Button, type ButtonSize, type ButtonVariant } from "./button"
 
@@ -25,23 +26,50 @@ export const meta: DemoMeta = {
     `<Button variant="${str(v, "variant", "primary")}" size="${str(v, "size", "md")}"${bool(v, "disabled") ? " disabled" : ""}>\n  ${str(v, "label")}\n</Button>`,
 }
 
+function pressLabel(count: number, disabled: boolean) {
+  if (disabled) return "Disabled, presses are ignored"
+  if (count === 0) return "Not pressed yet"
+  return count === 1 ? "Pressed once" : `Pressed ${count} times`
+}
+
 export function Demo({ values }: DemoProps) {
   const pending = bool(values, "pending")
+  const disabled = bool(values, "disabled")
+  const [count, setCount] = useState(0)
+  const [fresh, setFresh] = useState(false)
+
+  useEffect(() => {
+    if (!fresh) return
+    const timer = setTimeout(() => setFresh(false), 900)
+    return () => clearTimeout(timer)
+  }, [fresh, count])
+
+  const press = () => {
+    setCount((value) => value + 1)
+    setFresh(true)
+  }
+
   return (
-    <Button
-      variant={str(values, "variant", "primary") as ButtonVariant}
-      size={str(values, "size", "md") as ButtonSize}
-      disabled={bool(values, "disabled")}
-      focusableWhenDisabled
-      onClick={pending ? () => new Promise((resolve) => setTimeout(resolve, 1600)) : undefined}
-    >
-      {({ pending: busy }) => (
-        <>
-          <span>{busy ? "Working" : str(values, "label", "Start a free week")}</span>
-          {bool(values, "icon") && <ArrowRight aria-hidden="true" />}
-        </>
-      )}
-    </Button>
+    <div className="pp-demo-stack pp-button-demo">
+      <Button
+        variant={str(values, "variant", "primary") as ButtonVariant}
+        size={str(values, "size", "md") as ButtonSize}
+        disabled={disabled}
+        focusableWhenDisabled
+        onClick={pending ? () => new Promise<void>((resolve) => setTimeout(() => (press(), resolve()), 1600)) : press}
+      >
+        {({ pending: busy }) => (
+          <>
+            <span>{busy ? "Working" : str(values, "label", "Start a free week")}</span>
+            {bool(values, "icon") && <ArrowRight aria-hidden="true" />}
+          </>
+        )}
+      </Button>
+      <output className="pp-button-demo-readout" aria-live="polite" data-fresh={fresh ? "" : undefined}>
+        {fresh && <Check aria-hidden="true" strokeWidth={1.75} />}
+        {pressLabel(count, disabled)}
+      </output>
+    </div>
   )
 }
 

@@ -13,6 +13,7 @@ export interface TableItem {
 }
 
 export type SelectableTableValueChangeReason = "item-press" | "list-navigation" | "imperative"
+export type SelectableTableSelectionMode = "single" | "multiple"
 
 export interface SelectableTableOptions {
   items?: readonly TableItem[]
@@ -23,11 +24,19 @@ export interface SelectableTableOptions {
     value: string | null,
     details: ChangeDetails<SelectableTableValueChangeReason>,
   ) => void
+  selectionMode?: SelectableTableSelectionMode
+  values?: readonly string[]
+  defaultValues?: readonly string[]
+  onValuesChange?: (values: string[], details: ChangeDetails<SelectableTableValueChangeReason>) => void
+  disabledRows?: readonly string[]
 }
 
 export interface SelectableTableState {
   value: string | null
+  values: string[]
   selected: string[]
+  multiple: boolean
+  disabledRows: readonly string[]
   focused: string | null
   items: readonly TableItem[]
   columns: readonly string[]
@@ -53,13 +62,23 @@ export const selectableTable = definePrimitive({
     value: "string",
     defaultValue: "string",
     onValueChange: "callback",
+    selectionMode: "string",
+    values: "list",
+    defaultValues: "list",
+    onValuesChange: "callback",
+    disabledRows: "list",
   },
-  controlled: ["value"],
+  controlled: ["value", "values"],
   state: (options: SelectableTableOptions): SelectableTableState => {
     const value = options.value ?? options.defaultValue ?? null
+    const values = [...(options.values ?? options.defaultValues ?? [])]
+    const multiple = options.selectionMode === "multiple"
     return {
       value,
-      selected: value === null ? [] : [value],
+      values,
+      multiple,
+      disabledRows: options.disabledRows ?? [],
+      selected: multiple ? values : value === null ? [] : [value],
       focused: null,
       items: options.items ?? [],
       columns: options.columns ?? [],
@@ -67,6 +86,9 @@ export const selectableTable = definePrimitive({
   },
   sync: (options) => ({
     ...(options.value === undefined ? {} : { value: options.value }),
+    ...(options.values === undefined ? {} : { values: [...options.values] }),
+    ...(options.selectionMode === undefined ? {} : { multiple: options.selectionMode === "multiple" }),
+    ...(options.disabledRows === undefined ? {} : { disabledRows: options.disabledRows }),
     ...(options.items === undefined ? {} : { items: options.items }),
     ...(options.columns === undefined ? {} : { columns: options.columns }),
   }),
@@ -74,15 +96,17 @@ export const selectableTable = definePrimitive({
     const { store } = context
     const change = createChange(context)
 
-    let derivedFrom = store.get().value
+    let derivedFrom: unknown = store.get().multiple ? store.get().values : store.get().value
     context.onDestroy(
       store.subscribe(() => {
-        const { value } = store.get()
-        if (value === derivedFrom) return
-        derivedFrom = value
-        store.set({ selected: value === null ? [] : [value] })
+        const { value, values, multiple } = store.get()
+        const source = multiple ? values : value
+        if (source === derivedFrom) return
+        derivedFrom = source
+        store.set({ selected: multiple ? [...values] : value === null ? [] : [value] })
       }),
     )
+    const enabled = (row: string) => !store.get().disabledRows.includes(row)
 
     const roving = createRovingFocus<SelectableTableState, TableCellProps>(context, {
       slot: "cell",
@@ -118,9 +142,19 @@ export const selectableTable = definePrimitive({
       SelectableTableValueChangeReason
     >(context, {
       key: "selected",
-      set: (selected, details) => change("value", selected.at(-1) ?? null, details),
-      order: () => store.get().items.map((item) => item.value),
+      set: (selected, details) =>
+        store.get().multiple ? change("values", selected, details) : change("value", selected.at(-1) ?? null, details),
+      order: () => store.get().items.map((item) => item.value).filter(enabled),
+      multiple: () => store.get().multiple,
+      selectable: enabled,
     })
+
+    const press = (row: string, event: Event) => {
+      if (!enabled(row)) return
+      if (!store.get().multiple) return selection.choose(row, { reason: "item-press", event })
+      if ((event as MouseEvent).shiftKey) return selection.extend(row, { reason: "item-press", event, additive: true })
+      selection.toggle(row, { reason: "item-press", event })
+    }
 
     const recovery = createFocusRecovery<TableCellProps>({
       fallback: (lost) => {
@@ -141,18 +175,34 @@ export const selectableTable = definePrimitive({
       selection,
       recovery,
       items: () => store.get().items.map(({ value, label }) => ({ value, label })),
+      press,
+      enabled,
       select(row: string) {
         known(row)
-        selection.choose(row, { reason: "imperative" })
-        return store.get().value === row
+        if (!enabled(row)) return false
+        if (store.get().multiple) {
+          if (!selection.isSelected(row)) selection.toggle(row, { reason: "imperative" })
+        } else selection.choose(row, { reason: "imperative" })
+        return store.get().selected.includes(row)
+      },
+      toggleAll() {
+        if (!store.get().multiple) return false
+        const all = store.get().items.map((item) => item.value).filter(enabled)
+        const every = all.length > 0 && all.every((row) => store.get().selected.includes(row))
+        return change("values", every ? [] : all, { reason: "imperative" })
       },
       clear() {
-        return change("value", null, { reason: "imperative" })
+        return store.get().multiple ? change("values", [], { reason: "imperative" }) : change("value", null, { reason: "imperative" })
       },
       keydown(event: KeyboardEvent, el: HTMLElement, key: string) {
         if (event.key === "Enter" || event.key === " ") {
           event.preventDefault()
-          selection.choose(rowOf(key), { reason: "item-press", event })
+          press(rowOf(key), event)
+          return
+        }
+        if (store.get().multiple && (event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "a") {
+          event.preventDefault()
+          selection.toggleAll({ reason: "item-press", event })
           return
         }
         roving.keydown(event, el)
@@ -162,6 +212,7 @@ export const selectableTable = definePrimitive({
   slots: (slot) => ({
     root: slot({
       role: "grid",
+      attrs: (state) => ({ "aria-multiselectable": state.multiple ? "true" : undefined }),
       keys: { none: "Each cell handles the grid's arrow keys through roving focus." },
     }),
     caption: slot({}),
@@ -179,6 +230,8 @@ export const selectableTable = definePrimitive({
       attrs: (state, part) => ({
         "aria-selected": String(state.selected.includes(part.key)),
         "data-selected": state.selected.includes(part.key) ? "" : undefined,
+        "aria-disabled": state.disabledRows.includes(part.key) ? "true" : undefined,
+        "data-disabled": state.disabledRows.includes(part.key) ? "" : undefined,
       }),
     }),
     cell: slot<TableCellProps>({
@@ -190,7 +243,7 @@ export const selectableTable = definePrimitive({
       }),
       on: {
         click: (event, { api, props }) => {
-          api.selection.choose(props.row, { reason: "item-press", event })
+          api.press(props.row, event)
         },
         keydown: (event, { el, api, key }) => {
           if (el) api.keydown(event as KeyboardEvent, el, key)
@@ -209,7 +262,7 @@ export const selectableTable = definePrimitive({
     }),
   }),
   agent: {
-    actions: ["select", "clear"],
+    actions: ["select", "toggleAll", "clear"],
     closed: true,
     items: (api) => api.items(),
   },

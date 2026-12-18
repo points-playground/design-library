@@ -105,3 +105,75 @@
     cursor: progress;
   }
 }
+
+/* Held state: the button sinks a pixel and its fill deepens while the pointer is down. */
+@layer components {
+  .pp-button {
+    transition:
+      background-color 140ms ease,
+      border-color 140ms ease,
+      color 140ms ease,
+      box-shadow 140ms ease,
+      transform 60ms ease;
+  }
+  .pp-button:active:not([data-disabled]) {
+    transform: translateY(1px);
+  }
+  .pp-button[data-variant="primary"]:active:not([data-disabled]) {
+    background-color: var(--pp-accent-hover);
+    box-shadow: inset 0 2px 3px rgb(0 0 0 / 0.22);
+  }
+  .pp-button[data-variant="cta"]:active:not([data-disabled]) {
+    background-color: var(--pp-cta-hover);
+    box-shadow: inset 0 2px 3px rgb(0 0 0 / 0.22);
+  }
+  .pp-button[data-variant="secondary"]:active:not([data-disabled]) {
+    background-color: var(--pp-muted);
+    border-color: var(--pp-control-border-hover);
+    box-shadow: inset 0 1px 2px rgb(22 24 27 / 0.1);
+  }
+  .pp-button[data-variant="ghost"]:active:not([data-disabled]) {
+    background-color: var(--pp-pressed);
+    color: var(--pp-ink);
+  }
+  .pp-button[data-variant="inverse"]:active:not([data-disabled]) {
+    background-color: var(--pp-hairline);
+  }
+  .pp-button[data-variant="outline-inverse"]:active:not([data-disabled]) {
+    background-color: rgb(255 255 255 / 0.18);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pp-button:active:not([data-disabled]) {
+      transform: none;
+    }
+  }
+}
+
+@layer components {
+  .pp-button-demo {
+    align-items: center;
+  }
+  .pp-button-demo-readout {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 24px;
+    padding: 2px 10px;
+    border-radius: var(--pp-radius-pill);
+    font-size: 13px;
+    color: var(--pp-ink-3);
+    font-variant-numeric: tabular-nums;
+    transition:
+      background-color 200ms ease,
+      color 200ms ease;
+  }
+  .pp-button-demo-readout[data-fresh] {
+    background-color: var(--pp-positive-wash);
+    color: var(--pp-positive);
+    font-weight: 600;
+  }
+  .pp-button-demo-readout svg {
+    width: 14px;
+    height: 14px;
+  }
+}

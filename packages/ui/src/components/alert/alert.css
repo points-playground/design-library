@@ -1,0 +1,70 @@
+@layer components {
+  .pp-alert {
+    --pp-alert-tone: var(--pp-info);
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    box-sizing: border-box;
+    padding: 14px 16px;
+    border: 1px solid transparent;
+    border-radius: var(--pp-radius);
+    background-color: var(--pp-info-wash);
+    color: var(--pp-ink-2);
+    font-family: var(--pp-font-body);
+    font-size: 14px;
+    line-height: 20px;
+  }
+  .pp-alert[data-tone="positive"] {
+    --pp-alert-tone: var(--pp-positive);
+    background-color: var(--pp-positive-wash);
+  }
+  .pp-alert[data-tone="warning"] {
+    --pp-alert-tone: var(--pp-warning);
+    background-color: var(--pp-surface);
+    border-color: var(--pp-warning-border);
+  }
+  .pp-alert[data-tone="danger"] {
+    --pp-alert-tone: var(--pp-danger);
+    background-color: var(--pp-danger-wash);
+  }
+  .pp-alert-icon {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    margin-top: 1px;
+    color: var(--pp-alert-tone);
+  }
+  .pp-alert-main {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    flex: 1;
+    min-width: 0;
+  }
+  .pp-alert-title {
+    margin: 0;
+    color: var(--pp-alert-tone);
+    font-weight: var(--pp-weight-strong);
+    font-size: 14px;
+    line-height: 20px;
+  }
+  .pp-alert-body p {
+    margin: 0;
+  }
+  .pp-alert-action {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .pp-alert .pp-alert-dismiss {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    margin: -4px -8px -4px 0;
+    padding: 0;
+  }
+  .pp-alert-demo {
+    width: min(560px, 100%);
+  }
+}

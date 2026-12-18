@@ -1,0 +1,116 @@
+@layer components {
+  .pp-collapsible {
+    font-family: var(--pp-font-body);
+    color: var(--pp-ink);
+  }
+  .pp-collapsible[data-variant="bordered"] {
+    border: 1px solid var(--pp-hairline);
+    border-radius: var(--pp-radius);
+    background-color: var(--pp-surface);
+    overflow: hidden;
+  }
+  .pp-collapsible-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 0;
+    border-radius: var(--pp-radius-sm);
+    background-color: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 15px;
+    font-weight: var(--pp-weight-strong);
+    text-align: start;
+    cursor: pointer;
+    transition: background-color 120ms ease;
+  }
+  .pp-collapsible[data-variant="bordered"] > .pp-collapsible-trigger {
+    min-height: 48px;
+    padding-inline: 16px;
+    border-radius: 0;
+  }
+  .pp-collapsible-label {
+    min-width: 0;
+  }
+  .pp-collapsible-trigger svg {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    color: var(--pp-ink-3);
+    transition: rotate 160ms ease;
+  }
+  .pp-collapsible-trigger[data-open] svg {
+    rotate: 180deg;
+  }
+  .pp-collapsible-trigger:hover:not([data-disabled]) {
+    background-color: var(--pp-muted);
+  }
+  .pp-collapsible-trigger:hover:not([data-disabled]) svg {
+    color: var(--pp-ink-2);
+  }
+  .pp-collapsible-trigger:active:not([data-disabled]) {
+    background-color: var(--pp-muted);
+    box-shadow: inset 0 0 0 100vmax var(--pp-pressed);
+  }
+  .pp-collapsible-trigger:focus-visible {
+    outline: 2px solid var(--pp-focus);
+    outline-offset: 2px;
+  }
+  .pp-collapsible[data-variant="bordered"] > .pp-collapsible-trigger:focus-visible {
+    outline-offset: -2px;
+  }
+  .pp-collapsible-trigger[data-disabled] {
+    color: var(--pp-ink-3);
+    cursor: not-allowed;
+  }
+  .pp-collapsible-panel {
+    height: var(--collapsible-panel-height);
+    overflow: hidden;
+    transition: height 200ms ease;
+  }
+  .pp-collapsible-panel[data-starting-style],
+  .pp-collapsible-panel[data-ending-style] {
+    height: 0;
+  }
+  .pp-collapsible-content {
+    padding: 4px 12px 14px;
+    color: var(--pp-ink-2);
+    font-size: 14px;
+    line-height: 21px;
+  }
+  .pp-collapsible[data-variant="bordered"] .pp-collapsible-content {
+    padding: 12px 16px 16px;
+    border-top: 1px solid var(--pp-hairline-soft);
+  }
+  .pp-collapsible-content p {
+    margin: 0;
+  }
+  .pp-collapsible-demo {
+    width: min(520px, 100%);
+  }
+  .pp-collapsible-demo-rows {
+    margin: 0;
+  }
+  .pp-collapsible-demo-rows > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 6px 0;
+  }
+  .pp-collapsible-demo-rows dd {
+    margin: 0;
+    color: var(--pp-ink);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pp-collapsible-panel,
+    .pp-collapsible-trigger,
+    .pp-collapsible-trigger svg {
+      transition: none;
+    }
+  }
+}

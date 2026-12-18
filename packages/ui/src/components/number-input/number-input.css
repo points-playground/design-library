@@ -58,3 +58,20 @@
     background-color: var(--pp-muted);
   }
 }
+
+@layer components {
+  .pp-number-input-group:hover:not(:focus-within) {
+    border-color: var(--pp-control-border-hover);
+    box-shadow: inset 0 0 0 1px var(--pp-control-border-hover);
+  }
+  .pp-number-input-step:active:not([data-disabled]) {
+    background-color: var(--pp-hairline);
+    color: var(--pp-ink);
+  }
+}
+
+@layer components {
+  .pp-number-input[data-block] .pp-number-input-group {
+    max-width: none;
+  }
+}

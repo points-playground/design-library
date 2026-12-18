@@ -135,3 +135,16 @@ test("an agent can read and change the filters", async () => {
   expect(cleared.ok, cleared.error?.message).toBe(true)
   expect(chip("Track loaders")).toHaveAttribute("aria-pressed", "false")
 })
+
+test("a visible label names the group and trailing controls share the row", () => {
+  render(
+    <FilterBar
+      label="Metro"
+      facets={facets}
+      trailing={<button type="button">Sort by spread</button>}
+    />,
+  )
+  expect(screen.getByRole("group", { name: "Metro" })).toBeInTheDocument()
+  expect(screen.getByText("Metro")).toBeVisible()
+  expect(screen.getByRole("button", { name: "Sort by spread" }).closest(".pp-filter-bar")).not.toBeNull()
+})

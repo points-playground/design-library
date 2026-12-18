@@ -79,3 +79,9 @@
     width: min(560px, 100%);
   }
 }
+
+@layer components {
+  .pp-accordion-trigger:active {
+    background-color: var(--pp-pressed);
+  }
+}

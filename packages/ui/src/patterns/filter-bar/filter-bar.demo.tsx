@@ -1,5 +1,6 @@
 import { useState } from "react"
 import { bool, str, type DemoMeta, type DemoProps } from "../../demo"
+import { SegmentedControl } from "../../components/segmented-control/segmented-control"
 import { FilterBar, type FilterBarTone } from "./filter-bar"
 
 const ironSniperFacets = [
@@ -35,6 +36,8 @@ export const meta: DemoMeta = {
     tone: { type: "select", label: "Selected tone", options: ["ink", "accent"], default: "ink" },
     counts: { type: "boolean", label: "Show counts", default: true },
     clear: { type: "boolean", label: "Clear all", default: true },
+    label: { type: "boolean", label: "Visible group label", default: false },
+    trailing: { type: "boolean", label: "Sort in the same row", default: false },
   },
   code: (v) =>
     `<FilterBar\n  aria-label="Deal filters"\n  tone="${str(v, "tone", "ink")}"\n  facets={facets}\n  value={value}\n  onValueChange={setValue}\n/>`,
@@ -49,6 +52,7 @@ export function Demo({ values }: DemoProps) {
     counts ? facet : { value: facet.value, label: facet.label },
   )
   const current = radar ? radarValue : value
+  const [sort, setSort] = useState("spread")
   return (
     <div className="pp-demo-stack">
       <FilterBar
@@ -58,6 +62,21 @@ export function Demo({ values }: DemoProps) {
         value={current}
         onValueChange={radar ? setRadarValue : setValue}
         showClear={bool(values, "clear", true)}
+        label={bool(values, "label") ? (radar ? "Metro" : "Machines") : undefined}
+        trailing={
+          bool(values, "trailing") ? (
+            <SegmentedControl
+              aria-label="Sort"
+              size="sm"
+              items={[
+                { value: "spread", label: "Spread" },
+                { value: "closing", label: "Closing" },
+              ]}
+              value={sort}
+              onValueChange={setSort}
+            />
+          ) : undefined
+        }
       />
       <p className="pp-filter-bar-readout">
         {current.length === 0

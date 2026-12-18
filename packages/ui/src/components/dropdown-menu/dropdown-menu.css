@@ -89,3 +89,12 @@
     font-size: 13px;
   }
 }
+
+@layer components {
+  .pp-dropdown-menu-item:active:not([data-disabled]) {
+    background-color: var(--pp-hairline);
+  }
+  .pp-dropdown-menu-icon-trigger:active {
+    transform: translateY(1px);
+  }
+}

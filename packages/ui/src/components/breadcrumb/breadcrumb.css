@@ -1,0 +1,96 @@
+@layer components {
+  .pp-breadcrumb {
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  .pp-breadcrumb-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 0;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .pp-breadcrumb-item {
+    display: inline-flex;
+    align-items: center;
+    min-width: 0;
+  }
+  .pp-breadcrumb-separator {
+    width: 14px;
+    height: 14px;
+    margin-inline: 6px;
+    flex-shrink: 0;
+    color: var(--pp-ink-3);
+  }
+  .pp-breadcrumb-label {
+    display: inline-block;
+    overflow: hidden;
+    max-width: 24ch;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    vertical-align: bottom;
+  }
+  .pp-breadcrumb-link:hover .pp-breadcrumb-label {
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+  .pp-breadcrumb-button {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    font: inherit;
+  }
+  .pp-breadcrumb-current {
+    color: var(--pp-ink);
+    font-weight: 500;
+  }
+  .pp-breadcrumb-ellipsis {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 28px;
+    height: 24px;
+    padding: 0 6px;
+    border: 1px solid transparent;
+    border-radius: var(--pp-radius-sm);
+    background: transparent;
+    color: var(--pp-ink-2);
+    font: inherit;
+    line-height: 1;
+    cursor: pointer;
+    transition:
+      background-color 120ms ease,
+      border-color 120ms ease;
+  }
+  .pp-breadcrumb-ellipsis:hover {
+    border-color: var(--pp-control-border);
+    background-color: var(--pp-muted);
+    color: var(--pp-ink);
+  }
+  .pp-breadcrumb-ellipsis:active {
+    background-color: var(--pp-pressed);
+    transform: translateY(1px);
+  }
+  .pp-breadcrumb-ellipsis:focus-visible {
+    outline: 2px solid var(--pp-focus);
+    outline-offset: 2px;
+  }
+  .pp-breadcrumb-demo-status {
+    display: block;
+    color: var(--pp-ink-3);
+    font-size: 13px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pp-breadcrumb-ellipsis {
+      transition: none;
+    }
+    .pp-breadcrumb-ellipsis:active {
+      transform: none;
+    }
+  }
+}

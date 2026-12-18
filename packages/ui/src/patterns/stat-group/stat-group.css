@@ -1,0 +1,78 @@
+@layer components {
+  .pp-stat-group {
+    width: 100%;
+    container-type: inline-size;
+  }
+  .pp-stat-group-list {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    column-gap: 24px;
+    row-gap: 20px;
+    margin: 0;
+  }
+  @container (max-width: 520px) {
+    .pp-stat-group-list {
+      grid-auto-flow: row;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 16px;
+    }
+  }
+  .pp-stat-tile {
+    --pp-stat-rule: var(--pp-hairline);
+    --pp-stat-label: var(--pp-ink-2);
+    --pp-stat-value: var(--pp-ink);
+    --pp-stat-hint: var(--pp-ink-3);
+    --pp-stat-size: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    margin: 0;
+    padding-top: 12px;
+    border-top: 1px solid var(--pp-stat-rule);
+  }
+  .pp-stat-group[data-size="sm"] .pp-stat-tile,
+  .pp-stat-tile[data-size="sm"] {
+    --pp-stat-size: 20px;
+  }
+  .pp-stat-group[data-size="lg"] .pp-stat-tile,
+  .pp-stat-tile[data-size="lg"] {
+    --pp-stat-size: 40px;
+  }
+  .pp-stat-tile[data-tone="positive"] {
+    --pp-stat-value: var(--pp-positive);
+  }
+  .pp-stat-tile[data-tone="accent"] {
+    --pp-stat-value: var(--pp-accent-ink);
+  }
+  .pp-stat-group[data-on-dark] .pp-stat-tile {
+    --pp-stat-rule: color-mix(in srgb, var(--pp-band-fg) 24%, transparent);
+    --pp-stat-label: var(--pp-band-muted);
+    --pp-stat-value: var(--pp-band-fg);
+    --pp-stat-hint: var(--pp-band-muted);
+  }
+  .pp-stat-tile-label {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.35;
+    color: var(--pp-stat-label);
+  }
+  .pp-stat-tile-value {
+    margin: 0;
+    font-family: var(--pp-font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: var(--pp-stat-size);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    color: var(--pp-stat-value);
+    overflow-wrap: anywhere;
+  }
+  .pp-stat-tile-hint {
+    margin: 0;
+    font-size: 12.5px;
+    line-height: 1.4;
+    color: var(--pp-stat-hint);
+  }
+}

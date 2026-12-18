@@ -65,3 +65,47 @@
     opacity: 0.55;
   }
 }
+
+/* Hover rings the track; holding it stretches the thumb toward its next position, like a native switch. */
+@layer components {
+  .pp-switch {
+    transition:
+      background-color 160ms ease,
+      border-color 160ms ease,
+      box-shadow 160ms ease;
+  }
+  .pp-switch-thumb {
+    transition:
+      translate 160ms ease,
+      width 120ms ease,
+      background-color 160ms ease;
+  }
+  .pp-switch:hover:not([data-disabled]) {
+    border-color: var(--pp-control-border-hover);
+    box-shadow: 0 0 0 4px var(--pp-pressed);
+  }
+  .pp-switch:hover:not([data-disabled]) .pp-switch-thumb:not([data-checked]) {
+    background-color: var(--pp-control-border-hover);
+  }
+  .pp-switch[data-checked]:hover:not([data-disabled]) {
+    background-color: var(--pp-accent-hover);
+    border-color: var(--pp-accent-hover);
+  }
+  .pp-switch:active:not([data-disabled]) {
+    background-color: var(--pp-muted);
+    border-color: var(--pp-ink-2);
+  }
+  .pp-switch[data-checked]:active:not([data-disabled]) {
+    background-color: var(--pp-accent-hover);
+    box-shadow: 0 0 0 4px var(--pp-pressed), inset 0 1px 3px rgb(0 0 0 / 0.25);
+  }
+  .pp-switch:active:not([data-disabled]) .pp-switch-thumb {
+    width: 22px;
+  }
+  .pp-switch:active:not([data-disabled]) .pp-switch-thumb[data-checked] {
+    translate: 12px 0;
+  }
+  [dir="rtl"] .pp-switch:active:not([data-disabled]) .pp-switch-thumb[data-checked] {
+    translate: -12px 0;
+  }
+}

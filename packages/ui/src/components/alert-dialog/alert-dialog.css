@@ -1,0 +1,86 @@
+@layer components {
+  .pp-alert-dialog-backdrop {
+    position: fixed;
+    inset: 0;
+    background-color: var(--pp-overlay);
+    transition: opacity 160ms ease;
+  }
+  .pp-alert-dialog-backdrop[data-starting-style],
+  .pp-alert-dialog-backdrop[data-ending-style] {
+    opacity: 0;
+  }
+  .pp-alert-dialog {
+    position: fixed;
+    inset: 0;
+    box-sizing: border-box;
+    width: min(calc(100vw - 32px), 460px);
+    height: fit-content;
+    max-height: calc(100dvh - 48px);
+    overflow: auto;
+    margin: auto;
+    padding: 24px;
+    background-color: var(--pp-surface);
+    color: var(--pp-ink);
+    border: 1px solid var(--pp-hairline);
+    border-radius: var(--pp-radius-lg);
+    box-shadow: var(--pp-shadow-pop);
+    font-family: var(--pp-font-body);
+    transition:
+      opacity 160ms ease,
+      scale 160ms ease;
+  }
+  .pp-alert-dialog[data-starting-style],
+  .pp-alert-dialog[data-ending-style] {
+    opacity: 0;
+    scale: 0.97;
+  }
+  .pp-alert-dialog-title {
+    margin: 0;
+    font-family: var(--pp-font-display);
+    font-weight: var(--pp-weight-display);
+    letter-spacing: -0.02em;
+    font-size: 20px;
+    line-height: 26px;
+  }
+  .pp-alert-dialog-description {
+    margin: 8px 0 0;
+    color: var(--pp-ink-2);
+    font-size: 15px;
+    line-height: 22px;
+  }
+  .pp-alert-dialog-body {
+    margin-top: 16px;
+    color: var(--pp-ink-2);
+    font-size: 15px;
+    line-height: 22px;
+  }
+  .pp-alert-dialog-footer {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 24px;
+  }
+  .pp-alert-dialog-confirm[data-variant="danger"] {
+    background-color: var(--pp-danger);
+    color: #ffffff;
+  }
+  .pp-alert-dialog-confirm[data-variant="danger"]:hover:not([data-disabled]) {
+    background-color: color-mix(in srgb, var(--pp-danger) 86%, #000000);
+  }
+  .pp-alert-dialog-confirm[data-variant="danger"]:active:not([data-disabled]) {
+    translate: 0 1px;
+  }
+  .pp-alert-dialog-demo-status {
+    display: block;
+    margin: 0;
+    color: var(--pp-ink-3);
+    font-size: 13px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pp-alert-dialog,
+    .pp-alert-dialog-backdrop {
+      transition: none;
+    }
+  }
+}

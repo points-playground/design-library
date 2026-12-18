@@ -72,3 +72,42 @@
     cursor: pointer;
   }
 }
+
+/* Held state: the box squeezes and its edge darkens before the click lands. */
+@layer components {
+  .pp-checkbox {
+    transition:
+      background-color 140ms ease,
+      border-color 140ms ease,
+      box-shadow 140ms ease,
+      transform 80ms ease;
+  }
+  .pp-checkbox:hover:not([data-disabled]) {
+    border-color: var(--pp-control-border-hover);
+    box-shadow: 0 0 0 4px var(--pp-pressed);
+  }
+  .pp-checkbox[data-checked]:hover:not([data-disabled]),
+  .pp-checkbox[data-indeterminate]:hover:not([data-disabled]) {
+    background-color: var(--pp-accent-hover);
+    border-color: var(--pp-accent-hover);
+  }
+  .pp-checkbox:active:not([data-disabled]),
+  .pp-checkbox-field:active .pp-checkbox:not([data-disabled]),
+  .pp-checkbox-option:active .pp-checkbox:not([data-disabled]) {
+    transform: scale(0.92);
+    border-color: var(--pp-ink);
+    background-color: var(--pp-muted);
+  }
+  .pp-checkbox[data-checked]:active:not([data-disabled]),
+  .pp-checkbox[data-indeterminate]:active:not([data-disabled]) {
+    background-color: var(--pp-accent-hover);
+    border-color: var(--pp-accent-hover);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pp-checkbox:active:not([data-disabled]),
+    .pp-checkbox-field:active .pp-checkbox:not([data-disabled]),
+    .pp-checkbox-option:active .pp-checkbox:not([data-disabled]) {
+      transform: none;
+    }
+  }
+}

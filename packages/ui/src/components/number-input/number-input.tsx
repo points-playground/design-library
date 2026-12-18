@@ -27,6 +27,7 @@ export type NumberInputProps = {
   required?: boolean
   name?: string
   className?: string
+  block?: boolean
 }
 
 export function NumberInput({
@@ -37,10 +38,11 @@ export function NumberInput({
   disabled,
   name,
   className,
+  block,
   ...options
 }: NumberInputProps) {
   return (
-    <Field disabled={disabled} className={cx("pp-field pp-number-input", className)}>
+    <Field disabled={disabled} className={cx("pp-field pp-number-input", className)} data-block={block ? "" : undefined}>
       <FieldLabel className={cx("pp-field-label", hideLabel && "pp-visually-hidden")}>{label}</FieldLabel>
       <SdkNumberInput
         name={name}

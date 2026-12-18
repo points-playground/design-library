@@ -111,6 +111,7 @@ try {
     await page.getByRole("radio", { name: product, exact: true }).click()
     await page.waitForFunction((id) => document.querySelector("[data-theme]")?.getAttribute("data-theme") === id, theme)
     check(`theme ${theme} persists in the URL`, page.url().includes(`theme=${theme}`))
+    await page.waitForTimeout(400)
     const stored = await page.evaluate(() => localStorage.getItem("pp-design-library-theme"))
     check(`theme ${theme} persists in localStorage`, stored === theme)
     const colors = await page
@@ -287,6 +288,39 @@ try {
   }
   await go("/components/selectable-table?view=compare")
   check("compare table keeps the Status column visible", await page.getByRole("region", { name: /Live canvas/ }).getByRole("columnheader", { name: "Status" }).first().isVisible())
+
+  // Button demo answers every press, in one theme and in each Compare all 4 quadrant.
+  await go("/components/button")
+  const single = page.getByRole("region", { name: /Live canvas/ })
+  await single.getByRole("button", { name: "Start a free week" }).click()
+  check("button demo reports the press", (await single.locator("output").innerText()).includes("Pressed once"))
+  await go("/components/button?view=compare")
+  const quadrants = page.getByRole("region", { name: /Live canvas/ }).locator("[data-theme]")
+  for (let i = 0; i < 4; i++) await quadrants.nth(i).getByRole("button", { name: "Start a free week" }).click()
+  const readouts = await quadrants.locator("output").allInnerTexts()
+  check("every compare quadrant reports its press", readouts.length === 4 && readouts.every((text) => text.includes("Pressed once")), readouts.join(" | "))
+
+  // Held state is visible: the primary button sinks while the pointer is down.
+  await go("/components/button")
+  const pressable = page.getByRole("region", { name: /Live canvas/ }).getByRole("button", { name: "Start a free week" })
+  const pressBox = await pressable.boundingBox()
+  await page.mouse.move(pressBox.x + pressBox.width / 2, pressBox.y + pressBox.height / 2)
+  await page.mouse.down()
+  await page.waitForTimeout(150)
+  const held = await pressable.evaluate((el) => getComputedStyle(el).transform)
+  await shot("19-button-held")
+  await page.mouse.up()
+  check("held button moves down a pixel", held !== "none" && held.includes("1)"), held)
+
+  // SelectableTable multiple mode: checkbox column, select all, disabled rows.
+  await go("/components/selectable-table")
+  await page.getByRole("radio", { name: "multiple", exact: true }).click()
+  const multi = page.getByRole("grid", { name: "New openings" })
+  check("multiple mode marks the grid multiselectable", (await multi.getAttribute("aria-multiselectable")) === "true")
+  const all = page.getByRole("checkbox", { name: "Select every filing" })
+  await all.click()
+  check("select all picks every enabled filing", (await page.locator(".pp-table-detail").innerText()).startsWith("6 owners"))
+  await shot("20-selectable-table-multiple")
   await page.evaluate(() => localStorage.removeItem("pp-design-library-theme"))
 } catch (error) {
   problems.push(`script error: ${error.stack ?? error}`)

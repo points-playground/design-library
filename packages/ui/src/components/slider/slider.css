@@ -56,3 +56,27 @@
     opacity: 0.45;
   }
 }
+
+@layer components {
+  .pp-slider-thumb {
+    cursor: grab;
+    transition:
+      box-shadow 140ms ease,
+      scale 100ms ease;
+  }
+  .pp-slider-control:hover .pp-slider-thumb {
+    box-shadow:
+      0 1px 2px rgb(22 24 27 / 0.16),
+      0 0 0 6px var(--pp-pressed);
+  }
+  .pp-slider-thumb[data-dragging],
+  .pp-slider-thumb:active {
+    cursor: grabbing;
+    scale: 1.12;
+    background-color: var(--pp-tint);
+    box-shadow: 0 0 0 8px var(--pp-pressed);
+  }
+  .pp-slider-control:hover .pp-slider-track {
+    background-color: var(--pp-control-border);
+  }
+}

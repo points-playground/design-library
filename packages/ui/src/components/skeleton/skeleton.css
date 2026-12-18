@@ -1,0 +1,65 @@
+@layer components {
+  .pp-skeleton {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    height: 14px;
+    border-radius: var(--pp-radius-sm);
+    background-color: var(--pp-skeleton);
+    animation: pp-skeleton-pulse 1.6s ease-in-out infinite alternate;
+  }
+  .pp-skeleton[data-shape="text"] {
+    height: 12px;
+    margin-block: 4px;
+    border-radius: 4px;
+  }
+  .pp-skeleton[data-shape="rect"] {
+    height: 96px;
+    border-radius: var(--pp-radius);
+  }
+  .pp-skeleton[data-shape="circle"] {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .pp-skeleton-lines {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    width: 100%;
+  }
+  .pp-skeleton-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .pp-skeleton-demo-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .pp-skeleton-demo-row > .pp-skeleton-lines {
+    flex: 1;
+  }
+  .pp-skeleton-demo {
+    width: min(420px, 100%);
+    padding: 16px;
+    border: 1px solid var(--pp-hairline);
+    border-radius: var(--pp-radius-lg);
+    background-color: var(--pp-surface);
+  }
+  @keyframes pp-skeleton-pulse {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0.55;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pp-skeleton {
+      animation: none;
+    }
+  }
+}

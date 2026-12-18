@@ -91,7 +91,7 @@ export const meta: DemoMeta = {
   name: "Selectable table",
   category: "Data and product patterns",
   description:
-    "A data grid with one tab stop, arrow keys through rows and columns, and a single selected row that drives a detail panel or drawer.",
+    "A data grid with one tab stop, arrow keys through rows and columns, and either one selected row that drives a detail panel or a checkbox column for picking many rows at once.",
   usedBy: ["opening-radar", "iron-sniper", "estate-comp"],
   uiSdk: ["@ui-sdk/core", "@ui-sdk/react/primitive"],
   behaviors: ["definePrimitive", "createRovingFocus", "createSelection", "createFocusRecovery", "createChange"],
@@ -107,6 +107,7 @@ export const meta: DemoMeta = {
     variant: { type: "select", label: "Variant", options: ["card", "ledger"], default: "card" },
     hideNew: { type: "boolean", label: "Hide filed today", default: false },
     footer: { type: "boolean", label: "Total row", default: false },
+    selection: { type: "select", label: "Selection", options: ["single", "multiple"], default: "single" },
   },
   code: (v) =>
     `<SelectableTable\n  aria-label="New openings"\n  variant="${str(v, "variant", "card")}"\n  rows={filings}\n  getRowId={(row) => row.id}\n  getRowLabel={(row) => row.restaurant}\n  columns={columns}\n  value={selected}\n  onValueChange={setSelected}\n/>`,
@@ -115,6 +116,9 @@ export const meta: DemoMeta = {
 export function Demo({ values }: DemoProps) {
   const [filing, setFiling] = useState<string | null>("casa-brava")
   const [lot, setLot] = useState<string | null>("0007")
+  const [picked, setPicked] = useState<string[]>(["casa-brava", "little-ember"])
+  const [pickedLots, setPickedLots] = useState<string[]>(["0007"])
+  const multiple = str(values, "selection") === "multiple"
   const variant = str(values, "variant", "card") as SelectableTableVariant
   const footer = bool(values, "footer")
   const wrap = (node: ReactNode) => (variant === "card" ? <div className="pp-table-card" data-wide="">{node}</div> : node)
@@ -133,11 +137,21 @@ export function Demo({ values }: DemoProps) {
             columns={lotColumns}
             value={lot}
             onValueChange={setLot}
+            selectionMode={multiple ? "multiple" : "single"}
+            values={pickedLots}
+            onValuesChange={setPickedLots}
+            selectAllLabel="Select every lot for the tag sheet"
+            getRowDisabled={(row) => row.id === "0519"}
             footer={footer ? (column) => lotTotals[column.id] ?? null : undefined}
           />,
         )}
         <p className="pp-table-detail">
-          {selected ? (
+          {multiple ? (
+            <>
+              <strong>{pickedLots.length} {pickedLots.length === 1 ? "lot" : "lots"}</strong> on the next tag sheet. Kitchen and pantry
+              is already tagged.
+            </>
+          ) : selected ? (
             <>
               <strong>Lot {selected.lot}</strong> hammered at {usd(selected.hammer)}, {usd(selected.hammer - selected.estimate)} over the estimate.
             </>
@@ -163,11 +177,21 @@ export function Demo({ values }: DemoProps) {
           columns={filingColumns}
           value={filing}
           onValueChange={setFiling}
+          selectionMode={multiple ? "multiple" : "single"}
+          values={picked}
+          onValuesChange={setPicked}
+          selectAllLabel="Select every filing"
+          getRowDisabled={(row) => row.status === "Searching for owner"}
           footer={footer ? `${rows.length} filings in Austin, 11 with a cell number` : undefined}
         />,
       )}
       <p className="pp-table-detail">
-        {selected ? (
+        {multiple ? (
+          <>
+            <strong>{picked.length} {picked.length === 1 ? "owner" : "owners"}</strong> in the next text batch. Filings still searching
+            for an owner can't be texted yet.
+          </>
+        ) : selected ? (
           <>
             <strong>{selected.owner}</strong>, owner of {selected.entity}
           </>

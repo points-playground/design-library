@@ -268,3 +268,14 @@
     }
   }
 }
+
+/* Ghost actions read on every nav ground, including Forge Ochre's charcoal bar. */
+@layer components {
+  .pp-topnav .pp-button[data-variant="ghost"]:not(.pp-topnav-link) {
+    color: var(--pp-nav-muted);
+  }
+  .pp-topnav .pp-button[data-variant="ghost"]:not(.pp-topnav-link):hover:not([data-disabled]) {
+    color: var(--pp-nav-fg);
+    background-color: color-mix(in srgb, var(--pp-nav-fg) 10%, transparent);
+  }
+}

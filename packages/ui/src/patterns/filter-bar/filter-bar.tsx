@@ -2,7 +2,7 @@
 
 import { createParts, type PartProps } from "@ui-sdk/react/primitive"
 import { X } from "lucide-react"
-import type { ReactNode } from "react"
+import { useId, type ReactNode } from "react"
 import { cx } from "../../lib/cx"
 import { filterBar, type FilterBarOptions, type FilterFacet } from "../../primitives/filter-bar"
 
@@ -24,7 +24,9 @@ export type FilterBarTone = "ink" | "accent"
 
 export type FilterBarProps = Omit<FilterBarOptions, "facets"> & {
   facets: readonly FilterFacet[]
-  "aria-label": string
+  "aria-label"?: string
+  label?: ReactNode
+  trailing?: ReactNode
   tone?: FilterBarTone
   clearLabel?: ReactNode
   showClear?: boolean
@@ -39,9 +41,13 @@ export function FilterBar({
   tone = "ink",
   clearLabel = "Clear all",
   showClear = true,
+  label,
+  trailing,
   className,
   ...props
 }: FilterBarProps) {
+  const labelId = useId()
+  const named = label !== undefined && !props["aria-label"] ? { "aria-labelledby": labelId } : {}
   return (
     <parts.Root
       facets={facets}
@@ -50,8 +56,14 @@ export function FilterBar({
       onValueChange={onValueChange}
       data-tone={tone}
       className={cx("pp-filter-bar", className)}
+      {...named}
       {...props}
     >
+      {label !== undefined && (
+        <span id={labelId} className="pp-filter-bar-label">
+          {label}
+        </span>
+      )}
       <parts.List className="pp-filter-bar-list">
         {facets.map((facet) => (
           <parts.Chip key={facet.value} value={facet.value} className="pp-filter-bar-chip">
@@ -68,6 +80,7 @@ export function FilterBar({
           <span>{clearLabel}</span>
         </parts.Clear>
       )}
+      {trailing !== undefined && <div className="pp-filter-bar-trailing">{trailing}</div>}
     </parts.Root>
   )
 }

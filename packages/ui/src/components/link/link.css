@@ -1,0 +1,98 @@
+@layer components {
+  .pp-link {
+    position: relative;
+    top: 0;
+    color: var(--pp-accent-ink);
+    font-family: inherit;
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    cursor: pointer;
+    transition:
+      color 120ms ease,
+      text-decoration-color 120ms ease;
+  }
+  .pp-link-icon {
+    display: inline-block;
+    width: 0.95em;
+    height: 0.95em;
+    margin-inline-start: 0.15em;
+    vertical-align: -0.1em;
+    flex-shrink: 0;
+  }
+  .pp-link[data-variant="inline"]:hover {
+    text-decoration-thickness: 2px;
+  }
+  .pp-link[data-variant="inline"]:active {
+    color: var(--pp-accent-hover);
+    top: 0.5px;
+  }
+  .pp-link[data-variant="standalone"] {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 500;
+    text-decoration-line: none;
+  }
+  .pp-link[data-variant="standalone"] .pp-link-icon {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    vertical-align: 0;
+    transition: transform 140ms ease;
+  }
+  .pp-link[data-variant="standalone"]:hover .pp-link-text {
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+  .pp-link[data-variant="standalone"]:hover .pp-link-arrow {
+    transform: translateX(2px);
+  }
+  .pp-link[data-variant="standalone"]:active {
+    color: var(--pp-ink);
+    transform: translateY(0.5px);
+  }
+  .pp-link[data-variant="subtle"] {
+    color: var(--pp-ink-2);
+    text-decoration-line: none;
+  }
+  .pp-link[data-variant="subtle"]:hover {
+    color: var(--pp-ink);
+    text-decoration-line: underline;
+  }
+  .pp-link[data-variant="subtle"]:active {
+    color: var(--pp-ink);
+    top: 0.5px;
+  }
+  .pp-link:focus-visible {
+    outline: 2px solid var(--pp-focus);
+    outline-offset: 2px;
+    border-radius: 3px;
+  }
+  .pp-link-demo-copy {
+    margin: 0;
+    max-width: 52ch;
+    color: var(--pp-ink);
+    font-size: 15px;
+    line-height: 1.55;
+  }
+  .pp-link-demo-status {
+    display: block;
+    color: var(--pp-ink-3);
+    font-size: 13px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pp-link,
+    .pp-link-icon {
+      transition: none;
+    }
+    .pp-link[data-variant]:active {
+      top: 0;
+    }
+    .pp-link[data-variant="standalone"]:active,
+    .pp-link[data-variant="standalone"]:hover .pp-link-arrow {
+      transform: none;
+    }
+  }
+}

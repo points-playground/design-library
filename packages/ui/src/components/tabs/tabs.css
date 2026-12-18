@@ -103,3 +103,18 @@
     }
   }
 }
+
+@layer components {
+  .pp-tabs-tab:hover:not([data-disabled]):not([data-selected]) {
+    color: var(--pp-ink);
+    box-shadow: inset 0 -2px 0 var(--pp-hairline);
+  }
+  .pp-tabs[data-variant="pill"] .pp-tabs-tab:hover:not([data-disabled]):not([data-selected]) {
+    box-shadow: none;
+    background-color: var(--pp-pressed);
+  }
+  .pp-tabs-tab:active:not([data-disabled]) {
+    color: var(--pp-ink);
+    background-color: var(--pp-pressed);
+  }
+}

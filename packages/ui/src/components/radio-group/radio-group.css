@@ -64,3 +64,33 @@
     color: var(--pp-ink-3);
   }
 }
+
+@layer components {
+  .pp-radio {
+    transition:
+      border-color 140ms ease,
+      box-shadow 140ms ease,
+      transform 80ms ease;
+  }
+  .pp-radio:hover:not([data-disabled]),
+  .pp-radio-option:hover .pp-radio:not([data-disabled]) {
+    border-color: var(--pp-control-border-hover);
+    box-shadow: 0 0 0 4px var(--pp-pressed);
+  }
+  .pp-radio[data-checked]:hover:not([data-disabled]),
+  .pp-radio-option:hover .pp-radio[data-checked]:not([data-disabled]) {
+    border-color: var(--pp-accent-hover);
+  }
+  .pp-radio:active:not([data-disabled]),
+  .pp-radio-option:active .pp-radio:not([data-disabled]) {
+    transform: scale(0.9);
+    border-color: var(--pp-ink);
+    background-color: var(--pp-muted);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pp-radio:active:not([data-disabled]),
+    .pp-radio-option:active .pp-radio:not([data-disabled]) {
+      transform: none;
+    }
+  }
+}

@@ -200,3 +200,52 @@ test("drops hideBelow columns while the container is narrow and brings them back
     vi.unstubAllGlobals()
   }
 })
+
+function MultiTable({ onValuesChange }: { onValuesChange?: (values: string[]) => void }) {
+  const [values, setValues] = useState<string[]>(["casa-brava"])
+  return (
+    <>
+      <SelectableTable
+        aria-label="Tag sheet lots"
+        rows={filings}
+        getRowId={(row) => row.id}
+        getRowLabel={(row) => row.restaurant}
+        columns={columns}
+        selectionMode="multiple"
+        values={values}
+        onValuesChange={(next) => {
+          setValues(next)
+          onValuesChange?.(next)
+        }}
+        getRowDisabled={(row) => row.id === "hanami"}
+      />
+      <output>{values.join(",")}</output>
+    </>
+  )
+}
+
+test("multiple mode toggles rows by click and Space, skips disabled rows and selects all", async () => {
+  const user = userEvent.setup()
+  render(<MultiTable />)
+  const grid = screen.getByRole("grid", { name: "Tag sheet lots" })
+  expect(grid).toHaveAttribute("aria-multiselectable", "true")
+  const selectAll = screen.getByRole("checkbox", { name: "Select all rows" })
+  expect(selectAll).toHaveAttribute("aria-checked", "mixed")
+
+  await user.click(within(grid).getByRole("gridcell", { name: "Little Ember Pizza" }))
+  expect(document.querySelector("output")).toHaveTextContent("casa-brava,little-ember")
+  expect(selectAll).toHaveAttribute("aria-checked", "true")
+
+  await user.click(within(grid).getByRole("gridcell", { name: "Hanami Handroll" }))
+  expect(document.querySelector("output")).toHaveTextContent("casa-brava,little-ember")
+  expect(within(grid).getAllByRole("row")[3]).toHaveAttribute("aria-disabled", "true")
+
+  within(grid).getByRole("gridcell", { name: "Casa Brava" }).focus()
+  await user.keyboard(" ")
+  expect(document.querySelector("output")).toHaveTextContent(/^little-ember$/)
+
+  await user.click(selectAll)
+  expect(document.querySelector("output")).toHaveTextContent("casa-brava,little-ember")
+  await user.click(selectAll)
+  expect(document.querySelector("output")).toBeEmptyDOMElement()
+})

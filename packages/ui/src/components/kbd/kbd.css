@@ -1,0 +1,55 @@
+@layer components {
+  .pp-kbd {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-width: 22px;
+    height: 22px;
+    padding: 0 6px;
+    border: 1px solid var(--pp-hairline);
+    border-bottom-color: var(--pp-control-border);
+    border-radius: 5px;
+    background-color: var(--pp-surface);
+    color: var(--pp-ink-2);
+    font-family: var(--pp-font-mono);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0;
+    white-space: nowrap;
+    vertical-align: middle;
+  }
+  .pp-kbd[data-size="sm"] {
+    min-width: 18px;
+    height: 18px;
+    padding: 0 4px;
+    border-radius: 4px;
+    font-size: 11px;
+  }
+  .pp-kbd-combo {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-family: var(--pp-font-mono);
+    vertical-align: middle;
+  }
+  .pp-kbd-plus {
+    color: var(--pp-ink-3);
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 1;
+  }
+  .pp-kbd-demo-list {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    align-items: center;
+    gap: 10px 20px;
+    margin: 0;
+    color: var(--pp-ink-2);
+    font-size: 14px;
+  }
+  .pp-kbd-demo-list dd {
+    margin: 0;
+  }
+}

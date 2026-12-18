@@ -1,0 +1,184 @@
+@layer components {
+  .pp-tag {
+    display: inline-flex;
+    align-items: center;
+    height: 30px;
+    border: 1px solid var(--pp-hairline);
+    border-radius: var(--pp-radius-pill);
+    background-color: var(--pp-muted);
+    color: var(--pp-ink);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+    vertical-align: middle;
+    transition:
+      background-color 120ms ease,
+      border-color 120ms ease,
+      color 120ms ease,
+      transform 80ms ease;
+  }
+  .pp-tag[data-size="sm"] {
+    height: 24px;
+    font-size: 12px;
+  }
+  .pp-tag[data-tone="accent"] {
+    background-color: var(--pp-tint);
+    color: var(--pp-accent-ink);
+  }
+  .pp-tag[data-tone="highlight"] {
+    background-color: var(--pp-surface);
+    border-color: var(--pp-highlight-border);
+    color: var(--pp-highlight-ink);
+  }
+  .pp-tag-main {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 100%;
+    margin: 0;
+    padding: 0 12px;
+    border: 0;
+    border-radius: inherit;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    line-height: 1;
+    outline: none;
+  }
+  .pp-tag[data-size="sm"] .pp-tag-main {
+    gap: 4px;
+    padding-inline: 9px;
+  }
+  .pp-tag[data-removable] .pp-tag-main {
+    padding-inline-end: 4px;
+    border-start-end-radius: 0;
+    border-end-end-radius: 0;
+  }
+  .pp-tag-icon {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+  }
+  .pp-tag[data-size="sm"] .pp-tag-icon {
+    width: 12px;
+    height: 12px;
+  }
+  .pp-tag-label {
+    overflow: hidden;
+    max-width: 28ch;
+    text-overflow: ellipsis;
+  }
+  .pp-tag[data-interactive] .pp-tag-main {
+    cursor: pointer;
+  }
+  .pp-tag[data-interactive]:not([data-disabled]):hover {
+    border-color: var(--pp-control-border);
+  }
+  .pp-tag[data-tone="highlight"][data-interactive]:not([data-disabled]):hover {
+    border-color: var(--pp-highlight-ink);
+  }
+  .pp-tag[data-interactive]:not([data-disabled]) .pp-tag-main:active {
+    background-color: var(--pp-pressed);
+  }
+  .pp-tag[data-interactive]:not([data-disabled]):has(.pp-tag-main:active) {
+    transform: translateY(1px);
+  }
+  .pp-tag[data-selected] {
+    background-color: var(--pp-accent);
+    border-color: var(--pp-accent);
+    color: var(--pp-accent-fg);
+  }
+  .pp-tag[data-selected][data-interactive]:not([data-disabled]):hover {
+    background-color: var(--pp-accent-hover);
+    border-color: var(--pp-accent-hover);
+  }
+  .pp-tag:has(.pp-tag-main:focus-visible) {
+    outline: 2px solid var(--pp-focus);
+    outline-offset: 2px;
+  }
+  .pp-tag-remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    margin: 0 4px 0 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--pp-radius-pill);
+    background: transparent;
+    color: inherit;
+    opacity: 0.75;
+    cursor: pointer;
+    transition:
+      background-color 120ms ease,
+      opacity 120ms ease;
+  }
+  .pp-tag[data-size="sm"] .pp-tag-remove {
+    width: 18px;
+    height: 18px;
+    margin-inline-end: 3px;
+  }
+  .pp-tag-remove svg {
+    width: 14px;
+    height: 14px;
+  }
+  .pp-tag[data-size="sm"] .pp-tag-remove svg {
+    width: 12px;
+    height: 12px;
+  }
+  .pp-tag-remove:hover:not([data-disabled]) {
+    background-color: var(--pp-pressed);
+    opacity: 1;
+  }
+  .pp-tag[data-selected] .pp-tag-remove:hover:not([data-disabled]) {
+    background-color: rgb(255 255 255 / 0.2);
+  }
+  .pp-tag-remove:active:not([data-disabled]) {
+    background-color: var(--pp-pressed);
+    opacity: 1;
+    transform: translateY(1px);
+  }
+  .pp-tag-remove:focus-visible {
+    outline: 2px solid var(--pp-focus);
+    outline-offset: 1px;
+    opacity: 1;
+  }
+  .pp-tag[data-disabled] {
+    opacity: 0.45;
+  }
+  .pp-tag[data-disabled] .pp-tag-main,
+  .pp-tag[data-disabled] .pp-tag-remove {
+    cursor: not-allowed;
+  }
+  .pp-tag-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .pp-tag-group > li {
+    display: inline-flex;
+  }
+  .pp-tag-demo-status {
+    display: block;
+    color: var(--pp-ink-3);
+    font-size: 13px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pp-tag,
+    .pp-tag-remove {
+      transition: none;
+    }
+    .pp-tag[data-interactive]:not([data-disabled]):has(.pp-tag-main:active),
+    .pp-tag-remove:active:not([data-disabled]) {
+      transform: none;
+    }
+  }
+}

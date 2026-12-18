@@ -174,3 +174,42 @@
     color: var(--pp-ink);
   }
 }
+
+@layer components {
+  .pp-selectable-table .pp-selectable-table-row:active:not([data-selected]) .pp-selectable-table-cell {
+    background-color: var(--pp-hairline-soft);
+  }
+}
+
+/* Multiple selection: a narrow leading column of checkboxes and a select-all box in the header. */
+@layer components {
+  .pp-selectable-table-select-col {
+    width: 52px;
+  }
+  .pp-selectable-table .pp-selectable-table-header.pp-selectable-table-select,
+  .pp-selectable-table .pp-selectable-table-cell.pp-selectable-table-select {
+    width: 52px;
+    padding-inline: 18px 8px;
+    vertical-align: middle;
+  }
+  .pp-selectable-table-select .pp-checkbox {
+    vertical-align: middle;
+  }
+  .pp-selectable-table-box svg {
+    width: 14px;
+    height: 14px;
+  }
+  .pp-selectable-table-row:hover .pp-selectable-table-box:not([data-checked]):not([data-disabled]) {
+    border-color: var(--pp-control-border-hover);
+  }
+  .pp-selectable-table-row[data-disabled] .pp-selectable-table-cell {
+    color: var(--pp-ink-3);
+    cursor: not-allowed;
+  }
+  .pp-selectable-table-row[data-disabled] .pp-selectable-table-box {
+    opacity: 0.45;
+  }
+  .pp-selectable-table[data-selection="multiple"] .pp-selectable-table-row[data-selected] .pp-selectable-table-cell:first-child {
+    box-shadow: none;
+  }
+}

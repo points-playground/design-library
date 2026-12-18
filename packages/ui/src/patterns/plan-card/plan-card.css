@@ -1,0 +1,74 @@
+@layer components {
+  .pp-plan-card {
+    --pp-card-pad: 24px;
+    gap: 20px;
+  }
+  .pp-plan-card[data-featured] {
+    border-color: transparent;
+    box-shadow: inset 0 0 0 2px var(--pp-accent);
+  }
+  .pp-plan-card-header {
+    gap: 8px;
+  }
+  .pp-plan-card-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .pp-plan-card-price {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px;
+    margin: 0;
+  }
+  .pp-plan-card-amount {
+    font-family: var(--pp-font-display);
+    font-weight: var(--pp-weight-display);
+    font-size: 36px;
+    line-height: 1.05;
+    letter-spacing: var(--pp-tracking-display);
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+  .pp-plan-card-period {
+    font-size: 14px;
+    color: var(--pp-ink-2);
+  }
+  .pp-plan-card-features {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0;
+    padding: 12px 0 0;
+    border-top: 1px solid var(--pp-hairline-soft);
+    list-style: none;
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  .pp-plan-card-features li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .pp-plan-card-check {
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    margin-top: 2px;
+    color: var(--pp-positive);
+  }
+  .pp-plan-card-footer {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  .pp-plan-card-footnote {
+    margin: 0;
+    font-size: 12.5px;
+    line-height: 1.4;
+    color: var(--pp-ink-3);
+    text-align: center;
+  }
+}

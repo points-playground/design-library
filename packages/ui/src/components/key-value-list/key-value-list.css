@@ -1,0 +1,73 @@
+@layer components {
+  .pp-key-value-list {
+    --pp-kv-rule: var(--pp-hairline-soft);
+    --pp-kv-strong-rule: var(--pp-ink);
+    --pp-kv-label: var(--pp-ink-2);
+    --pp-kv-value: var(--pp-ink);
+    --pp-kv-pad: 10px;
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  .pp-key-value-list[data-density="compact"] {
+    --pp-kv-pad: 6px;
+    font-size: 13px;
+  }
+  .pp-key-value-list[data-tone="inverse"] {
+    --pp-kv-rule: color-mix(in srgb, var(--pp-band-fg) 20%, transparent);
+    --pp-kv-strong-rule: var(--pp-band-fg);
+    --pp-kv-label: var(--pp-band-muted);
+    --pp-kv-value: var(--pp-band-fg);
+  }
+  .pp-key-value-row {
+    display: grid;
+    grid-template-columns: minmax(7rem, 40%) minmax(0, 1fr);
+    gap: 16px;
+    align-items: baseline;
+    padding-block: var(--pp-kv-pad);
+  }
+  .pp-key-value-row + .pp-key-value-row {
+    border-top: 1px solid var(--pp-kv-rule);
+  }
+  .pp-key-value-list[data-align="end"] .pp-key-value-row {
+    display: flex;
+    justify-content: space-between;
+  }
+  .pp-key-value-label {
+    margin: 0;
+    min-width: 0;
+    color: var(--pp-kv-label);
+  }
+  .pp-key-value-value {
+    margin: 0;
+    min-width: 0;
+    color: var(--pp-kv-value);
+    overflow-wrap: anywhere;
+  }
+  .pp-key-value-list[data-align="end"] .pp-key-value-value {
+    text-align: end;
+  }
+  .pp-key-value-list[data-mono] .pp-key-value-value {
+    font-family: var(--pp-font-mono);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0;
+  }
+  .pp-key-value-row[data-emphasis] {
+    margin-top: 4px;
+    padding-top: calc(var(--pp-kv-pad) + 2px);
+    font-weight: var(--pp-weight-strong);
+  }
+  .pp-key-value-row[data-emphasis],
+  .pp-key-value-row + .pp-key-value-row[data-emphasis] {
+    border-top: 1px solid var(--pp-kv-strong-rule);
+  }
+  .pp-key-value-row[data-emphasis] .pp-key-value-label {
+    color: var(--pp-kv-value);
+  }
+  .pp-key-value-row[data-emphasis]:first-child {
+    margin-top: 0;
+    border-top: 0;
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "count": 35,
+  "count": 50,
   "components": [
     {
       "slug": "accordion",
@@ -19,6 +19,47 @@
         "panel height animation"
       ],
       "source": "packages/ui/src/components/accordion/accordion.demo.tsx"
+    },
+    {
+      "slug": "alert",
+      "name": "Alert",
+      "category": "Overlays and feedback",
+      "description": "An inline status banner for info, a confirmed result, a warning or a failure. Can carry one action and a dismiss button, and announce itself through aria-live when it appears.",
+      "usedBy": [
+        "opening-radar",
+        "iron-sniper",
+        "park-slip-maps",
+        "estate-comp"
+      ],
+      "uiSdk": [
+        "@ui-sdk/react/button"
+      ],
+      "behaviors": [
+        "aria-live announcement"
+      ],
+      "source": "packages/ui/src/components/alert/alert.demo.tsx"
+    },
+    {
+      "slug": "alert-dialog",
+      "name": "Alert dialog",
+      "category": "Overlays and feedback",
+      "description": "Asks for a yes before something destructive, like releasing a booked slip. Cancel takes focus first, Escape cancels, and an async confirm keeps the dialog open until it finishes.",
+      "usedBy": [
+        "opening-radar",
+        "iron-sniper",
+        "park-slip-maps",
+        "estate-comp"
+      ],
+      "uiSdk": [
+        "@ui-sdk/react/alert-dialog"
+      ],
+      "behaviors": [
+        "createPopup",
+        "focus trap",
+        "focus return",
+        "async action"
+      ],
+      "source": "packages/ui/src/components/alert-dialog/alert-dialog.demo.tsx"
     },
     {
       "slug": "avatar",
@@ -55,6 +96,23 @@
       "source": "packages/ui/src/components/badge/badge.demo.tsx"
     },
     {
+      "slug": "breadcrumb",
+      "name": "Breadcrumb",
+      "category": "Navigation and search",
+      "description": "Shows where a page sits, from the sale down to a single lot. Long trails fold their middle behind a button, and long names truncate with the full name on hover.",
+      "usedBy": [
+        "estate-comp",
+        "park-slip-maps",
+        "opening-radar"
+      ],
+      "uiSdk": [
+        "@ui-sdk/react/button",
+        "@ui-sdk/react/primitive"
+      ],
+      "behaviors": [],
+      "source": "packages/ui/src/components/breadcrumb/breadcrumb.demo.tsx"
+    },
+    {
       "slug": "button",
       "name": "Button",
       "category": "Primitives",
@@ -89,6 +147,23 @@
       "source": "packages/ui/src/patterns/callout-panel/callout-panel.demo.tsx"
     },
     {
+      "slug": "card",
+      "name": "Card",
+      "category": "Primitives",
+      "description": "A composable surface for one lot, slip, filing or machine. Six grounds, an optional photo on top, and a link or button form that whole-card clicks can trust.",
+      "usedBy": [
+        "opening-radar",
+        "iron-sniper",
+        "park-slip-maps",
+        "estate-comp"
+      ],
+      "uiSdk": [
+        "@ui-sdk/react/button"
+      ],
+      "behaviors": [],
+      "source": "packages/ui/src/components/card/card.demo.tsx"
+    },
+    {
       "slug": "checkbox",
       "name": "Checkbox",
       "category": "Forms and inputs",
@@ -104,6 +179,25 @@
       ],
       "behaviors": [],
       "source": "packages/ui/src/components/checkbox/checkbox.demo.tsx"
+    },
+    {
+      "slug": "collapsible",
+      "name": "Collapsible",
+      "category": "Data and product patterns",
+      "description": "Shows and hides one panel under a full-width trigger, like the fee breakdown on an auction lot. The chevron turns when open and the panel height animates.",
+      "usedBy": [
+        "iron-sniper",
+        "estate-comp",
+        "park-slip-maps"
+      ],
+      "uiSdk": [
+        "@ui-sdk/react/collapsible"
+      ],
+      "behaviors": [
+        "disclosure",
+        "height animation"
+      ],
+      "source": "packages/ui/src/components/collapsible/collapsible.demo.tsx"
     },
     {
       "slug": "combobox",
@@ -260,6 +354,113 @@
       "source": "packages/ui/src/patterns/highlight-band/highlight-band.demo.tsx"
     },
     {
+      "slug": "hover-card",
+      "name": "Hover card",
+      "category": "Overlays and feedback",
+      "description": "Previews where a link goes when someone rests on it or tabs to it, like an owner's card from a filings table. The link still navigates, and everything in the card lives on the linked page too.",
+      "usedBy": [
+        "opening-radar",
+        "estate-comp"
+      ],
+      "uiSdk": [
+        "@ui-sdk/react/hover-card"
+      ],
+      "behaviors": [
+        "createPopup",
+        "anchored placement",
+        "hover intent"
+      ],
+      "source": "packages/ui/src/components/hover-card/hover-card.demo.tsx"
+    },
+    {
+      "slug": "icon-button",
+      "name": "Icon Button",
+      "category": "Primitives",
+      "description": "A square or round button that shows only an icon. Its accessible name is required, so a bookmark or close control always says what it does.",
+      "usedBy": [
+        "opening-radar",
+        "iron-sniper",
+        "park-slip-maps",
+        "estate-comp"
+      ],
+      "uiSdk": [
+        "@ui-sdk/react/button"
+      ],
+      "behaviors": [],
+      "source": "packages/ui/src/components/icon-button/icon-button.demo.tsx"
+    },
+    {
+      "slug": "kbd",
+      "name": "Kbd",
+      "category": "Primitives",
+      "description": "A keycap for shortcuts in help text, menus and tooltips. KbdCombo joins several keys with a thin plus sign.",
+      "usedBy": [
+        "opening-radar",
+        "iron-sniper",
+        "park-slip-maps",
+        "estate-comp"
+      ],
+      "uiSdk": [
+        "@ui-sdk/react/primitive"
+      ],
+      "behaviors": [
+        "renderElement"
+      ],
+      "source": "packages/ui/src/components/kbd/kbd.demo.tsx"
+    },
+    {
+      "slug": "key-value-list",
+      "name": "Key value list",
+      "category": "Data and product patterns",
+      "description": "Labelled facts and money lines in a real description list. Hairlines between rows, a firmer rule above the total, and an inverse tone for deep panels.",
+      "usedBy": [
+        "opening-radar",
+        "park-slip-maps",
+        "estate-comp"
+      ],
+      "uiSdk": [
+        "@ui-sdk/react/primitive"
+      ],
+      "behaviors": [],
+      "source": "packages/ui/src/components/key-value-list/key-value-list.demo.tsx"
+    },
+    {
+      "slug": "link",
+      "name": "Link",
+      "category": "Navigation and search",
+      "description": "Goes somewhere. Inline links sit in running copy, standalone links lead to the next page, subtle links stay quiet in dense rows. External links say they open a new tab.",
+      "usedBy": [
+        "opening-radar",
+        "iron-sniper",
+        "park-slip-maps",
+        "estate-comp"
+      ],
+      "uiSdk": [
+        "@ui-sdk/react/primitive"
+      ],
+      "behaviors": [
+        "renderElement"
+      ],
+      "source": "packages/ui/src/components/link/link.demo.tsx"
+    },
+    {
+      "slug": "media-frame",
+      "name": "Media frame",
+      "category": "Data and product patterns",
+      "description": "A cropped product photo at a fixed aspect ratio with an optional caption chip. No shadow and no scrim, so the photo carries the frame.",
+      "usedBy": [
+        "opening-radar",
+        "iron-sniper",
+        "park-slip-maps",
+        "estate-comp"
+      ],
+      "uiSdk": [
+        "@ui-sdk/react/primitive"
+      ],
+      "behaviors": [],
+      "source": "packages/ui/src/patterns/media-frame/media-frame.demo.tsx"
+    },
+    {
       "slug": "number-input",
       "name": "Number input",
       "category": "Forms and inputs",
@@ -291,6 +492,22 @@
       ],
       "behaviors": [],
       "source": "packages/ui/src/components/pagination/pagination.demo.tsx"
+    },
+    {
+      "slug": "plan-card",
+      "name": "Plan card",
+      "category": "Data and product patterns",
+      "description": "One pricing plan: name, price and cadence, a checked feature list and its action. The featured plan gets a solid accent edge.",
+      "usedBy": [
+        "opening-radar",
+        "iron-sniper",
+        "estate-comp"
+      ],
+      "uiSdk": [
+        "@ui-sdk/react/button"
+      ],
+      "behaviors": [],
+      "source": "packages/ui/src/patterns/plan-card/plan-card.demo.tsx"
     },
     {
       "slug": "popover",
@@ -421,7 +638,7 @@
       "slug": "selectable-table",
       "name": "Selectable table",
       "category": "Data and product patterns",
-      "description": "A data grid with one tab stop, arrow keys through rows and columns, and a single selected row that drives a detail panel or drawer.",
+      "description": "A data grid with one tab stop, arrow keys through rows and columns, and either one selected row that drives a detail panel or a checkbox column for picking many rows at once.",
       "usedBy": [
         "opening-radar",
         "iron-sniper",
@@ -456,6 +673,26 @@
       ],
       "behaviors": [],
       "source": "packages/ui/src/components/separator/separator.demo.tsx"
+    },
+    {
+      "slug": "skeleton",
+      "name": "Skeleton",
+      "category": "Overlays and feedback",
+      "description": "A flat gray placeholder in the shape of content that is still loading, with a gentle pulse that stops under reduced motion. Hidden from screen readers; the group around it says what is loading.",
+      "usedBy": [
+        "opening-radar",
+        "iron-sniper",
+        "park-slip-maps",
+        "estate-comp"
+      ],
+      "uiSdk": [
+        "@ui-sdk/react/primitive"
+      ],
+      "behaviors": [
+        "renderElement",
+        "aria-busy"
+      ],
+      "source": "packages/ui/src/components/skeleton/skeleton.demo.tsx"
     },
     {
       "slug": "slider",
@@ -504,6 +741,23 @@
       "source": "packages/ui/src/patterns/spread-metric/spread-metric.demo.tsx"
     },
     {
+      "slug": "stat-group",
+      "name": "Stat group",
+      "category": "Data and product patterns",
+      "description": "A row of measured numbers under thin rules, one description list for the set. Wraps to two columns when its container runs narrow.",
+      "usedBy": [
+        "opening-radar",
+        "iron-sniper",
+        "park-slip-maps",
+        "estate-comp"
+      ],
+      "uiSdk": [
+        "@ui-sdk/react/primitive"
+      ],
+      "behaviors": [],
+      "source": "packages/ui/src/patterns/stat-group/stat-group.demo.tsx"
+    },
+    {
       "slug": "switch",
       "name": "Switch",
       "category": "Forms and inputs",
@@ -536,6 +790,22 @@
         "createRovingFocus"
       ],
       "source": "packages/ui/src/components/tabs/tabs.demo.tsx"
+    },
+    {
+      "slug": "tag",
+      "name": "Tag",
+      "category": "Forms and inputs",
+      "description": "A chip you can act on. Toggle a filter on and off, or remove a city from a saved search with its X, Backspace or Delete. Badge stays the static label.",
+      "usedBy": [
+        "opening-radar",
+        "iron-sniper",
+        "estate-comp"
+      ],
+      "uiSdk": [
+        "@ui-sdk/react/button"
+      ],
+      "behaviors": [],
+      "source": "packages/ui/src/components/tag/tag.demo.tsx"
     },
     {
       "slug": "text-area-field",
