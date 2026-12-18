@@ -1,4 +1,4 @@
-import { createReadStream, existsSync, mkdirSync, statSync } from "node:fs"
+import { createReadStream, existsSync, mkdirSync, readdirSync, statSync } from "node:fs"
 import { createServer } from "node:http"
 import { extname, join, normalize } from "node:path"
 import { fileURLToPath } from "node:url"
@@ -63,6 +63,7 @@ const rgb = (css) => css.match(/\d+(\.\d+)?/g).slice(0, 3).map(Number)
 try {
   browser = await chromium.launch()
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 })
+  await context.grantPermissions(["clipboard-read", "clipboard-write"], { origin: base })
   const page = await context.newPage()
   page.on("console", (msg) => {
     if (msg.type() === "error" || msg.type() === "warning") problems.push(`console ${msg.type()}: ${msg.text()}`)
@@ -207,12 +208,205 @@ try {
   await confirm.getByRole("button", { name: "Keep reviewing" }).click()
   await confirm.waitFor({ state: "hidden" })
   check("settlement dialog closes on Keep reviewing", !(await confirm.isVisible()))
+
+  // Theme switching from the Overview cards survives a reload, with and without ?theme= in the URL.
+  await go("/?theme=bistro-burgundy")
+  await page.getByRole("button", { name: "Use Forge Ochre" }).click()
+  await page.waitForFunction(() => document.querySelector("[data-theme]")?.getAttribute("data-theme") === "forge-ochre")
+  check("overview card sets ?theme=forge-ochre", page.url().includes("theme=forge-ochre"))
+  await page.reload({ waitUntil: "networkidle" })
+  check("theme survives a reload", (await page.locator("[data-theme]").first().getAttribute("data-theme")) === "forge-ochre")
+  await go("/")
+  check("theme survives a visit without ?theme=", (await page.locator("[data-theme]").first().getAttribute("data-theme")) === "forge-ochre")
+  check("overview card shows the active theme", await page.getByRole("button", { name: "Active theme" }).isVisible())
+
+  // Command palette: arrows move the highlight, Enter navigates, Escape closes.
+  await go("/components/button")
+  await page.keyboard.press("Control+k")
+  await page.getByRole("dialog").waitFor({ state: "visible" })
+  await page.keyboard.type("slider")
+  await page.keyboard.press("ArrowDown")
+  await page.keyboard.press("ArrowUp")
+  await page.keyboard.press("Enter")
+  await page.waitForURL(/\/components\/slider/)
+  check("palette arrows and Enter navigate to Slider", page.url().includes("/components/slider"))
+  await page.getByRole("dialog").waitFor({ state: "hidden" })
+  await page.waitForTimeout(300)
+  await page.keyboard.press("Control+k")
+  await page.getByRole("dialog").waitFor({ state: "visible" })
+  await page.waitForTimeout(300)
+  await page.keyboard.press("Escape")
+  await page.getByRole("dialog").waitFor({ state: "hidden" })
+  check("palette closes on Escape", (await page.getByRole("dialog").count()) === 0)
+
+  // Left rail: name filter and Used by venture filter.
+  const rail = page.getByRole("complementary", { name: "Component library" })
+  await rail.getByRole("textbox", { name: "Filter components" }).fill("calendar")
+  check("name filter keeps Rate calendar", await rail.getByRole("link", { name: "Rate calendar" }).isVisible())
+  check("name filter drops Button", (await rail.getByRole("link", { name: "Button", exact: true }).count()) === 0)
+  await rail.getByRole("textbox", { name: "Filter components" }).fill("")
+  await rail.getByRole("combobox", { name: "Used by" }).click()
+  await page.getByRole("option", { name: "park-slip-maps" }).click()
+  check("Used by park-slip-maps keeps Price rate grid", await rail.getByRole("link", { name: "Price rate grid" }).isVisible())
+  check("Used by park-slip-maps drops Selectable table", (await rail.getByRole("link", { name: "Selectable table" }).count()) === 0)
+
+  // Inspector: refresh the agent snapshot and run a real act() against the live canvas.
+  await go("/components/switch")
+  const liveSwitch = page.getByRole("region", { name: /Live canvas/ }).getByRole("switch").first()
+  const before = await liveSwitch.getAttribute("aria-checked")
+  await page.getByRole("button", { name: "Refresh snapshot" }).click()
+  check("snapshot exposes setChecked", (await page.getByLabel("Agent snapshot").innerText()).includes("setChecked"))
+  await page.getByRole("textbox", { name: "Arguments as JSON" }).fill(before === "true" ? "[false]" : "[true]")
+  await page.getByRole("button", { name: "Run act()" }).click()
+  await page.getByLabel("Agent result").waitFor()
+  check("act() reports ok", (await page.getByLabel("Agent result").innerText()).includes('"ok": true'))
+  check("act() flips the live switch", (await liveSwitch.getAttribute("aria-checked")) !== before)
+
+  // React code tab copies exactly what it shows.
+  await page.getByRole("tab", { name: "React code" }).click()
+  const shown = await page.getByRole("tabpanel", { name: "React code" }).locator("pre code").first().innerText()
+  await page.getByRole("button", { name: "Copy" }).first().click()
+  const copied = await page.evaluate(() => navigator.clipboard.readText())
+  check("Copy puts the usage snippet on the clipboard", copied === shown, JSON.stringify([copied.slice(0, 80), shown.slice(0, 80)]))
+
+  // Compare all 4 on several components: four themes, and nothing clipped inside a quadrant.
+  for (const slug of ["selectable-table", "rate-calendar", "price-rate-grid", "top-nav", "sms-alert-card", "pagination"]) {
+    await go(`/components/${slug}?view=compare`)
+    const canvas = page.getByRole("region", { name: /Live canvas/ })
+    check(`${slug} compare shows four themes`, (await canvas.locator("[data-theme]").count()) === 4)
+    const clipped = await canvas.evaluate((root) =>
+      [...root.querySelectorAll("*")]
+        .filter((el) => {
+          if (el.closest(".pp-visually-hidden") || el.matches(".pp-price-rate-grid-list, .pp-tabs-list, .pp-topnav-links, .pp-topnav-search")) return false
+          const overflow = getComputedStyle(el).overflowX
+          return overflow !== "visible" && el.clientWidth > 2 && el.scrollWidth > el.clientWidth + 1
+        })
+        .map((el) => `${el.className}`.slice(0, 60)),
+    )
+    check(`${slug} compare has nothing clipped`, clipped.length === 0, clipped.join(", "))
+  }
+  await go("/components/selectable-table?view=compare")
+  check("compare table keeps the Status column visible", await page.getByRole("region", { name: /Live canvas/ }).getByRole("columnheader", { name: "Status" }).first().isVisible())
+  await page.evaluate(() => localStorage.removeItem("pp-design-library-theme"))
 } catch (error) {
   problems.push(`script error: ${error.stack ?? error}`)
 } finally {
   await browser?.close()
-  await new Promise((resolve) => server.close(resolve))
 }
+
+
+// Phone and tablet: no route may scroll sideways, and the key screens are saved for review.
+const SLUGS = ["components", "patterns"].flatMap((dir) => readdirSync(join(root, "packages/ui/src", dir)))
+const ROUTES = [
+  "/",
+  "/foundations",
+  "/components",
+  "/matrix",
+  ...THEMES.map(([theme]) => `/compositions/${{ "bistro-burgundy": "opening-radar", "forge-ochre": "iron-sniper", "aegean-coral": "park-slip-maps", "racing-claret": "estate-comp" }[theme]}`),
+  ...SLUGS.flatMap((slug) => [`/components/${slug}`, `/components/${slug}?view=compare`]),
+]
+const VIEWPORTS = [
+  ["mobile", 390, 844],
+  ["tablet", 768, 1024],
+]
+let responsiveBrowser
+try {
+  responsiveBrowser = await chromium.launch()
+  for (const [label, width, height] of VIEWPORTS) {
+    const context = await responsiveBrowser.newContext({ viewport: { width, height }, deviceScaleFactor: 1, hasTouch: label === "mobile" })
+    const page = await context.newPage()
+    page.on("console", (msg) => {
+      if (msg.type() === "error" || msg.type() === "warning") problems.push(`${label} console ${msg.type()}: ${msg.text()}`)
+    })
+    page.on("pageerror", (error) => problems.push(`${label} page error: ${error.message}`))
+    page.on("requestfailed", (request) => problems.push(`${label} request failed: ${request.url()} ${request.failure()?.errorText}`))
+    page.on("response", (response) => {
+      if (response.status() >= 400) problems.push(`${label} HTTP ${response.status()}: ${response.url()}`)
+    })
+    const open = async (path) => {
+      await page.goto(`${base}${path}`, { waitUntil: "networkidle" })
+      await page.evaluate(() => document.fonts.ready)
+    }
+    const shot = async (name, fullPage = true) => {
+      await page.waitForTimeout(300)
+      const path = join(outDir, `${label}-${name}.png`)
+      await page.screenshot({ path, fullPage })
+      shots.push(path)
+    }
+
+    const overflowing = []
+    for (const route of ROUTES) {
+      await open(route)
+      const extra = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
+      if (extra > 0) overflowing.push(`${route} (+${extra}px)`)
+    }
+    check(`${label} ${width}px: no horizontal page overflow on ${ROUTES.length} routes`, overflowing.length === 0, overflowing.join(", "))
+
+    for (const [name, path] of [
+      ["01-overview", "/?theme=bistro-burgundy"],
+      ["02-foundations", "/foundations?theme=aegean-coral"],
+      ["03-workbench-button", "/components/button?theme=forge-ochre"],
+      ["04-compare-selectable-table", "/components/selectable-table?view=compare"],
+      ["05-rate-calendar", "/components/rate-calendar?theme=aegean-coral"],
+      ["06-matrix", "/matrix"],
+      ["07-opening-radar", "/compositions/opening-radar"],
+      ["08-iron-sniper", "/compositions/iron-sniper"],
+      ["09-slipmap", "/compositions/park-slip-maps"],
+      ["10-estate-comp", "/compositions/estate-comp"],
+    ]) {
+      await open(path)
+      await shot(name, name !== "06-matrix")
+    }
+
+    if (label === "mobile") {
+      await open("/components/button")
+      check("mobile header scrolls away instead of sticking", (await page.locator("header").first().evaluate((el) => getComputedStyle(el).position)) !== "sticky")
+      await page.getByRole("button", { name: "All components" }).click()
+      const railDrawer = page.getByRole("dialog", { name: "Components" })
+      await railDrawer.waitFor({ state: "visible" })
+      await page.waitForTimeout(800)
+      const railBox = await railDrawer.boundingBox()
+      check("mobile component drawer fits the screen", !!railBox && railBox.x >= -2 && railBox.x + railBox.width <= width + 1, JSON.stringify(railBox))
+      await shot("11-component-drawer", false)
+      await railDrawer.getByRole("link", { name: "Slider" }).click()
+      await page.waitForURL(/\/components\/slider/)
+      await railDrawer.waitFor({ state: "hidden" })
+      check("mobile drawer navigates and closes", page.url().includes("/components/slider"))
+
+      await page.getByRole("button", { name: /Search components/ }).click()
+      await page.getByRole("dialog").waitFor({ state: "visible" })
+      await page.keyboard.type("tabs")
+      await page.keyboard.press("Enter")
+      await page.waitForURL(/\/components\/tabs/)
+      check("mobile search icon opens the palette", page.url().includes("/components/tabs"))
+
+      await open("/compositions/opening-radar")
+      await page.getByRole("button", { name: "Open full profile" }).click()
+      const profile = page.getByRole("dialog")
+      await profile.waitFor({ state: "visible" })
+      await page.waitForTimeout(500)
+      const profileBox = await profile.boundingBox()
+      check("mobile profile drawer stays on screen", !!profileBox && profileBox.x >= -1 && profileBox.x + profileBox.width <= width + 1, JSON.stringify(profileBox))
+      await shot("12-opening-radar-drawer", false)
+      await page.keyboard.press("Escape")
+
+      await open("/compositions/estate-comp")
+      await page.getByRole("button", { name: "Send the settlement" }).click()
+      const confirm = page.getByRole("dialog", { name: /Send the settlement/ })
+      await confirm.waitFor({ state: "visible" })
+      await page.waitForTimeout(400)
+      const confirmBox = await confirm.boundingBox()
+      check("mobile settlement dialog fits the screen", !!confirmBox && confirmBox.x >= 0 && confirmBox.x + confirmBox.width <= width, JSON.stringify(confirmBox))
+      await shot("13-estate-comp-dialog", false)
+    }
+    await context.close()
+  }
+} catch (error) {
+  problems.push(`responsive script error: ${error.stack ?? error}`)
+} finally {
+  await responsiveBrowser?.close()
+}
+await new Promise((resolve) => server.close(resolve))
 
 console.log(`checks passed: ${checks.filter((c) => c.ok).length}/${checks.length}`)
 console.log(`screenshots: ${shots.length} in ${outDir}`)

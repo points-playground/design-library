@@ -1,5 +1,7 @@
 @layer components {
   .pp-topnav {
+    container-type: inline-size;
+    box-sizing: border-box;
     width: 100%;
     background-color: var(--pp-nav-bg);
     color: var(--pp-nav-fg);
@@ -14,7 +16,7 @@
     justify-content: space-between;
     gap: 24px;
     min-height: 72px;
-    padding-inline: clamp(20px, 5vw, 80px);
+    padding-inline: clamp(20px, 5cqi, 80px);
     border-bottom: 1px solid var(--pp-hairline);
   }
   .pp-topnav-start {
@@ -227,5 +229,42 @@
     border-bottom-color: var(--pp-accent);
     color: var(--pp-accent-ink);
     font-weight: 600;
+  }
+}
+
+/* Narrow containers: the bar wraps, links scroll sideways and secondary meta text steps aside. */
+@layer components {
+  @container (max-width: 760px) {
+    .pp-topnav-bar {
+      flex-wrap: wrap;
+      gap: 12px 16px;
+      padding-block: 12px;
+      min-height: 0;
+    }
+    .pp-topnav-start {
+      flex-wrap: wrap;
+      gap: 8px 24px;
+      min-width: 0;
+      max-width: 100%;
+    }
+    .pp-topnav-links {
+      max-width: 100%;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .pp-topnav[data-layout="underline"] .pp-topnav-links {
+      min-height: 40px;
+    }
+    .pp-topnav-meta {
+      display: none;
+    }
+    .pp-topnav-search {
+      max-width: 100%;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .pp-topnav-masthead {
+      flex-wrap: wrap;
+    }
   }
 }

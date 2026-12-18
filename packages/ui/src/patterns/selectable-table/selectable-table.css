@@ -125,8 +125,20 @@
     background-color: var(--pp-surface);
     box-shadow: var(--pp-shadow-card);
   }
-  .pp-table-card[data-wide] > .pp-selectable-table {
+  .pp-table-card[data-wide] > .pp-selectable-table:not([data-condensed]) {
     min-width: 640px;
+  }
+  .pp-selectable-table[data-condensed] .pp-selectable-table-header,
+  .pp-selectable-table[data-condensed] .pp-selectable-table-cell {
+    padding-inline: 12px;
+  }
+  .pp-selectable-table[data-variant="card"][data-condensed] .pp-selectable-table-header:first-child,
+  .pp-selectable-table[data-variant="card"][data-condensed] .pp-selectable-table-cell:first-child {
+    padding-inline-start: 16px;
+  }
+  .pp-selectable-table[data-variant="card"][data-condensed] .pp-selectable-table-header:last-child,
+  .pp-selectable-table[data-variant="card"][data-condensed] .pp-selectable-table-cell:last-child {
+    padding-inline-end: 16px;
   }
 }
 @layer components {

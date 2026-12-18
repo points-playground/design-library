@@ -165,3 +165,38 @@ test("an agent can select and clear a row by its name", async () => {
   expect(cleared.ok, cleared.error?.message).toBe(true)
   expect(row("Hanami Handroll")).toHaveAttribute("aria-selected", "false")
 })
+
+test("drops hideBelow columns while the container is narrow and brings them back when it widens", () => {
+  let notify: () => void = () => {}
+  vi.stubGlobal(
+    "ResizeObserver",
+    class {
+      constructor(callback: () => void) {
+        notify = callback
+      }
+      observe() {}
+      disconnect() {}
+    },
+  )
+  let width = 360
+  const spy = vi.spyOn(HTMLElement.prototype, "clientWidth", "get").mockImplementation(() => width)
+  try {
+    render(
+      <div>
+        <Table columns={[columns[0]!, { ...columns[1]!, hideBelow: 600 }, columns[2]!]} />
+      </div>,
+    )
+    const table = screen.getByRole("grid", { name: "New openings" })
+    expect(within(table).queryByRole("columnheader", { name: "Owner entity" })).toBeNull()
+    expect(within(table).getAllByRole("columnheader")).toHaveLength(2)
+    expect(table).toHaveAttribute("data-condensed")
+
+    width = 900
+    act(() => notify())
+    expect(within(table).getByRole("columnheader", { name: "Owner entity" })).toBeInTheDocument()
+    expect(table).not.toHaveAttribute("data-condensed")
+  } finally {
+    spy.mockRestore()
+    vi.unstubAllGlobals()
+  }
+})

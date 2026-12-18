@@ -110,7 +110,7 @@ export const meta: DemoMeta = {
 export function Demo({ values }: DemoProps) {
   const layout = str(values, "layout", "underline") as TopNavLayout
   return (
-    <div style={{ width: "100%", minWidth: 760 }}>
+    <div style={{ width: "100%" }}>
       <TopNav key={layout} layout={layout} {...PRESETS[layout]} />
     </div>
   )

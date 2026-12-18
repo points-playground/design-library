@@ -5,19 +5,20 @@ import { DEMOS } from "../registry/discover"
 
 export function CompareMatrix() {
   return (
-    <div className="flex flex-col gap-6 px-10 pt-8 pb-16">
+    <div className="flex min-w-0 flex-col gap-6 px-4 pt-6 pb-16 sm:px-8 sm:pt-8 xl:px-10">
       <div className="flex max-w-3xl flex-col gap-2">
-        <h1 className="pp-display text-[34px] leading-[1.1]">Theme matrix</h1>
+        <h1 className="pp-display text-[30px] leading-[1.1] sm:text-[34px]">Theme matrix</h1>
         <p className="text-[15px] leading-[1.55] text-(--pp-ink-2)">
           The same {DEMOS.length} components, each rendered once inside every theme. A component that only looks right in one
           column is a bug in the component, and this page is where it shows.
         </p>
+        <p className="text-[13.5px] text-(--pp-ink-3) xl:hidden">The matrix is 1280px wide. Scroll it sideways to see every theme.</p>
       </div>
-      <div className="overflow-x-auto rounded-(--pp-radius-lg) border border-(--pp-hairline)">
+      <div className="relative overflow-x-auto rounded-(--pp-radius-lg) border border-(--pp-hairline)">
         <table className="w-full min-w-[1280px] table-fixed border-collapse">
           <caption className="pp-visually-hidden">Every component in all four themes</caption>
           <colgroup>
-            <col className="w-48" />
+            <col className="w-40" />
             {THEMES.map((theme) => (
               <col key={theme.id} />
             ))}
@@ -53,7 +54,7 @@ export function CompareMatrix() {
                       <NavLink to={{ page: "components", slug: meta.slug }}>{meta.name}</NavLink>
                     </th>
                     {THEMES.map((theme) => (
-                      <td key={theme.id} data-theme={theme.id} className="overflow-hidden border-l border-(--pp-hairline-soft) p-4">
+                      <td key={theme.id} data-theme={theme.id} className="overflow-hidden border-l border-(--pp-hairline-soft) p-3">
                         <div className="flex min-h-24 items-center justify-center overflow-hidden" inert>
                           <MatrixPreview />
                         </div>

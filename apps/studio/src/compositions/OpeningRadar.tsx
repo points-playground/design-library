@@ -214,7 +214,6 @@ const COLUMNS: readonly TableColumn<Filing>[] = [
   {
     id: "restaurant",
     header: "Restaurant",
-    width: "24%",
     cell: (row) => (
       <span className="flex flex-col gap-0.5">
         <span className="text-[15px] font-semibold text-(--pp-ink)">{row.restaurant}</span>
@@ -222,14 +221,15 @@ const COLUMNS: readonly TableColumn<Filing>[] = [
       </span>
     ),
   },
-  { id: "entity", header: "Owner entity", cell: (row) => row.entity },
-  { id: "neighborhood", header: "Neighborhood", cell: (row) => row.neighborhood },
-  { id: "status", header: "Status", cell: (row) => statusBadge(row.status) },
+  { id: "entity", header: "Owner entity", hideBelow: 760, cell: (row) => row.entity },
+  { id: "neighborhood", header: "Neighborhood", hideBelow: 600, cell: (row) => row.neighborhood },
+  { id: "status", header: "Status", width: "176px", cell: (row) => statusBadge(row.status) },
   {
     id: "filed",
     header: "Filed",
     align: "end",
-    width: "11%",
+    width: "88px",
+    hideBelow: 440,
     cell: (row) => <span className="pp-mono text-[13px] text-(--pp-ink-2)">{row.filed}</span>,
   },
 ]
@@ -239,9 +239,10 @@ function OwnerProfile({ filing }: { filing: Filing }) {
   const reachable = filing.phone.startsWith("(")
   return (
     <div className="flex flex-col gap-5">
-      <div className="flex gap-2">
+      <div className="flex flex-wrap gap-2">
         <Button
           block
+          className="flex-[1_1_220px]"
           disabled={!reachable}
           focusableWhenDisabled
           onClick={() => toast(`Calling ${filing.owner}`, { description: filing.phone })}
@@ -336,14 +337,14 @@ export function OpeningRadar() {
         }
       />
 
-      <section className="grid grid-cols-[minmax(0,1fr)_minmax(0,0.95fr)] items-center gap-12 px-12 pt-12 pb-14">
+      <section className="grid grid-cols-1 items-center gap-10 px-5 pt-8 pb-14 @2xl:px-8 @4xl:grid-cols-[minmax(0,1fr)_minmax(0,0.95fr)] @4xl:gap-12 @4xl:px-12 @4xl:pt-12">
         <div className="flex flex-col gap-5">
-          <h2 className="pp-display text-[50px] leading-[1.02]">Every new restaurant, before Google Maps has heard of it.</h2>
-          <p className="max-w-xl text-[17px] leading-[1.6] text-(--pp-ink-2)">
+          <h2 className="pp-display text-[34px] leading-[1.05] text-balance @2xl:text-[42px] @5xl:text-[50px] @5xl:leading-[1.02]">Every new restaurant, before Google Maps has heard of it.</h2>
+          <p className="max-w-xl text-[16px] leading-[1.6] text-(--pp-ink-2) @2xl:text-[17px]">
             Opening Radar reads yesterday's TABC filings, finds the owner behind each LLC and texts you their cell by 7 AM.
             You reach them a month or two before the first Yelp review.
           </p>
-          <div className="flex items-center gap-4 pt-1">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-1">
             <Button size="lg">Start a free week</Button>
             <span className="text-[14px] text-(--pp-ink-3)">Then $149 a month per metro</span>
           </div>
@@ -354,7 +355,7 @@ export function OpeningRadar() {
             alt="Papered-over storefront at 1204 E 6th St, Austin"
             className="aspect-[5/4] w-full rounded-(--pp-radius-lg) object-cover"
           />
-          <div className="absolute -bottom-8 -left-8 w-[400px]">
+          <div className="relative z-1 -mt-12 px-3 @xl:px-6 @4xl:absolute @4xl:-bottom-8 @4xl:-left-8 @4xl:mt-0 @4xl:w-[400px] @4xl:px-0">
             <SmsAlertCard
               sender="Your 7 AM text, Wednesday"
               time="7:02 AM PT"
@@ -383,14 +384,14 @@ export function OpeningRadar() {
         description="Each license is traced through the Secretary of State to a person, then ranked by how soon their kitchen starts buying."
         overlap={132}
       >
-        <div className="grid grid-cols-[minmax(0,1fr)_380px] overflow-hidden rounded-(--pp-radius-lg) border border-(--pp-hairline) bg-white shadow-(--pp-shadow-card)">
+        <div className="grid grid-cols-1 overflow-hidden rounded-(--pp-radius-lg) @5xl:grid-cols-[minmax(0,1fr)_380px] border border-(--pp-hairline) bg-white shadow-(--pp-shadow-card)">
           <div className="flex min-w-0 flex-col">
-            <div className="flex items-center justify-between gap-4 px-6 py-4">
+            <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 px-4 py-4 @2xl:px-6">
               <h3 className="flex items-baseline gap-2 text-[19px] font-semibold text-(--pp-ink)">
                 New openings
                 <span className="pp-mono text-[13px] font-normal text-(--pp-ink-3)">{rows.length}</span>
               </h3>
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <FilterBar aria-label="Filter filings" tone="accent" facets={FACETS} value={filters} onValueChange={setFilters} />
                 <Button
                   variant="secondary"
@@ -413,7 +414,7 @@ export function OpeningRadar() {
                 onValueChange={(value) => value && setSelected(value)}
               />
             ) : (
-              <div className="p-8">
+              <div className="p-5 @2xl:p-8">
                 <EmptyState
                   icon={SearchX}
                   title="No filings match these filters"
@@ -429,7 +430,7 @@ export function OpeningRadar() {
           </div>
           <aside
             aria-label={active ? `Owner profile for ${active.owner}` : "Owner profile"}
-            className="flex flex-col gap-5 border-l border-(--pp-hairline) p-6"
+            className="flex flex-col gap-5 border-t border-(--pp-hairline) p-5 @2xl:p-6 @5xl:border-t-0 @5xl:border-l"
           >
             {active ? (
               <>

@@ -7,17 +7,17 @@ import { navigate, setTheme } from "../router"
 export function Overview({ theme }: { theme: ThemeId }) {
   const groups = groupDemos("all")
   return (
-    <div className="mx-auto flex max-w-[1240px] flex-col gap-14 px-10 pt-12 pb-20">
+    <div className="mx-auto flex max-w-[1240px] flex-col gap-14 px-5 pt-10 pb-20 sm:px-10 sm:pt-12">
       <section aria-labelledby="overview-title" className="flex max-w-3xl flex-col gap-4">
-        <h1 id="overview-title" className="pp-display text-[52px] leading-[1.04]">
-          The components every points-playground product is built from.
+        <h1 id="overview-title" className="pp-display text-[34px] leading-[1.08] text-balance sm:text-[44px] lg:text-[52px] lg:leading-[1.04]">
+          Shared components for every Points&nbsp;Playground product.
         </h1>
-        <p className="text-[17px] leading-[1.6] text-(--pp-ink-2)">
+        <p className="text-[16px] leading-[1.6] text-pretty text-(--pp-ink-2) sm:text-[17px]">
           <code className="pp-mono text-[14px]">@pp/tokens</code> holds the four approved Pa6 themes and{" "}
           <code className="pp-mono text-[14px]">@pp/ui</code> holds the components, each one a thin skin over Vercel UI SDK
           behavior. Opening Radar, Iron Sniper, Slipmap and Estate Comp install both and pick a theme with one attribute.
         </p>
-        <div className="flex gap-3 pt-2">
+        <div className="flex flex-wrap gap-3 pt-2">
           <Button onClick={() => navigate({ page: "components" })}>Browse {DEMOS.length} components</Button>
           <Button variant="secondary" onClick={() => navigate({ page: "compositions" })}>
             See the four products
@@ -29,7 +29,7 @@ export function Overview({ theme }: { theme: ThemeId }) {
         <h2 id="themes-title" className="pp-display text-[26px]">
           Four themes on crisp white
         </h2>
-        <ul className="grid grid-cols-2 gap-5">
+        <ul className="grid grid-cols-1 gap-5 md:grid-cols-2">
           {THEMES.map((item) => (
             <li
               key={item.id}
@@ -37,7 +37,7 @@ export function Overview({ theme }: { theme: ThemeId }) {
               className="flex flex-col overflow-hidden rounded-(--pp-radius-lg) border border-(--pp-hairline)"
             >
               <div aria-hidden="true" className="h-1.5 bg-(--pp-accent)" />
-              <div className="flex flex-1 flex-col gap-3 p-6">
+              <div className="flex flex-1 flex-col gap-3 p-5 sm:p-6">
                 <div className="flex items-baseline justify-between gap-3">
                   <h3 className="pp-display text-[24px] leading-tight">{item.product}</h3>
                   <span className="text-[13px] text-(--pp-ink-3)">{item.name}</span>
@@ -56,7 +56,7 @@ export function Overview({ theme }: { theme: ThemeId }) {
                   {item.fonts.display === item.fonts.body ? item.fonts.display : `${item.fonts.display} and ${item.fonts.body}`}{" "}
                   with {item.fonts.mono}
                 </p>
-                <div className="mt-auto flex items-center gap-2 pt-2">
+                <div className="mt-auto flex flex-wrap items-center gap-2 pt-2">
                   <Button
                     size="sm"
                     variant={theme === item.id ? "secondary" : "primary"}
@@ -83,7 +83,7 @@ export function Overview({ theme }: { theme: ThemeId }) {
         <h2 id="index-title" className="pp-display text-[26px]">
           What is in the library
         </h2>
-        <div className="grid grid-cols-5 gap-6">
+        <div className="grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
           {groups.map((group) => (
             <div key={group.category} className="flex flex-col gap-2">
               <h3 className="flex items-center gap-2 text-[13.5px] font-semibold text-(--pp-ink)">

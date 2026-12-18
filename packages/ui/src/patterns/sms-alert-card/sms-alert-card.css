@@ -1,5 +1,7 @@
 @layer components {
   .pp-sms-alert-card {
+    container-type: inline-size;
+    box-sizing: border-box;
     position: relative;
     display: flex;
     flex-direction: column;
@@ -141,5 +143,21 @@
   .pp-sms-alert-chip[data-tone="positive"] {
     background-color: var(--pp-positive-wash);
     color: var(--pp-positive);
+  }
+}
+
+/* In a phone column each alert row stacks: who and where on top, the number and status beneath. */
+@layer components {
+  @container (max-width: 400px) {
+    .pp-sms-alert-card-row {
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 6px 12px;
+    }
+    .pp-sms-alert-card-row-text {
+      grid-column: 1 / -1;
+    }
+    .pp-sms-alert-card-row-badge {
+      justify-content: flex-end;
+    }
   }
 }

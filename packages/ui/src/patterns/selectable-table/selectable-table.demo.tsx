@@ -36,8 +36,8 @@ const filingColumns: TableColumn<Filing>[] = [
       </>
     ),
   },
-  { id: "entity", header: "Owner entity", width: "28%", cell: (row) => row.entity },
-  { id: "neighborhood", header: "Neighborhood", cell: (row) => row.neighborhood },
+  { id: "entity", header: "Owner entity", width: "28%", hideBelow: 720, cell: (row) => row.entity },
+  { id: "neighborhood", header: "Neighborhood", hideBelow: 600, cell: (row) => row.neighborhood },
   {
     id: "status",
     header: "Status",
@@ -73,10 +73,10 @@ const usd = (n: number) => `$${n.toLocaleString("en-US")}`
 const lotColumns: TableColumn<Lot>[] = [
   { id: "lot", header: "Lot", width: "10%", cell: (row) => <span className="pp-mono">{row.lot}</span> },
   { id: "item", header: "Item", width: "38%", cell: (row) => <span className="pp-display">{row.item}</span> },
-  { id: "sold", header: "Sold", cell: (row) => row.sold },
-  { id: "estimate", header: "Estimate", align: "end", cell: (row) => <span className="pp-mono">{usd(row.estimate)}</span> },
+  { id: "sold", header: "Sold", hideBelow: 640, cell: (row) => row.sold },
+  { id: "estimate", header: "Estimate", align: "end", hideBelow: 520, cell: (row) => <span className="pp-mono">{usd(row.estimate)}</span> },
   { id: "hammer", header: "Hammer", align: "end", cell: (row) => <strong className="pp-mono">{usd(row.hammer)}</strong> },
-  { id: "change", header: "Change", align: "end", cell: (row) => <span className="pp-mono">+{usd(row.hammer - row.estimate)}</span> },
+  { id: "change", header: "Change", align: "end", hideBelow: 420, cell: (row) => <span className="pp-mono">+{usd(row.hammer - row.estimate)}</span> },
 ]
 
 const lotTotals: Record<string, string> = {

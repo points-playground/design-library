@@ -1,7 +1,7 @@
 "use client"
 
 import { createParts, type PartProps } from "@ui-sdk/react/primitive"
-import { useMemo, type ReactNode } from "react"
+import { useLayoutEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from "react"
 import { cx } from "../../lib/cx"
 import {
   cellKey,
@@ -33,6 +33,22 @@ export interface TableColumn<T> {
   cell: (row: T) => ReactNode
   align?: "start" | "end"
   width?: string
+  // Drops the column while the table's container is narrower than this many pixels.
+  hideBelow?: number
+}
+
+function useContainerWidth(ref: RefObject<HTMLElement | null>, enabled: boolean) {
+  const [width, setWidth] = useState<number | null>(null)
+  useLayoutEffect(() => {
+    const parent = ref.current?.parentElement
+    if (!enabled || !parent || typeof ResizeObserver === "undefined") return
+    const measure = () => setWidth(parent.clientWidth)
+    measure()
+    const observer = new ResizeObserver(measure)
+    observer.observe(parent)
+    return () => observer.disconnect()
+  }, [ref, enabled])
+  return width
 }
 
 export type SelectableTableVariant = "card" | "ledger"
@@ -53,7 +69,7 @@ export function SelectableTable<T>({
   rows,
   getRowId,
   getRowLabel,
-  columns,
+  columns: allColumns,
   variant = "card",
   footer,
   caption,
@@ -67,15 +83,27 @@ export function SelectableTable<T>({
     () => rows.map((row) => ({ value: getRowId(row), label: getRowLabel(row) })),
     [rows, getRowId, getRowLabel],
   )
+  const tableRef = useRef<HTMLTableElement>(null)
+  const responsive = allColumns.some((column) => column.hideBelow !== undefined)
+  const containerWidth = useContainerWidth(tableRef, responsive)
+  const columns = useMemo(
+    () =>
+      containerWidth === null
+        ? allColumns
+        : allColumns.filter((column) => column.hideBelow === undefined || containerWidth >= column.hideBelow),
+    [allColumns, containerWidth],
+  )
   const columnIds = useMemo(() => columns.map((column) => column.id), [columns])
   return (
     <parts.Root
+      ref={tableRef}
       items={items}
       columns={columnIds}
       value={value}
       defaultValue={defaultValue}
       onValueChange={onValueChange}
       data-variant={variant}
+      data-condensed={columns.length < allColumns.length ? "" : undefined}
       className={cx("pp-selectable-table", className)}
       {...props}
     >

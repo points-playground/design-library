@@ -49,7 +49,7 @@ const FACETS = [
 const usd = (value: number) => `$${value.toLocaleString("en-US")}`
 
 const COLUMNS: readonly TableColumn<Machine>[] = [
-  { id: "rank", header: "Rank", width: "64px", cell: (row) => <span className="pp-mono text-[13px] text-(--pp-ink-3)">{row.rank}</span> },
+  { id: "rank", header: "Rank", width: "64px", hideBelow: 460, cell: (row) => <span className="pp-mono text-[13px] text-(--pp-ink-3)">{row.rank}</span> },
   {
     id: "machine",
     header: "Machine",
@@ -70,7 +70,7 @@ const COLUMNS: readonly TableColumn<Machine>[] = [
     id: "price",
     header: "All-in",
     align: "end",
-    width: "18%",
+    width: "150px",
     cell: (row) => (
       <span className="flex flex-col items-end gap-1.5">
         <span className="pp-mono text-[15px] text-(--pp-ink)">{usd(row.price)}</span>
@@ -122,8 +122,8 @@ export function IronSniper() {
           </Button>
         }
       />
-      <section aria-labelledby="iron-hero" className="bg-(--pp-band-bg) px-12 pt-14 pb-16 text-(--pp-band-fg)">
-        <div className="grid grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] items-center gap-12">
+      <section aria-labelledby="iron-hero" className="bg-(--pp-band-bg) px-5 pt-8 pb-12 text-(--pp-band-fg) @2xl:px-8 @4xl:px-12 @4xl:pt-14 @4xl:pb-16">
+        <div className="grid grid-cols-1 items-center gap-8 @4xl:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] @4xl:gap-12">
           <div className="relative">
             <img
               src="/photos/iron-sniper-loader.jpg"
@@ -137,14 +137,14 @@ export function IronSniper() {
             </span>
           </div>
           <div className="flex flex-col gap-6">
-            <h2 id="iron-hero" className="pp-display text-[56px] leading-[1.02] text-(--pp-band-fg)">
+            <h2 id="iron-hero" className="pp-display text-[36px] leading-[1.04] text-balance text-(--pp-band-fg) @2xl:text-[46px] @5xl:text-[56px] @5xl:leading-[1.02]">
               Underpriced iron, texted to you first.
             </h2>
-            <p className="text-[16.5px] leading-[1.6] text-(--pp-band-muted)">
+            <p className="text-[16px] leading-[1.6] text-(--pp-band-muted) @2xl:text-[16.5px]">
               Iron Sniper watches GovDeals, Municibid, PublicSurplus and twelve more. It adds the buyer fee, checks dealer
               retail and texts two dealers per metro when a machine lands 20% under.
             </p>
-            <div className="flex items-center gap-4">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
               <Button
                 size="lg"
                 variant="cta"
@@ -169,10 +169,10 @@ export function IronSniper() {
         </div>
       </section>
 
-      <section aria-labelledby="deal-desk" className="flex flex-col gap-6 px-12 pt-12 pb-14">
-        <div className="flex items-end justify-between gap-8">
+      <section aria-labelledby="deal-desk" className="flex flex-col gap-6 px-5 pt-10 pb-14 @2xl:px-8 @4xl:px-12 @4xl:pt-12">
+        <div className="flex flex-col items-start justify-between gap-5 @5xl:flex-row @5xl:items-end @5xl:gap-8">
           <div className="flex flex-col gap-3">
-            <h2 id="deal-desk" className="pp-display max-w-2xl text-[40px] leading-[1.05]">
+            <h2 id="deal-desk" className="pp-display max-w-2xl text-[28px] leading-[1.1] text-balance @2xl:text-[34px] @5xl:text-[40px] @5xl:leading-[1.05]">
               Thirty-eight machines under retail within a day's haul of Columbus.
             </h2>
             <SegmentedControl
@@ -191,9 +191,9 @@ export function IronSniper() {
           <FilterBar aria-label="Filter machines" tone="ink" facets={FACETS} value={filters} onValueChange={setFilters} />
         </div>
 
-        <div className="grid grid-cols-[minmax(0,1fr)_400px] overflow-hidden rounded-(--pp-radius-lg) border border-(--pp-hairline)">
+        <div className="grid grid-cols-1 overflow-hidden rounded-(--pp-radius-lg) border border-(--pp-hairline) @5xl:grid-cols-[minmax(0,1fr)_400px]">
           <div className="flex min-w-0 flex-col">
-            <div className="flex items-center justify-between gap-4 border-b border-(--pp-hairline) bg-(--pp-muted) px-5 py-3">
+            <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-(--pp-hairline) bg-(--pp-muted) px-4 py-3 @2xl:px-5">
               <h3 className="text-[16px] font-semibold text-(--pp-ink)">Ranked by {sort === "spread" ? "spread" : sort === "distance" ? "distance" : "closing time"}</h3>
               <div className="flex items-center gap-3">
                 <span className="text-[13px] text-(--pp-ink-2)">{rows.length} units</span>
@@ -222,7 +222,7 @@ export function IronSniper() {
                 onValueChange={(value) => value && setSelected(value)}
               />
             ) : (
-              <div className="p-8">
+              <div className="p-5 @2xl:p-8">
                 <EmptyState
                   icon={Truck}
                   title="No machines match all three filters"
@@ -236,7 +236,7 @@ export function IronSniper() {
               </div>
             )}
           </div>
-          <aside aria-label="Selected machine" className="flex flex-col gap-5 border-l border-(--pp-hairline) p-6">
+          <aside aria-label="Selected machine" className="flex flex-col gap-5 border-t border-(--pp-hairline) p-5 @2xl:p-6 @5xl:border-t-0 @5xl:border-l">
             {active && (
               <>
                 <div className="flex flex-col gap-1.5">

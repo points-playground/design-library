@@ -106,19 +106,19 @@ export function Slipmap() {
         }
       />
 
-      <section className="flex flex-col items-center gap-3 px-12 pt-12 pb-8 text-center">
-        <h2 className="pp-display text-[52px] leading-[1.04]">Choose your slip from the air.</h2>
-        <p className="max-w-2xl text-[16.5px] leading-[1.6] text-(--pp-ink-2)">
+      <section className="flex flex-col items-center gap-3 px-5 pt-8 pb-6 text-center @2xl:px-8 @4xl:px-12 @4xl:pt-12 @4xl:pb-8">
+        <h2 className="pp-display text-[34px] leading-[1.06] text-balance @2xl:text-[44px] @5xl:text-[52px] @5xl:leading-[1.04]">Choose your slip from the air.</h2>
+        <p className="max-w-2xl text-[16px] leading-[1.6] text-(--pp-ink-2) @2xl:text-[16.5px]">
           Pilot House Marina traced all 55 slips from this morning's aerial. Tap one to see its length, power and nightly
           rate, then hold it for $25.
         </p>
       </section>
 
-      <div className="grid grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] gap-3 px-12">
+      <div className="grid grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] gap-2 px-5 @2xl:gap-3 @2xl:px-8 @4xl:px-12">
         <img
           src="/photos/slipmap-aerial.jpg"
           alt="Aerial view of Pilot House Marina with Slip 42 on the center pier marked"
-          className="h-[400px] w-full rounded-l-(--pp-radius-lg) object-cover"
+          className="h-[220px] w-full rounded-l-(--pp-radius-lg) object-cover @2xl:h-[320px] @5xl:h-[400px]"
         />
         <div className="grid grid-rows-2 gap-3">
           <img src="/photos/slipmap-dock.jpg" alt="Boats along the marina's wooden pier at dusk" className="h-full w-full rounded-tr-(--pp-radius-lg) object-cover" />
@@ -126,11 +126,11 @@ export function Slipmap() {
         </div>
       </div>
 
-      <section aria-labelledby="slip-42" className="grid grid-cols-[minmax(0,1fr)_380px] gap-14 px-12 pt-12 pb-10">
+      <section aria-labelledby="slip-42" className="grid grid-cols-1 gap-10 px-5 pt-10 pb-10 @2xl:px-8 @4xl:px-12 @4xl:pt-12 @5xl:grid-cols-[minmax(0,1fr)_380px] @5xl:gap-14">
         <div className="flex flex-col gap-6">
           <div className="flex flex-col gap-3">
-            <div className="flex items-center gap-3">
-              <h3 id="slip-42" className="pp-display text-[34px] leading-tight">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+              <h3 id="slip-42" className="pp-display text-[28px] leading-tight @2xl:text-[34px]">
                 Slip 42, center pier east
               </h3>
               <Badge tone="highlight" shape="pill">
@@ -142,7 +142,7 @@ export function Slipmap() {
               breakwater, so the morning chop stays outside.
             </p>
           </div>
-          <dl className="grid grid-cols-2 gap-x-12 text-[14.5px]">
+          <dl className="grid grid-cols-1 gap-x-12 text-[14.5px] @xl:grid-cols-2">
             {SPECS.map(([term, value]) => (
               <div key={term} className="flex justify-between border-b border-(--pp-hairline) py-3">
                 <dt className="text-(--pp-ink-2)">{term}</dt>
@@ -210,10 +210,10 @@ export function Slipmap() {
         </CalloutPanel>
       </section>
 
-      <section aria-labelledby="rates" className="grid grid-cols-[320px_minmax(0,1fr)] gap-12 px-12 pt-6 pb-14">
+      <section aria-labelledby="rates" className="grid grid-cols-1 gap-8 px-5 pt-6 pb-14 @2xl:px-8 @4xl:px-12 @5xl:grid-cols-[320px_minmax(0,1fr)] @5xl:gap-12">
         <div className="flex flex-col gap-5">
           <div className="flex flex-col gap-2">
-            <h3 id="rates" className="pp-display text-[32px] leading-[1.08]">
+            <h3 id="rates" className="pp-display text-[28px] leading-[1.1] text-balance @2xl:text-[32px] @2xl:leading-[1.08]">
               Carla sets every night's rate here.
             </h3>
             <p className="text-[15px] leading-[1.6] text-(--pp-ink-2)">
@@ -271,8 +271,8 @@ export function Slipmap() {
               }
             />
           ) : (
-            <div className="flex flex-col gap-4 rounded-(--pp-radius-lg) border border-(--pp-hairline) p-5">
-              <div className="flex items-center justify-between">
+            <div className="flex flex-col gap-4 rounded-(--pp-radius-lg) border border-(--pp-hairline) p-4 @2xl:p-5">
+              <div className="flex flex-wrap items-center justify-between gap-3">
                 <h4 className="text-[18px] font-semibold">February nights, Slip 42</h4>
                 <SegmentedControl
                   aria-label="Calendar view"

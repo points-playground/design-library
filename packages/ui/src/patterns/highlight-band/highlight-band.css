@@ -1,26 +1,30 @@
 @layer components {
+  /* Sized from the band's own width, so it reads the same as a full-bleed section, a card or a phone column. */
   .pp-highlight-band {
-    --pp-band-inline: clamp(20px, 5vw, 80px);
+    container-type: inline-size;
     position: relative;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
   }
   .pp-highlight-band-fill {
     background-color: var(--pp-band-bg);
     color: var(--pp-band-fg);
-    padding-block: 64px 56px;
+    padding-block: clamp(32px, 5cqi, 64px) clamp(28px, 4.4cqi, 56px);
   }
   .pp-highlight-band[data-overlapping] .pp-highlight-band-fill {
-    padding-bottom: calc(var(--pp-band-overlap) + 48px);
+    padding-bottom: calc(var(--pp-band-overlap) + clamp(24px, 3.8cqi, 48px));
   }
   .pp-highlight-band-inner,
   .pp-highlight-band-content {
-    padding-inline: var(--pp-band-inline);
+    padding-inline: clamp(20px, 5cqi, 80px);
   }
   .pp-highlight-band-title {
     margin: 0;
     max-width: 22ch;
     font-family: var(--pp-font-display);
     font-weight: var(--pp-weight-display);
-    font-size: clamp(28px, 3.2vw, 40px);
+    font-size: clamp(22px, 2.4cqi + 12px, 40px);
     line-height: 1.15;
     letter-spacing: var(--pp-tracking-display);
     color: var(--pp-band-fg);

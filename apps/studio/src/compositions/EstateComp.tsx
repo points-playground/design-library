@@ -48,13 +48,13 @@ const FAMILY_SHARE = 0.7
 const familyPayout = Math.round(totalHammer * FAMILY_SHARE)
 
 const COLUMNS: readonly TableColumn<Lot>[] = [
-  { id: "lot", header: "Lot", width: "9%", cell: (row) => <span className="pp-mono text-[13px] text-(--pp-ink-3)">{row.lot}</span> },
+  { id: "lot", header: "Lot", width: "9%", hideBelow: 520, cell: (row) => <span className="pp-mono text-[13px] text-(--pp-ink-3)">{row.lot}</span> },
   {
     id: "item",
     header: "Item",
     width: "40%",
     cell: (row) => (
-      <span className="flex items-center gap-2.5">
+      <span className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
         <span className="pp-display text-[17px]">{row.item}</span>
         {row.highValue && (
           <Badge tone="secondary" shape="pill" size="sm">
@@ -64,13 +64,14 @@ const COLUMNS: readonly TableColumn<Lot>[] = [
       </span>
     ),
   },
-  { id: "sold", header: "Sold", cell: (row) => <span className="text-[13px] text-(--pp-ink-2)">{row.sold}</span> },
-  { id: "estimate", header: "Estimate", align: "end", cell: (row) => <span className="pp-mono text-[14px] text-(--pp-ink-3)">{usd(row.estimate)}</span> },
+  { id: "sold", header: "Sold", hideBelow: 760, cell: (row) => <span className="text-[13px] text-(--pp-ink-2)">{row.sold}</span> },
+  { id: "estimate", header: "Estimate", align: "end", hideBelow: 600, cell: (row) => <span className="pp-mono text-[14px] text-(--pp-ink-3)">{usd(row.estimate)}</span> },
   { id: "hammer", header: "Hammer", align: "end", cell: (row) => <span className="pp-mono text-[14px] font-medium text-(--pp-ink)">{usd(row.hammer)}</span> },
   {
     id: "change",
     header: "Change",
     align: "end",
+    hideBelow: 440,
     cell: (row) => <SpreadMetric variant="inline" value={row.hammer - row.estimate} label="Change versus estimate" />,
   },
 ]
@@ -123,14 +124,14 @@ export function EstateComp() {
         }
       />
 
-      <section className="flex flex-col gap-6 px-12 pt-12 pb-8">
-        <h2 className="pp-display text-[68px] leading-[1.02]">The Oak St. house, priced by Friday.</h2>
-        <div className="flex items-end justify-between gap-10">
-          <p className="max-w-xl text-[17px] leading-[1.6] text-(--pp-ink-2)">
+      <section className="flex flex-col gap-6 px-5 pt-8 pb-8 @2xl:px-8 @4xl:px-12 @4xl:pt-12">
+        <h2 className="pp-display text-[40px] leading-[1.04] text-balance @2xl:text-[52px] @5xl:text-[68px] @5xl:leading-[1.02]">The Oak St. house, priced by Friday.</h2>
+        <div className="flex flex-col items-start justify-between gap-6 @4xl:flex-row @4xl:items-end @4xl:gap-10">
+          <p className="max-w-xl text-[16px] leading-[1.6] text-(--pp-ink-2) @2xl:text-[17px]">
             Photograph every room on Monday. By Friday each piece has a name, three eBay sold comps and a Square tag, and
             the family's payout writes itself on Sunday night.
           </p>
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             <span className="text-[14px] text-(--pp-ink-3)">For estate sale companies in Ohio</span>
             <Button size="lg" className="rounded-full">
               Price my next house
@@ -139,11 +140,11 @@ export function EstateComp() {
         </div>
       </section>
 
-      <section aria-labelledby="gallery" className="flex flex-col gap-6 px-12 pt-6 pb-10">
-        <h3 id="gallery" className="pp-display text-[34px] leading-tight">
+      <section aria-labelledby="gallery" className="flex flex-col gap-6 px-5 pt-6 pb-10 @2xl:px-8 @4xl:px-12">
+        <h3 id="gallery" className="pp-display text-[26px] leading-tight text-balance @2xl:text-[34px]">
           Everything else in the house got the same treatment.
         </h3>
-        <ul className="grid grid-cols-3 gap-8">
+        <ul className="grid grid-cols-1 gap-8 @xl:grid-cols-2 @4xl:grid-cols-3">
           {GALLERY.map((item) => (
             <li key={item.lot} className="flex flex-col gap-3">
               <img src={item.photo} alt={item.alt} className="aspect-[8/7] w-full rounded-(--pp-radius-sm) object-cover" />
@@ -176,11 +177,11 @@ export function EstateComp() {
         </ul>
       </section>
 
-      <section aria-labelledby="settlement" className="flex flex-col gap-6 px-12 pt-8 pb-14">
-        <h3 id="settlement" className="pp-display text-[44px] leading-tight">
+      <section aria-labelledby="settlement" className="flex flex-col gap-6 px-5 pt-8 pb-14 @2xl:px-8 @4xl:px-12">
+        <h3 id="settlement" className="pp-display text-[32px] leading-tight text-balance @2xl:text-[44px]">
           Sunday night, the family is paid.
         </h3>
-        <div className="grid grid-cols-[minmax(0,1fr)_340px] items-start gap-10">
+        <div className="grid grid-cols-1 items-start gap-10 @5xl:grid-cols-[minmax(0,1fr)_340px]">
           <SelectableTable
             aria-label="Hale family settlement ledger"
             variant="ledger"
@@ -195,9 +196,9 @@ export function EstateComp() {
           <div className="flex flex-col gap-4">
             <CalloutPanel tone="deep" headingLevel={4} title="Paid to the Hale family">
               <div className="flex flex-col gap-4">
-                <p className="pp-display text-[52px] leading-none text-(--pp-band-fg)">{usd(familyPayout)}</p>
+                <p className="pp-display text-[44px] leading-none text-(--pp-band-fg) @md:text-[52px]">{usd(familyPayout)}</p>
                 <ProgressBar tone="inverse" value={FAMILY_SHARE * 100} aria-label="Family share of the hammer total" />
-                <div className="flex justify-between text-[13px] text-(--pp-band-muted)">
+                <div className="flex flex-wrap justify-between gap-x-4 gap-y-1 text-[13px] text-(--pp-band-muted)">
                   <span>Family, 70%</span>
                   <span>
                     Your fee, 30%: <span className="pp-mono">{usd(totalHammer - familyPayout)}</span>

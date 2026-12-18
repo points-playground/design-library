@@ -2,7 +2,7 @@
   .pp-pagination-list {
     display: flex;
     align-items: center;
-    gap: 4px;
+    gap: 2px;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -15,7 +15,7 @@
     gap: 4px;
     min-width: 36px;
     height: 36px;
-    padding-inline: 10px;
+    padding-inline: 8px;
     border: 1px solid transparent;
     border-radius: var(--pp-radius-sm);
     background: transparent;
@@ -57,5 +57,25 @@
     min-width: 28px;
     text-align: center;
     color: var(--pp-ink-3);
+  }
+}
+
+/* On phones Previous and Next fold to their chevrons and keep their names for screen readers. */
+@layer components {
+  @media (max-width: 479px) {
+    .pp-pagination-step {
+      padding-inline: 8px;
+    }
+    .pp-pagination-step > span {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    .pp-pagination-list {
+      gap: 2px;
+    }
   }
 }

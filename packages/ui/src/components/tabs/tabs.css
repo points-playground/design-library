@@ -9,15 +9,22 @@
     position: relative;
     display: flex;
     align-items: stretch;
-    gap: 28px;
-    border-bottom: 1px solid var(--pp-hairline);
+    gap: 16px;
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+    box-shadow: inset 0 -1px 0 var(--pp-hairline);
+  }
+  .pp-tabs-list::-webkit-scrollbar {
+    display: none;
   }
   .pp-tabs-tab {
     position: relative;
     display: inline-flex;
     align-items: center;
+    flex-shrink: 0;
     height: 44px;
-    padding: 0;
+    padding: 0 4px;
     border: 0;
     background: transparent;
     color: var(--pp-ink-2);
@@ -33,8 +40,8 @@
   }
   .pp-tabs-tab:focus-visible {
     outline: 2px solid var(--pp-focus);
-    outline-offset: 2px;
-    border-radius: 4px;
+    outline-offset: -2px;
+    border-radius: 6px;
   }
   .pp-tabs-tab[data-disabled] {
     opacity: 0.45;
@@ -42,7 +49,7 @@
   }
   .pp-tabs-indicator {
     position: absolute;
-    bottom: -1px;
+    bottom: 0;
     left: var(--active-tab-left);
     width: var(--active-tab-width);
     height: 2px;
@@ -55,7 +62,7 @@
   }
   .pp-tabs[data-variant="pill"] .pp-tabs-list {
     gap: 4px;
-    border-bottom: 0;
+    box-shadow: none;
     padding: 4px;
     border-radius: var(--pp-radius);
     background-color: var(--pp-muted);

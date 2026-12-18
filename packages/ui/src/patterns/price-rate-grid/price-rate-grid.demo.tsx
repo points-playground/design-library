@@ -81,7 +81,8 @@ export function MatrixPreview() {
   return (
     <PriceRateGrid
       aria-label="Preview nights"
-      nights={slip42Nights.slice(8, 13)}
+      className="pp-price-rate-grid-compact"
+      nights={slip42Nights.slice(8, 11)}
       defaultValue={{ start: "2027-02-16", end: "2027-02-17" }}
       showSummary={false}
     />

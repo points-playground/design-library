@@ -84,12 +84,12 @@ function AgentPanel({ meta, canvasRef }: { meta: DemoMeta; canvasRef: RefObject<
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex items-center justify-between gap-3">
-        <p className="text-[13px] text-(--pp-ink-2)">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <p className="min-w-0 text-[13px] text-(--pp-ink-2)">
           Live <code className="pp-mono">createAgent().snapshot()</code> of the canvas, {entries.length}{" "}
           {entries.length === 1 ? "component" : "components"}.
         </p>
-        <Button variant="secondary" size="sm" onClick={refresh}>
+        <Button variant="secondary" size="sm" className="shrink-0" onClick={refresh}>
           <RefreshCw aria-hidden="true" />
           <span>Refresh snapshot</span>
         </Button>
@@ -100,7 +100,7 @@ function AgentPanel({ meta, canvasRef }: { meta: DemoMeta; canvasRef: RefObject<
       >
         <code>{JSON.stringify(entries, null, 2)}</code>
       </pre>
-      <div className="grid grid-cols-[1fr_1fr] gap-3">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <Select
           label="Agent target"
           items={entries.map((entry) => ({ value: entry.ref, label: `${entry.ref} ${entry.label ?? entry.component}` }))}
@@ -116,8 +116,8 @@ function AgentPanel({ meta, canvasRef }: { meta: DemoMeta; canvasRef: RefObject<
           placeholder="No actions"
         />
       </div>
-      <div className="flex items-end gap-3">
-        <div className="flex-1">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
+        <div className="min-w-0 flex-1">
           <TextField label="Arguments as JSON" value={args} onValueChange={setArgs} />
         </div>
         <Button onClick={run} disabled={!activeAction} focusableWhenDisabled>

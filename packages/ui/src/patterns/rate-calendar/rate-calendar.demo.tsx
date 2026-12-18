@@ -113,7 +113,7 @@ export function MatrixPreview() {
   return (
     <RateCalendar
       month="2027-02"
-      title={(month) => `${month}, Slip 42`}
+      title="Slip 42, USD a night"
       rates={SLIP_42_RATES}
       notes={SLIP_42_NOTES}
       unavailable={SLIP_42_UNAVAILABLE}

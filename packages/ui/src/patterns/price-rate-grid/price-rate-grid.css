@@ -104,4 +104,18 @@
     font-weight: var(--pp-weight-strong);
     color: var(--pp-ink);
   }
+
+  .pp-price-rate-grid-compact {
+    width: 100%;
+  }
+  .pp-price-rate-grid-compact .pp-price-rate-grid-list {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    overflow: hidden;
+  }
+  .pp-price-rate-grid-compact .pp-price-rate-grid-night {
+    min-height: 76px;
+    gap: 12px;
+    padding: 9px 10px;
+  }
 }

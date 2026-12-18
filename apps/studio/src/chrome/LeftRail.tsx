@@ -1,6 +1,6 @@
 import { VENTURES, type Venture } from "@pp/tokens"
-import { Select, TextField } from "@pp/ui"
-import { Search } from "lucide-react"
+import { Button, Drawer, Select, TextField } from "@pp/ui"
+import { PanelLeft, Search } from "lucide-react"
 import { useState } from "react"
 import { DEMOS, groupDemos } from "../registry/discover"
 import { NavLink } from "./NavLink"
@@ -10,20 +10,17 @@ const VENTURE_ITEMS = [
   ...VENTURES.map((venture) => ({ value: venture.id, label: venture.id })),
 ]
 
-export function LeftRail({ current }: { current?: string }) {
+function RailContent({ current, onNavigate, heading = true }: { current?: string; onNavigate?: () => void; heading?: boolean }) {
   const [venture, setVenture] = useState<Venture | "all">("all")
   const [query, setQuery] = useState("")
   const groups = groupDemos(venture, query)
   const shown = groups.reduce((total, group) => total + group.demos.length, 0)
 
   return (
-    <aside
-      aria-label="Component library"
-      className="sticky top-28 flex h-[calc(100vh-7rem)] w-66 shrink-0 flex-col border-r border-(--pp-hairline) bg-white"
-    >
+    <>
       <div className="flex flex-col gap-3 border-b border-(--pp-hairline-soft) p-4">
         <div className="flex items-baseline justify-between">
-          <h2 className="text-[14px] font-semibold text-(--pp-ink)">Components</h2>
+          {heading ? <h2 className="text-[14px] font-semibold text-(--pp-ink)">Components</h2> : <span />}
           <p className="pp-mono text-[12px] text-(--pp-ink-3)" aria-live="polite">
             {shown} of {DEMOS.length}
           </p>
@@ -58,6 +55,7 @@ export function LeftRail({ current }: { current?: string }) {
                     to={{ page: "components", slug: demo.meta.slug }}
                     current={current === demo.meta.slug}
                     className="studio-rail-link"
+                    onNavigate={onNavigate}
                   >
                     {demo.meta.name}
                   </NavLink>
@@ -70,6 +68,42 @@ export function LeftRail({ current }: { current?: string }) {
           <p className="px-2 text-[13px] text-(--pp-ink-3)">No components match. Clear the filter to see all {DEMOS.length}.</p>
         )}
       </nav>
+    </>
+  )
+}
+
+export function LeftRail({ current }: { current?: string }) {
+  return (
+    <aside
+      aria-label="Component library"
+      className="sticky top-28 hidden h-[calc(100vh-7rem)] w-66 shrink-0 flex-col border-r border-(--pp-hairline) bg-white lg:flex"
+    >
+      <RailContent current={current} />
     </aside>
+  )
+}
+
+export function RailDrawer({ current }: { current?: string }) {
+  const [open, setOpen] = useState(false)
+  return (
+    <div className="lg:hidden">
+      <Drawer
+        side="left"
+        width={320}
+        title="Components"
+        open={open}
+        onOpenChange={setOpen}
+        trigger={
+          <Button variant="secondary" size="sm">
+            <PanelLeft aria-hidden="true" />
+            <span>All components</span>
+          </Button>
+        }
+      >
+        <div className="studio-rail-drawer -mx-6 -mb-6 flex flex-col">
+          <RailContent current={current} heading={false} onNavigate={() => setOpen(false)} />
+        </div>
+      </Drawer>
+    </div>
   )
 }

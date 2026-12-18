@@ -5,10 +5,11 @@ import { href, navigate, type Route } from "../router"
 type NavLinkProps = Omit<ButtonProps, "render" | "onClick" | "children"> & {
   to: Route
   current?: boolean
+  onNavigate?: () => void
   children: ReactNode
 }
 
-export function NavLink({ to, current, children, variant = "ghost", size = "sm", ...props }: NavLinkProps) {
+export function NavLink({ to, current, onNavigate, children, variant = "ghost", size = "sm", ...props }: NavLinkProps) {
   return (
     <Button
       {...props}
@@ -20,6 +21,7 @@ export function NavLink({ to, current, children, variant = "ghost", size = "sm",
         if (event.metaKey || event.ctrlKey || event.shiftKey || event.button === 1) return
         event.preventDefault()
         navigate(to)
+        onNavigate?.()
       }}
     >
       {children}

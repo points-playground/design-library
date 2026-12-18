@@ -159,7 +159,10 @@ export function RateCalendar({
                       {note ? (
                         <span className="pp-rate-calendar-note">{note}</span>
                       ) : rate !== undefined ? (
-                        <span className="pp-rate-calendar-price">{money(rate)}</span>
+                        <span className="pp-rate-calendar-price">
+                          <span className="pp-rate-calendar-currency">$</span>
+                          {rate.toLocaleString("en-US")}
+                        </span>
                       ) : null}
                     </span>
                   )

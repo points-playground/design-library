@@ -50,42 +50,55 @@ export function TopChrome({ route, theme, view }: { route: Route; theme: ThemeId
   const active = THEMES.find((item) => item.id === theme) ?? THEMES[0]
 
   return (
-    <header className="sticky top-0 z-30 border-b border-(--pp-hairline) bg-white">
-      <div className="flex h-15 items-center gap-6 px-6">
-        <NavLink to={{ page: "overview" }} variant="ghost" className="-ml-2">
-          <span aria-hidden="true" className="size-3.5 rounded-[4px] bg-(--pp-accent)" />
-          <span className="text-[15px] font-semibold tracking-[-0.01em] text-(--pp-ink)">Design Library</span>
-        </NavLink>
-        <nav aria-label="Studio sections" className="flex items-center gap-0.5">
+    <header className="border-b border-(--pp-hairline) bg-white lg:sticky lg:top-0 lg:z-30">
+      <div className="flex flex-wrap items-center gap-x-6 px-4 sm:px-6 lg:h-15 lg:flex-nowrap">
+        <div className="flex h-14 items-center lg:h-auto">
+          <NavLink to={{ page: "overview" }} variant="ghost" className="-ml-2">
+            <span aria-hidden="true" className="size-3.5 rounded-[4px] bg-(--pp-accent)" />
+            <span className="text-[15px] font-semibold tracking-[-0.01em] text-(--pp-ink)">Design Library</span>
+          </NavLink>
+        </div>
+        <div className="ml-auto lg:order-last">
+          <CommandPalette
+            className="studio-search"
+            commands={commands}
+            placeholder="Search components, pages and themes"
+          />
+        </div>
+        <nav
+          aria-label="Studio sections"
+          className="studio-scroll-row -mx-4 flex w-[calc(100%+2rem)] items-center gap-0.5 px-4 pb-2 sm:-mx-6 sm:w-[calc(100%+3rem)] sm:px-6 lg:mx-0 lg:w-auto lg:p-0"
+        >
           {SECTIONS.map((section) => (
-            <NavLink key={section.match} to={section.route} current={route.page === section.match}>
+            <NavLink key={section.match} to={section.route} current={route.page === section.match} className="shrink-0">
               {section.label}
             </NavLink>
           ))}
         </nav>
-        <div className="ml-auto">
-          <CommandPalette commands={commands} placeholder="Search components, pages and themes" />
-        </div>
       </div>
-      <div className="flex h-13 items-center gap-4 border-t border-(--pp-hairline-soft) px-6">
-        <SegmentedControl
-          aria-label="Theme"
-          size="sm"
-          items={THEMES.map((item) => ({ value: item.id, label: item.product }))}
-          value={theme}
-          onValueChange={(value) => setTheme(value as ThemeId)}
-        />
-        <SegmentedControl
-          aria-label="View"
-          size="sm"
-          items={[
-            { value: "single", label: "Single theme" },
-            { value: "compare", label: "Compare all 4" },
-          ]}
-          value={view}
-          onValueChange={(value) => setView(value as ViewMode)}
-        />
-        <p className="ml-auto truncate text-[13px] text-(--pp-ink-3)">
+      <div className="studio-scroll-row flex h-13 items-center gap-3 border-t border-(--pp-hairline-soft) px-4 sm:gap-4 sm:px-6">
+        <div className="shrink-0">
+          <SegmentedControl
+            aria-label="Theme"
+            size="sm"
+            items={THEMES.map((item) => ({ value: item.id, label: item.product }))}
+            value={theme}
+            onValueChange={(value) => setTheme(value as ThemeId)}
+          />
+        </div>
+        <div className="shrink-0">
+          <SegmentedControl
+            aria-label="View"
+            size="sm"
+            items={[
+              { value: "single", label: "Single theme" },
+              { value: "compare", label: "Compare all 4" },
+            ]}
+            value={view}
+            onValueChange={(value) => setView(value as ViewMode)}
+          />
+        </div>
+        <p className="ml-auto hidden min-w-0 truncate text-[13px] text-(--pp-ink-3) xl:block">
           <span className="font-medium text-(--pp-ink)">{active.name}</span>
           <span className="px-2 text-(--pp-hairline)" aria-hidden="true">|</span>
           {active.summary}
