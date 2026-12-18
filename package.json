@@ -16,8 +16,7 @@
     "dev": "npm run registry:generate && npm run dev -w @pp/studio",
     "registry:generate": "node scripts/generate-registry.mjs",
     "new:component": "node scripts/new-component.mjs",
-    "check:visual": "node scripts/visual-check.mjs",
-    "sync:consumer": "node scripts/sync-to-consumer.mjs"
+    "check:visual": "node scripts/visual-check.mjs"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.5",

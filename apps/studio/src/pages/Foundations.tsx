@@ -133,15 +133,13 @@ function ThemeFoundations({ theme }: { theme: Theme }) {
   )
 }
 
-const INSTALL = `# @pp/* are private and not on the npm registry. From the product repo:
-node ../design-library/scripts/sync-to-consumer.mjs .
-# writes vendor/design-library/pp-tokens.tgz, pp-ui.tgz and VERSION.json
+const INSTALL = `// package.json: every push to main publishes release v0.1.<N> on GitHub
+"@pp/tokens": "https://github.com/points-playground/design-library/releases/download/v0.1.<N>/pp-tokens.tgz",
+"@pp/ui": "https://github.com/points-playground/design-library/releases/download/v0.1.<N>/pp-ui.tgz"
 
-# package.json, once:
-"@pp/tokens": "file:./vendor/design-library/pp-tokens.tgz",
-"@pp/ui": "file:./vendor/design-library/pp-ui.tgz"
-
-npm install   # commit vendor/design-library and the lockfile`
+npm install   # plain HTTPS, no git or tokens, works in node:22-alpine
+# newest tag: github.com/points-playground/design-library/releases
+# "latest" in place of v0.1.<N> always points at main, for quick tries only`
 
 const GLOBAL_CSS = `/* app/globals.css, with Tailwind v4 already set up */
 @import "@ui-sdk/core/layer.css";
@@ -184,7 +182,7 @@ export function Foundations() {
         </h2>
         <ol className="flex flex-col gap-6">
           {[
-            ["Vendor the private packages and install them", INSTALL],
+            ["Install the release tarballs", INSTALL],
             ["Import the layer, tokens and components into the global stylesheet", GLOBAL_CSS],
             ["Choose the product's theme once and import components from the barrel", USAGE],
             ["Add a component and ship it to the Studio", NEW_COMPONENT],

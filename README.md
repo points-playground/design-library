@@ -15,28 +15,21 @@ npm run typecheck
 npm test                   # vitest, including tests/anti-slop.test.ts
 npm run build              # tokens, ui, registry.json, Studio
 npm run check:visual -- <screenshot dir>   # Playwright pass over apps/studio/dist at 1440, 768 and 390 wide
-npm run sync:consumer -- <product dir>   # vendor private tarballs into a product repo
 npm run new:component -- RateBadge --category "Data and product patterns" --used-by park-slip-maps
 ```
 
 ## Using it in a product
 
-`@pp/ui` and `@pp/tokens` are private and not on the npm registry, so `npm install @pp/ui` will 404. Product repos vendor them as tarballs with stable names:
+Every push to `main` runs `.github/workflows/publish-packages.yml`: typecheck, tests and build, then it publishes an immutable GitHub Release `v0.1.<run number>` with `pp-tokens.tgz`, `pp-ui.tgz` and `pp-release.json` (sha, build time, component list), and moves the rolling `latest` release to the same files. The packages are not on the npm registry; products install the release tarballs over plain HTTPS, which works in `node:22-alpine` without git or tokens.
 
-```sh
-# from anywhere, pointing at the folder that holds the product's package.json
-node /home/einar/Development/design-library/scripts/sync-to-consumer.mjs ../opening-radar/web
-# writes vendor/design-library/pp-tokens.tgz, pp-ui.tgz and VERSION.json (sha, builtAt, componentsCount)
-```
-
-The product's `package.json` points at them once:
+Pin a versioned release in the product's `package.json` (newest tag at [Releases](https://github.com/points-playground/design-library/releases)):
 
 ```json
-"@pp/tokens": "file:./vendor/design-library/pp-tokens.tgz",
-"@pp/ui": "file:./vendor/design-library/pp-ui.tgz"
+"@pp/tokens": "https://github.com/points-playground/design-library/releases/download/v0.1.<N>/pp-tokens.tgz",
+"@pp/ui": "https://github.com/points-playground/design-library/releases/download/v0.1.<N>/pp-ui.tgz"
 ```
 
-Commit `vendor/design-library/` and the lockfile, so `npm ci` in CI or an isolated Docker build never asks the public registry for `@pp/*`. To upgrade, rerun the script and `npm install` (add `--install` to have the script do it). `@pp/ui` lists `@pp/tokens`, `react` and `react-dom` as peer dependencies; `@ui-sdk/core`, `@ui-sdk/react` and `lucide-react` come from the public registry. Both packages ship ESM with `.d.ts` types, so `import { Button } from "@pp/ui"` resolves with `moduleResolution` set to `bundler` or `node16`.
+then `npm install` and commit the lockfile. For a quick try, `latest` works in the same URLs (`.../releases/download/latest/pp-ui.tgz`), but its bytes change on every push, so a lockfile pinned to it fails `npm ci` after the next release; pin `v0.1.<N>` in anything that ships. `@pp/ui` lists `@pp/tokens`, `react` and `react-dom` as peer dependencies, so `npm ci` never asks the registry for `@pp/*`; `@ui-sdk/core`, `@ui-sdk/react` and `lucide-react` come from the public registry. Both packages ship ESM with `.d.ts` types (`moduleResolution` `bundler` or `node16`).
 
 Then wire up the CSS once, in the global stylesheet of an app that already uses Tailwind v4:
 

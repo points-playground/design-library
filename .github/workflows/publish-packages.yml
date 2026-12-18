@@ -1,0 +1,78 @@
+name: Publish packages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-packages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      VERSION: 0.1.${{ github.run_number }}
+      TAG: v0.1.${{ github.run_number }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci --no-audit --no-fund
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+
+      - name: Stamp the release version into both packages
+        run: |
+          npm pkg set version="$VERSION" --workspace=@pp/tokens --workspace=@pp/ui
+          npm pkg set devDependencies.@pp/tokens="$VERSION" --workspace=@pp/ui
+
+      - name: Pack pp-tokens.tgz and pp-ui.tgz
+        run: |
+          mkdir -p release
+          tokens=$(npm pack --workspace=@pp/tokens --pack-destination release --json | node -pe 'JSON.parse(require("fs").readFileSync(0))[0].filename')
+          ui=$(npm pack --workspace=@pp/ui --pack-destination release --json | node -pe 'JSON.parse(require("fs").readFileSync(0))[0].filename')
+          mv "release/$tokens" release/pp-tokens.tgz
+          mv "release/$ui" release/pp-ui.tgz
+          node -e '
+            const registry = require("./packages/ui/registry.json")
+            const out = {
+              version: process.env.VERSION,
+              tag: process.env.TAG,
+              sha: process.env.GITHUB_SHA,
+              builtAt: new Date().toISOString(),
+              componentsCount: registry.count,
+              components: registry.components.map((c) => c.name),
+            }
+            require("fs").writeFileSync("release/pp-release.json", JSON.stringify(out, null, 2) + "\n")
+          '
+          ls -la release
+
+      - name: Publish the immutable release
+        run: |
+          base="https://github.com/${GITHUB_REPOSITORY}/releases/download/${TAG}"
+          printf 'Commit %s\n\n```json\n"@pp/tokens": "%s/pp-tokens.tgz",\n"@pp/ui": "%s/pp-ui.tgz"\n```\n' "$GITHUB_SHA" "$base" "$base" > release/notes.md
+          gh release create "$TAG" release/pp-tokens.tgz release/pp-ui.tgz release/pp-release.json \
+            --target "$GITHUB_SHA" --title "$TAG" --notes-file release/notes.md --latest
+
+      - name: Move the rolling latest release
+        run: |
+          git tag -f latest "$GITHUB_SHA"
+          git push -f origin refs/tags/latest
+          if gh release view latest >/dev/null 2>&1; then
+            gh release upload latest release/pp-tokens.tgz release/pp-ui.tgz release/pp-release.json --clobber
+            gh release edit latest --title "latest ($TAG)" --notes "Rolling copy of $TAG at $GITHUB_SHA. Pin the versioned URLs in package.json."
+          else
+            gh release create latest release/pp-tokens.tgz release/pp-ui.tgz release/pp-release.json \
+              --title "latest ($TAG)" --notes "Rolling copy of $TAG at $GITHUB_SHA. Pin the versioned URLs in package.json." --latest=false
+          fi

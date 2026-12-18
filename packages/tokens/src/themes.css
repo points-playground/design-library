@@ -8,6 +8,15 @@
   --pp-hairline: #e3e6ea;
   --pp-hairline-soft: #eef0f3;
   --pp-control-border: #858c96;
+  --pp-control-border-hover: #4e5560;
+  --pp-pressed: rgb(22 24 27 / 0.08);
+  --pp-skeleton: #eef0f3;
+  --pp-info: #255480;
+  --pp-info-wash: #eef3f8;
+  --pp-warning: #8a5a00;
+  --pp-warning-border: #b7791f;
+  --pp-danger: #b42318;
+  --pp-danger-wash: #fdf1f0;
   --pp-secondary-wash: var(--pp-muted);
   --pp-accent-deep: var(--pp-accent-hover);
   --pp-coral: var(--pp-cta);
