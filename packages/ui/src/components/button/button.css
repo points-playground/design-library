@@ -1,0 +1,107 @@
+@layer components {
+  .pp-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 44px;
+    padding-inline: 20px;
+    border: 1px solid transparent;
+    border-radius: var(--pp-radius);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: var(--pp-weight-strong);
+    line-height: 1;
+    letter-spacing: -0.005em;
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      background-color 140ms ease,
+      border-color 140ms ease,
+      color 140ms ease;
+  }
+  .pp-button svg {
+    width: 16px;
+    height: 16px;
+    stroke-width: 1.75;
+    flex-shrink: 0;
+  }
+  .pp-button[data-size="sm"] {
+    height: 34px;
+    padding-inline: 14px;
+    font-size: 13px;
+    border-radius: var(--pp-radius-sm);
+  }
+  .pp-button[data-size="lg"] {
+    height: 52px;
+    padding-inline: 26px;
+    font-size: 16px;
+  }
+  .pp-button[data-block] {
+    width: 100%;
+  }
+  .pp-button[data-variant="primary"] {
+    background-color: var(--pp-accent);
+    color: var(--pp-accent-fg);
+  }
+  .pp-button[data-variant="primary"]:hover:not([data-disabled]) {
+    background-color: var(--pp-accent-hover);
+  }
+  .pp-button[data-variant="cta"] {
+    background-color: var(--pp-cta);
+    color: var(--pp-cta-fg);
+  }
+  .pp-button[data-variant="cta"]:hover:not([data-disabled]) {
+    background-color: var(--pp-cta-hover);
+  }
+  .pp-button[data-variant="secondary"] {
+    background-color: var(--pp-surface);
+    color: var(--pp-ink);
+    border-color: var(--pp-hairline);
+    font-weight: 500;
+  }
+  .pp-button[data-variant="secondary"]:hover:not([data-disabled]) {
+    border-color: var(--pp-control-border);
+  }
+  .pp-button[data-variant="ghost"] {
+    background-color: transparent;
+    color: var(--pp-ink-2);
+    font-weight: 500;
+  }
+  .pp-button[data-variant="ghost"]:hover:not([data-disabled]) {
+    background-color: var(--pp-muted);
+    color: var(--pp-ink);
+  }
+  .pp-button[data-variant="inverse"] {
+    background-color: #ffffff;
+    color: var(--pp-accent-deep);
+  }
+  .pp-button[data-variant="inverse"]:hover:not([data-disabled]) {
+    background-color: var(--pp-tint);
+  }
+  .pp-button[data-variant="outline-inverse"] {
+    background-color: transparent;
+    color: #ffffff;
+    border-color: rgb(255 255 255 / 0.6);
+  }
+  .pp-button[data-variant="outline-inverse"]:hover:not([data-disabled]) {
+    border-color: #ffffff;
+    background-color: rgb(255 255 255 / 0.08);
+  }
+  .pp-button:focus-visible {
+    outline: 2px solid var(--pp-focus);
+    outline-offset: 2px;
+  }
+  .pp-button[data-variant="inverse"]:focus-visible,
+  .pp-button[data-variant="outline-inverse"]:focus-visible {
+    outline-color: #ffffff;
+  }
+  .pp-button[data-disabled] {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  .pp-button[data-pending] {
+    cursor: progress;
+  }
+}

@@ -1,0 +1,13 @@
+@layer components {
+  .pp-text-area-field {
+    height: auto;
+    min-height: 96px;
+    max-height: 280px;
+    padding-block: 10px;
+    line-height: 22px;
+    resize: vertical;
+  }
+  .pp-text-area-field[data-filled] {
+    color: var(--pp-ink);
+  }
+}

@@ -1,0 +1,31 @@
+@layer components {
+  .pp-separator {
+    flex-shrink: 0;
+    border: 0;
+    margin: 0;
+    background-color: var(--pp-hairline);
+  }
+  .pp-separator[data-orientation="horizontal"] {
+    width: 100%;
+    height: 1px;
+  }
+  .pp-separator[data-orientation="vertical"] {
+    width: 1px;
+    align-self: stretch;
+  }
+  .pp-separator[data-variant="strong"] {
+    background-color: var(--pp-ink);
+  }
+  .pp-separator[data-variant="double"][data-orientation="horizontal"] {
+    height: 4px;
+    background-color: transparent;
+    border-top: 1px solid var(--pp-ink);
+    border-bottom: 1px solid var(--pp-ink);
+  }
+  .pp-separator[data-variant="double"][data-orientation="vertical"] {
+    width: 4px;
+    background-color: transparent;
+    border-left: 1px solid var(--pp-ink);
+    border-right: 1px solid var(--pp-ink);
+  }
+}

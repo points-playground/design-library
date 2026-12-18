@@ -1,0 +1,66 @@
+@layer components {
+  .pp-radio-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 4px;
+  }
+  .pp-radio-group[data-orientation="horizontal"] {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+  }
+  .pp-radio-option {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 10px;
+    cursor: pointer;
+  }
+  .pp-radio {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    margin-top: 1px;
+    padding: 0;
+    border: 1.5px solid var(--pp-control-border);
+    border-radius: 999px;
+    background-color: #ffffff;
+    cursor: pointer;
+  }
+  .pp-radio[data-checked] {
+    border-color: var(--pp-accent);
+  }
+  .pp-radio:focus-visible {
+    outline: 2px solid var(--pp-focus);
+    outline-offset: 2px;
+  }
+  .pp-radio[data-disabled] {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  .pp-radio-indicator {
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    background-color: var(--pp-accent);
+  }
+  .pp-radio-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .pp-radio-label {
+    font-size: 15px;
+    line-height: 22px;
+    color: var(--pp-ink);
+  }
+  .pp-radio-description {
+    font-size: 13px;
+    line-height: 18px;
+    color: var(--pp-ink-3);
+  }
+}

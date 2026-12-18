@@ -1,0 +1,91 @@
+@layer components {
+  .pp-dropdown-menu-icon-trigger {
+    width: 34px;
+    padding-inline: 0;
+  }
+  .pp-dropdown-menu-icon-trigger svg {
+    width: 18px;
+    height: 18px;
+  }
+  .pp-dropdown-menu {
+    box-sizing: border-box;
+    min-width: 220px;
+    margin: 0;
+    padding: 6px;
+    background-color: var(--pp-surface);
+    color: var(--pp-ink);
+    border: 1px solid var(--pp-hairline);
+    border-radius: var(--pp-radius);
+    box-shadow: var(--pp-shadow-pop);
+    font-family: var(--pp-font-body);
+    transform-origin: var(--transform-origin);
+    transition:
+      opacity 120ms ease,
+      scale 120ms ease;
+  }
+  .pp-dropdown-menu[data-starting-style],
+  .pp-dropdown-menu[data-ending-style] {
+    opacity: 0;
+    scale: 0.97;
+  }
+  .pp-dropdown-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 36px;
+    padding: 0 10px;
+    border-radius: var(--pp-radius-sm);
+    font-size: 14px;
+    cursor: default;
+    outline: none;
+    user-select: none;
+  }
+  .pp-dropdown-menu-item[data-highlighted] {
+    background-color: var(--pp-muted);
+  }
+  .pp-dropdown-menu[data-modality="keyboard"] .pp-dropdown-menu-item[data-highlighted] {
+    outline: 2px solid var(--pp-focus);
+    outline-offset: -2px;
+  }
+  .pp-dropdown-menu-item[data-destructive] {
+    color: #b42318;
+  }
+  .pp-dropdown-menu-item[data-disabled] {
+    opacity: 0.45;
+  }
+  .pp-dropdown-menu-item-icon {
+    display: inline-flex;
+    color: var(--pp-ink-3);
+  }
+  .pp-dropdown-menu-item[data-destructive] .pp-dropdown-menu-item-icon {
+    color: inherit;
+  }
+  .pp-dropdown-menu-item-icon svg {
+    width: 16px;
+    height: 16px;
+  }
+  .pp-dropdown-menu-item [data-slot="menu-shortcut"] {
+    margin-inline-start: auto;
+    padding-inline-start: 16px;
+    color: var(--pp-ink-3);
+    font-family: var(--pp-font-mono);
+    font-size: 12px;
+  }
+  .pp-dropdown-menu-separator {
+    height: 1px;
+    margin: 6px 4px;
+    background-color: var(--pp-hairline);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pp-dropdown-menu {
+      transition: none;
+    }
+  }
+}
+@layer components {
+  .pp-dropdown-menu-status {
+    display: block;
+    color: var(--pp-ink-3);
+    font-size: 13px;
+  }
+}

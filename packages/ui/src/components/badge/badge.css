@@ -1,0 +1,64 @@
+@layer components {
+  .pp-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 24px;
+    padding-inline: 8px;
+    border: 1px solid transparent;
+    border-radius: var(--pp-radius-sm);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: var(--pp-weight-strong);
+    line-height: 1;
+    white-space: nowrap;
+    vertical-align: middle;
+  }
+  .pp-badge[data-size="sm"] {
+    height: 20px;
+    padding-inline: 6px;
+    font-size: 11px;
+  }
+  .pp-badge[data-shape="pill"] {
+    border-radius: var(--pp-radius-pill);
+    padding-inline: 10px;
+  }
+  .pp-badge[data-mono] {
+    font-family: var(--pp-font-mono);
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+  }
+  .pp-badge[data-tone="accent"] {
+    background-color: var(--pp-accent);
+    color: var(--pp-accent-fg);
+  }
+  .pp-badge[data-tone="highlight"] {
+    background-color: var(--pp-surface);
+    border-color: var(--pp-highlight-border);
+    color: var(--pp-highlight-ink);
+  }
+  .pp-badge[data-tone="positive"] {
+    background-color: var(--pp-positive-wash);
+    color: var(--pp-positive);
+  }
+  .pp-badge[data-tone="neutral"] {
+    background-color: var(--pp-muted);
+    color: var(--pp-ink-2);
+  }
+  .pp-badge[data-tone="secondary"] {
+    background-color: var(--pp-secondary);
+    color: var(--pp-secondary-fg);
+  }
+  .pp-badge[data-tone="tag"] {
+    background-color: var(--pp-secondary-wash);
+    color: var(--pp-secondary-ink);
+    font-weight: 500;
+  }
+  .pp-badge-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background-color: currentColor;
+    flex-shrink: 0;
+  }
+}

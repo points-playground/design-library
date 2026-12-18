@@ -1,0 +1,54 @@
+@layer components {
+  .pp-spread-metric {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 12px;
+    font-family: var(--pp-font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+  .pp-spread-metric-pill {
+    display: inline-flex;
+    align-items: center;
+    height: 24px;
+    padding-inline: 8px;
+    border-radius: var(--pp-radius-sm);
+    font-family: var(--pp-font-mono);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .pp-spread-metric-pill[data-tone="positive"] {
+    background-color: var(--pp-positive-wash);
+    color: var(--pp-positive);
+  }
+  .pp-spread-metric-pill[data-tone="negative"],
+  .pp-spread-metric-pill[data-tone="neutral"] {
+    background-color: var(--pp-muted);
+    color: var(--pp-ink-2);
+  }
+  .pp-spread-metric[data-variant="inline"] {
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .pp-spread-metric[data-variant="inline"][data-tone="positive"] {
+    color: var(--pp-positive);
+  }
+  .pp-spread-metric[data-variant="inline"][data-tone="negative"] {
+    color: var(--pp-ink-2);
+  }
+  .pp-spread-metric[data-variant="large"] {
+    align-items: center;
+    gap: 14px;
+  }
+  .pp-spread-metric-amount {
+    font-family: var(--pp-font-display);
+    font-weight: var(--pp-weight-display);
+    font-size: 56px;
+    line-height: 1;
+    letter-spacing: var(--pp-tracking-display);
+    color: var(--pp-ink);
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+}

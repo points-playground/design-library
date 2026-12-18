@@ -1,0 +1,46 @@
+@layer components {
+  .pp-combobox {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+  }
+  .pp-combobox-control {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  .pp-combobox-input {
+    padding-inline-end: 40px;
+  }
+  .pp-combobox-trigger {
+    position: absolute;
+    inset-inline-end: 4px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border: 0;
+    border-radius: var(--pp-radius-sm);
+    background: transparent;
+    color: var(--pp-ink-3);
+    cursor: pointer;
+  }
+  .pp-combobox-trigger svg {
+    width: 16px;
+    height: 16px;
+  }
+  .pp-combobox-trigger:hover {
+    color: var(--pp-ink);
+  }
+  .pp-combobox-trigger:focus-visible {
+    outline: 2px solid var(--pp-focus);
+    outline-offset: -2px;
+  }
+  .pp-combobox-empty {
+    padding: 10px;
+    font-size: 13px;
+    color: var(--pp-ink-3);
+  }
+}

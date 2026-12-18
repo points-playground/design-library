@@ -1,0 +1,58 @@
+@layer components {
+  .pp-slider-field {
+    position: relative;
+    min-width: 220px;
+  }
+  .pp-slider {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .pp-slider-value {
+    position: absolute;
+    top: 0;
+    inset-inline-end: 0;
+    font-family: var(--pp-font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 13px;
+    line-height: 18px;
+    color: var(--pp-ink);
+  }
+  .pp-slider-control {
+    display: flex;
+    align-items: center;
+    height: 28px;
+    touch-action: none;
+    cursor: pointer;
+  }
+  .pp-slider-track {
+    position: relative;
+    flex: 1;
+    height: 4px;
+    border-radius: 999px;
+    background-color: var(--pp-hairline);
+  }
+  .pp-slider-indicator {
+    height: 100%;
+    border-radius: 999px;
+    background-color: var(--pp-accent);
+  }
+  .pp-slider-thumb {
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--pp-accent);
+    border-radius: 999px;
+    background-color: #ffffff;
+    box-shadow: 0 1px 2px rgb(22 24 27 / 0.16);
+  }
+  .pp-slider-thumb:has(:focus-visible) {
+    outline: 2px solid var(--pp-focus);
+    outline-offset: 2px;
+  }
+  .pp-slider-thumb[data-dragging] {
+    scale: 1.08;
+  }
+  .pp-slider[data-disabled] {
+    opacity: 0.45;
+  }
+}

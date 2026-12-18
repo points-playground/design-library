@@ -1,0 +1,171 @@
+@layer components {
+  .pp-toaster {
+    position: fixed;
+    z-index: 60;
+    box-sizing: border-box;
+    width: min(380px, calc(100vw - 32px));
+    height: var(--toast-front-height);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    overflow: visible;
+    inset: auto;
+    transition: height 300ms ease;
+  }
+  .pp-toaster[data-side="bottom"] {
+    bottom: calc(20px + var(--keyboard-inset, 0px));
+  }
+  .pp-toaster[data-side="top"] {
+    top: 20px;
+  }
+  .pp-toaster[data-align="end"] {
+    inset-inline-end: 20px;
+  }
+  .pp-toaster[data-align="start"] {
+    inset-inline-start: 20px;
+  }
+  .pp-toaster[data-align="center"] {
+    left: 50%;
+    translate: -50% 0;
+  }
+  .pp-toaster[data-expanded] {
+    height: calc(var(--toast-stack-height) + (var(--toast-count) - 1) * 10px);
+  }
+  .pp-toast {
+    --y: calc(var(--toast-index) * -10px);
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: calc(100 - var(--toast-index));
+    box-sizing: border-box;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    height: var(--toast-height);
+    padding: 14px 12px 14px 16px;
+    overflow: hidden;
+    background-color: var(--pp-surface);
+    color: var(--pp-ink);
+    border: 1px solid var(--pp-hairline);
+    border-radius: var(--pp-radius);
+    box-shadow: var(--pp-shadow-pop);
+    font-family: var(--pp-font-body);
+    translate: var(--toast-swipe-x, 0px) calc(var(--y) + var(--toast-swipe-y, 0px));
+    scale: calc(1 - var(--toast-index) * 0.04);
+    transition-property: translate, scale, opacity, height;
+    transition-duration: 320ms;
+    transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+    user-select: none;
+  }
+  .pp-toaster[data-side="top"] .pp-toast {
+    --y: calc(var(--toast-index) * 10px);
+    top: 0;
+    bottom: auto;
+  }
+  .pp-toast:not([data-front], [data-expanded]) {
+    height: var(--toast-front-height);
+  }
+  .pp-toast[data-expanded] {
+    --y: calc(-1 * (var(--toast-offset) + var(--toast-index) * 10px));
+    scale: 1;
+  }
+  .pp-toaster[data-side="top"] .pp-toast[data-expanded] {
+    --y: calc(var(--toast-offset) + var(--toast-index) * 10px);
+  }
+  .pp-toast[data-starting-style],
+  .pp-toast[data-swiping] {
+    transition: none;
+  }
+  .pp-toast[data-starting-style][data-front] {
+    --y: 110%;
+  }
+  .pp-toaster[data-side="top"] .pp-toast[data-starting-style][data-front] {
+    --y: -110%;
+  }
+  .pp-toast:is([data-starting-style]:not([data-front]), [data-ending-style]) {
+    opacity: 0;
+  }
+  .pp-toast-mark {
+    flex-shrink: 0;
+    width: 8px;
+    height: 8px;
+    margin-top: 6px;
+    border-radius: 999px;
+    background-color: var(--pp-accent);
+  }
+  .pp-toast[data-type="success"] .pp-toast-mark {
+    background-color: var(--pp-positive);
+  }
+  .pp-toast[data-type="error"] .pp-toast-mark {
+    background-color: #b42318;
+  }
+  .pp-toast[data-type="warning"] .pp-toast-mark {
+    background-color: var(--pp-highlight-border);
+  }
+  .pp-toast-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    flex: 1;
+  }
+  .pp-toast-title {
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 20px;
+  }
+  .pp-toast-description {
+    color: var(--pp-ink-2);
+    font-size: 13px;
+    line-height: 18px;
+  }
+  .pp-toast-action {
+    flex-shrink: 0;
+    height: 30px;
+    padding-inline: 12px;
+    border: 1px solid var(--pp-hairline);
+    border-radius: var(--pp-radius-sm);
+    background-color: var(--pp-surface);
+    color: var(--pp-ink);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .pp-toast-action:hover {
+    border-color: var(--pp-control-border);
+  }
+  .pp-toast-close {
+    display: inline-grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border: 0;
+    border-radius: var(--pp-radius-sm);
+    background: transparent;
+    color: var(--pp-ink-3);
+    cursor: pointer;
+  }
+  .pp-toast-close svg {
+    width: 16px;
+    height: 16px;
+  }
+  .pp-toast-close:hover {
+    background-color: var(--pp-muted);
+    color: var(--pp-ink);
+  }
+  .pp-toast-action:focus-visible,
+  .pp-toast-close:focus-visible,
+  .pp-toast:focus-visible {
+    outline: 2px solid var(--pp-focus);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pp-toast,
+    .pp-toaster {
+      transition-property: opacity;
+    }
+  }
+}

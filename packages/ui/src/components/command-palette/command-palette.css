@@ -1,0 +1,153 @@
+@layer components {
+  .pp-command-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    height: 36px;
+    min-width: 240px;
+    padding-inline: 12px 8px;
+    border: 1px solid var(--pp-hairline);
+    border-radius: var(--pp-radius);
+    background-color: var(--pp-surface);
+    color: var(--pp-ink-3);
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .pp-command-trigger:hover {
+    border-color: var(--pp-control-border);
+    color: var(--pp-ink-2);
+  }
+  .pp-command-trigger:focus-visible {
+    outline: 2px solid var(--pp-focus);
+    outline-offset: 2px;
+  }
+  .pp-command-trigger svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+  }
+  .pp-command-trigger-label {
+    flex: 1;
+    text-align: start;
+  }
+  .pp-command-trigger-keys,
+  .pp-command-item-keys {
+    padding: 2px 6px;
+    border: 1px solid var(--pp-hairline);
+    border-radius: 4px;
+    background-color: var(--pp-muted);
+    color: var(--pp-ink-2);
+    font-family: var(--pp-font-mono);
+    font-size: 11px;
+  }
+  .pp-command-backdrop {
+    position: fixed;
+    inset: 0;
+    background-color: var(--pp-overlay);
+    transition: opacity 150ms ease;
+  }
+  .pp-command-backdrop[data-starting-style],
+  .pp-command-backdrop[data-ending-style] {
+    opacity: 0;
+  }
+  .pp-command-dialog {
+    position: fixed;
+    top: 14vh;
+    left: 50%;
+    width: min(620px, calc(100vw - 32px));
+    margin: 0;
+    padding: 0;
+    translate: -50% 0;
+    overflow: hidden;
+    border: 1px solid var(--pp-hairline);
+    border-radius: var(--pp-radius-lg);
+    background-color: var(--pp-surface);
+    color: var(--pp-ink);
+    box-shadow: var(--pp-shadow-pop);
+    transition:
+      opacity 150ms ease,
+      scale 150ms ease;
+  }
+  .pp-command-dialog[data-starting-style],
+  .pp-command-dialog[data-ending-style] {
+    opacity: 0;
+    scale: 0.98;
+  }
+  .pp-command-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-inline: 18px;
+    border-bottom: 1px solid var(--pp-hairline);
+    color: var(--pp-ink-3);
+  }
+  .pp-command-search svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+  }
+  .pp-command-input {
+    flex: 1;
+    height: 56px;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--pp-ink);
+    font-family: inherit;
+    font-size: 16px;
+  }
+  .pp-command-input::placeholder {
+    color: var(--pp-ink-3);
+  }
+  .pp-command-list {
+    max-height: min(420px, 60vh);
+    overflow-y: auto;
+    padding: 8px;
+  }
+  .pp-command-group:not([hidden]) ~ .pp-command-group:not([hidden]) {
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px solid var(--pp-hairline-soft);
+  }
+  .pp-command-group-label {
+    padding: 8px 10px 6px;
+    color: var(--pp-ink-3);
+    font-size: 12px;
+    font-weight: 500;
+  }
+  .pp-command-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 40px;
+    padding: 8px 10px;
+    border-radius: var(--pp-radius-sm);
+    color: var(--pp-ink);
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .pp-command-item[data-highlighted] {
+    background-color: var(--pp-selected-bg);
+    box-shadow: inset 3px 0 0 var(--pp-selected-edge);
+    font-weight: 500;
+  }
+  .pp-command-item[data-disabled] {
+    opacity: 0.45;
+  }
+  .pp-command-item mark {
+    background: transparent;
+    color: inherit;
+    font-weight: 700;
+  }
+  .pp-command-empty {
+    padding: 28px 18px;
+    color: var(--pp-ink-2);
+    font-size: 14px;
+    text-align: center;
+  }
+  .pp-command-empty:not([data-empty]) {
+    display: none;
+  }
+}

@@ -1,0 +1,50 @@
+@import "../../../packages/ui/src/styles.css";
+@source "../../../packages/ui/src";
+@source "./";
+
+html,
+body {
+  margin: 0;
+  background-color: #ffffff;
+}
+
+body {
+  min-height: 100vh;
+}
+
+.studio-code {
+  font-family: var(--pp-font-mono);
+  font-size: 12.5px;
+  line-height: 1.6;
+  white-space: pre;
+  overflow-x: auto;
+  tab-size: 2;
+}
+
+.studio-code code {
+  font-family: inherit;
+}
+
+
+.studio-rail-link.pp-button {
+  width: 100%;
+  justify-content: flex-start;
+  height: 32px;
+  padding-inline: 10px;
+  font-size: 13.5px;
+  font-weight: 450;
+  color: var(--pp-ink-2);
+  border-radius: var(--pp-radius-sm);
+}
+
+.studio-rail-link.pp-button[aria-current="page"] {
+  background-color: var(--pp-tint);
+  color: var(--pp-ink);
+  font-weight: 600;
+  box-shadow: inset 2px 0 0 var(--pp-selected-edge);
+}
+
+header .pp-button[aria-current="page"]:not(.studio-rail-link) {
+  color: var(--pp-ink);
+  background-color: var(--pp-muted);
+}

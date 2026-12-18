@@ -1,0 +1,133 @@
+@layer components {
+  .pp-dialog-backdrop {
+    position: fixed;
+    inset: 0;
+    background-color: var(--pp-overlay);
+    transition: opacity 160ms ease;
+  }
+  .pp-dialog-backdrop[data-starting-style],
+  .pp-dialog-backdrop[data-ending-style] {
+    opacity: 0;
+  }
+  .pp-dialog {
+    position: fixed;
+    inset: 0;
+    box-sizing: border-box;
+    width: min(calc(100vw - 32px), 520px);
+    height: fit-content;
+    max-height: calc(100dvh - 48px);
+    overflow: auto;
+    margin: auto;
+    padding: 24px;
+    background-color: var(--pp-surface);
+    color: var(--pp-ink);
+    border: 1px solid var(--pp-hairline);
+    border-radius: var(--pp-radius-lg);
+    box-shadow: var(--pp-shadow-pop);
+    font-family: var(--pp-font-body);
+    transition:
+      opacity 160ms ease,
+      scale 160ms ease;
+  }
+  .pp-dialog[data-size="sm"] {
+    width: min(calc(100vw - 32px), 400px);
+  }
+  .pp-dialog[data-size="lg"] {
+    width: min(calc(100vw - 32px), 720px);
+  }
+  .pp-dialog[data-starting-style],
+  .pp-dialog[data-ending-style] {
+    opacity: 0;
+    scale: 0.97;
+  }
+  .pp-dialog-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .pp-dialog-title {
+    margin: 0;
+    font-family: var(--pp-font-display);
+    font-weight: var(--pp-weight-display);
+    letter-spacing: -0.02em;
+    font-size: 22px;
+    line-height: 28px;
+  }
+  .pp-dialog-dismiss {
+    display: inline-grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    margin: -4px -6px 0 0;
+    border: 0;
+    border-radius: var(--pp-radius-sm);
+    background: transparent;
+    color: var(--pp-ink-2);
+    cursor: pointer;
+  }
+  .pp-dialog-dismiss svg {
+    width: 18px;
+    height: 18px;
+  }
+  .pp-dialog-dismiss:hover {
+    background-color: var(--pp-muted);
+    color: var(--pp-ink);
+  }
+  .pp-dialog-dismiss:focus-visible {
+    outline: 2px solid var(--pp-focus);
+    outline-offset: 2px;
+  }
+  .pp-dialog-description {
+    margin: 8px 0 0;
+    color: var(--pp-ink-2);
+    font-size: 15px;
+    line-height: 22px;
+  }
+  .pp-dialog-body {
+    margin-top: 18px;
+    font-size: 15px;
+    line-height: 22px;
+  }
+  .pp-dialog-footer {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 24px;
+    padding-top: 18px;
+    border-top: 1px solid var(--pp-hairline-soft);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pp-dialog,
+    .pp-dialog-backdrop {
+      transition: none;
+    }
+  }
+}
+@layer components {
+  .pp-dialog-ledger {
+    margin: 0;
+    border-top: 1px solid var(--pp-hairline);
+  }
+  .pp-dialog-ledger > div {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--pp-hairline);
+  }
+  .pp-dialog-ledger dt {
+    color: var(--pp-ink-2);
+  }
+  .pp-dialog-ledger dd {
+    margin: 0;
+    font-weight: 600;
+  }
+  .pp-dialog-demo-status {
+    display: block;
+    margin: 0;
+    color: var(--pp-ink-3);
+    font-size: 13px;
+  }
+}

@@ -1,0 +1,60 @@
+@layer components {
+  .pp-number-input-group {
+    display: inline-flex;
+    align-items: stretch;
+    height: 42px;
+    width: 100%;
+    max-width: 220px;
+    border: 1px solid var(--pp-control-border);
+    border-radius: var(--pp-radius-sm);
+    background-color: var(--pp-surface);
+    overflow: hidden;
+  }
+  .pp-number-input-group:has(input:focus-visible) {
+    border-color: var(--pp-focus);
+    box-shadow: 0 0 0 1px var(--pp-focus);
+  }
+  .pp-number-input-control {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    background: transparent;
+    padding-inline: 8px;
+    text-align: center;
+    color: var(--pp-ink);
+    font-family: var(--pp-font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 15px;
+    outline: none;
+  }
+  .pp-number-input-step {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    border: 0;
+    background-color: var(--pp-muted);
+    color: var(--pp-ink-2);
+    cursor: pointer;
+  }
+  .pp-number-input-step svg {
+    width: 16px;
+    height: 16px;
+  }
+  .pp-number-input-step:hover:not([data-disabled]) {
+    color: var(--pp-ink);
+    background-color: var(--pp-hairline-soft);
+  }
+  .pp-number-input-step:focus-visible {
+    outline: 2px solid var(--pp-focus);
+    outline-offset: -2px;
+  }
+  .pp-number-input-step[data-disabled] {
+    color: var(--pp-ink-3);
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  .pp-number-input[data-disabled] .pp-number-input-group {
+    background-color: var(--pp-muted);
+  }
+}

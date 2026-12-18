@@ -1,0 +1,98 @@
+@layer components {
+  .pp-tabs {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    width: 100%;
+  }
+  .pp-tabs-list {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+    gap: 28px;
+    border-bottom: 1px solid var(--pp-hairline);
+  }
+  .pp-tabs-tab {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--pp-ink-2);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .pp-tabs-tab:hover:not([data-disabled]),
+  .pp-tabs-tab[data-selected] {
+    color: var(--pp-ink);
+  }
+  .pp-tabs-tab:focus-visible {
+    outline: 2px solid var(--pp-focus);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  .pp-tabs-tab[data-disabled] {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  .pp-tabs-indicator {
+    position: absolute;
+    bottom: -1px;
+    left: var(--active-tab-left);
+    width: var(--active-tab-width);
+    height: 2px;
+    background-color: var(--pp-accent);
+    transition-property: left, width;
+    transition-duration: 200ms;
+  }
+  .pp-tabs-indicator:not([data-visible]) {
+    display: none;
+  }
+  .pp-tabs[data-variant="pill"] .pp-tabs-list {
+    gap: 4px;
+    border-bottom: 0;
+    padding: 4px;
+    border-radius: var(--pp-radius);
+    background-color: var(--pp-muted);
+    align-self: flex-start;
+    isolation: isolate;
+  }
+  .pp-tabs[data-variant="pill"] .pp-tabs-tab {
+    height: 32px;
+    padding-inline: 14px;
+    font-size: 14px;
+    border-radius: calc(var(--pp-radius) - 3px);
+  }
+  .pp-tabs[data-variant="pill"] .pp-tabs-tab[data-selected] {
+    font-weight: var(--pp-weight-strong);
+  }
+  .pp-tabs[data-variant="pill"] .pp-tabs-indicator {
+    z-index: -1;
+    top: var(--active-tab-top);
+    bottom: auto;
+    height: var(--active-tab-height);
+    border-radius: calc(var(--pp-radius) - 3px);
+    background-color: var(--pp-surface);
+    box-shadow: 0 0 0 1px var(--pp-hairline);
+  }
+  .pp-tabs-panel {
+    color: var(--pp-ink-2);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  .pp-tabs-panel:focus-visible {
+    outline: 2px solid var(--pp-focus);
+    outline-offset: 4px;
+    border-radius: 4px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pp-tabs-indicator {
+      transition: none;
+    }
+  }
+}

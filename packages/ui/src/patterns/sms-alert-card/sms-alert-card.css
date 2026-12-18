@@ -1,0 +1,145 @@
+@layer components {
+  .pp-sms-alert-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 18px 20px;
+    border-radius: var(--pp-radius-lg);
+    border: 1px solid var(--pp-hairline);
+    background-color: var(--pp-surface);
+    color: var(--pp-ink);
+    box-shadow: var(--pp-shadow-card);
+    overflow: hidden;
+  }
+  .pp-sms-alert-card[data-on-dark] {
+    border-color: transparent;
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.2), 0 24px 48px -24px rgb(0 0 0 / 0.5);
+  }
+  .pp-sms-alert-card[data-edge] {
+    padding-inline-start: 24px;
+  }
+  .pp-sms-alert-card[data-edge]::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    width: 4px;
+    background-color: var(--pp-selected-edge);
+  }
+  .pp-sms-alert-card-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .pp-sms-alert-card-sender {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--pp-ink-2);
+  }
+  .pp-sms-alert-card-time {
+    font-family: var(--pp-font-mono);
+    font-size: 12px;
+    color: var(--pp-ink-3);
+    white-space: nowrap;
+  }
+  .pp-sms-alert-card-message {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+  }
+  .pp-sms-alert-card-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin: 0 -8px;
+    padding: 0;
+    list-style: none;
+  }
+  .pp-sms-alert-card-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 14px;
+    padding: 9px 10px;
+    border-radius: var(--pp-radius);
+  }
+  .pp-sms-alert-card-row[data-highlighted] {
+    background-color: var(--pp-selected-bg);
+  }
+  .pp-sms-alert-card-row-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .pp-sms-alert-card-row-title {
+    font-size: 14px;
+    font-weight: var(--pp-weight-strong);
+  }
+  .pp-sms-alert-card-row-subtitle {
+    font-size: 13px;
+    color: var(--pp-ink-3);
+  }
+  .pp-sms-alert-card-row-value {
+    font-family: var(--pp-font-mono);
+    font-size: 13px;
+    color: var(--pp-ink-2);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .pp-sms-alert-card-row-badge {
+    display: inline-flex;
+    justify-content: flex-end;
+  }
+  .pp-sms-alert-card-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--pp-hairline-soft);
+  }
+  .pp-sms-alert-card-metrics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 28px;
+    margin: 0;
+  }
+  .pp-sms-alert-card-metric dt {
+    font-size: 12px;
+    color: var(--pp-ink-3);
+  }
+  .pp-sms-alert-card-metric dd {
+    margin: 2px 0 0;
+    font-family: var(--pp-font-mono);
+    font-size: 15px;
+    font-variant-numeric: tabular-nums;
+  }
+  .pp-sms-alert-card-metric + .pp-sms-alert-card-metric dd {
+    color: var(--pp-ink-2);
+  }
+  .pp-sms-alert-chip {
+    display: inline-flex;
+    align-items: center;
+    height: 24px;
+    padding-inline: 8px;
+    border-radius: var(--pp-radius-sm);
+    font-size: 12px;
+    font-weight: var(--pp-weight-strong);
+    white-space: nowrap;
+  }
+  .pp-sms-alert-chip[data-tone="highlight"] {
+    border: 1px solid var(--pp-highlight-border);
+    color: var(--pp-highlight-ink);
+    background-color: var(--pp-surface);
+  }
+  .pp-sms-alert-chip[data-tone="positive"] {
+    background-color: var(--pp-positive-wash);
+    color: var(--pp-positive);
+  }
+}

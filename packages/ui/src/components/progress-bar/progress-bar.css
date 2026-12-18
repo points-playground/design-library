@@ -1,0 +1,77 @@
+@layer components {
+  .pp-progress {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    min-width: 12rem;
+  }
+  .pp-progress-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 13px;
+    color: var(--pp-ink-2);
+  }
+  .pp-progress-label {
+    color: var(--pp-ink);
+    font-weight: 500;
+  }
+  .pp-progress-value {
+    font-family: var(--pp-font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+  .pp-progress-track {
+    position: relative;
+    height: 6px;
+    overflow: hidden;
+    border-radius: 999px;
+    background-color: var(--pp-hairline);
+  }
+  .pp-progress-indicator {
+    height: 100%;
+    border-radius: inherit;
+    background-color: var(--pp-accent);
+    transition: width 240ms ease;
+  }
+  .pp-progress[data-indeterminate] .pp-progress-indicator {
+    width: 35%;
+    animation: pp-progress-slide 1.2s ease-in-out infinite;
+  }
+  .pp-progress[data-tone="inverse"] .pp-progress-track {
+    background-color: rgb(255 255 255 / 0.28);
+  }
+  .pp-progress[data-tone="inverse"] .pp-progress-indicator {
+    background-color: #ffffff;
+  }
+  .pp-progress[data-tone="inverse"] .pp-progress-head,
+  .pp-progress[data-tone="inverse"] .pp-progress-label {
+    color: #ffffff;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pp-progress-indicator {
+      transition: none;
+    }
+    .pp-progress[data-indeterminate] .pp-progress-indicator {
+      animation: none;
+    }
+  }
+}
+
+@keyframes pp-progress-slide {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(300%);
+  }
+}
+
+@layer components {
+  .pp-progress-demo-deep {
+    padding: 20px;
+    border-radius: var(--pp-radius);
+    background-color: var(--pp-accent-deep);
+  }
+}

@@ -1,0 +1,57 @@
+@layer components {
+  .pp-highlight-band {
+    --pp-band-inline: clamp(20px, 5vw, 80px);
+    position: relative;
+  }
+  .pp-highlight-band-fill {
+    background-color: var(--pp-band-bg);
+    color: var(--pp-band-fg);
+    padding-block: 64px 56px;
+  }
+  .pp-highlight-band[data-overlapping] .pp-highlight-band-fill {
+    padding-bottom: calc(var(--pp-band-overlap) + 48px);
+  }
+  .pp-highlight-band-inner,
+  .pp-highlight-band-content {
+    padding-inline: var(--pp-band-inline);
+  }
+  .pp-highlight-band-title {
+    margin: 0;
+    max-width: 22ch;
+    font-family: var(--pp-font-display);
+    font-weight: var(--pp-weight-display);
+    font-size: clamp(28px, 3.2vw, 40px);
+    line-height: 1.15;
+    letter-spacing: var(--pp-tracking-display);
+    color: var(--pp-band-fg);
+    text-wrap: balance;
+  }
+  .pp-highlight-band-description {
+    margin: 14px 0 0;
+    max-width: 62ch;
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--pp-band-muted);
+  }
+  .pp-highlight-band-content {
+    position: relative;
+    margin-top: calc(-1 * var(--pp-band-overlap));
+  }
+}
+@layer components {
+  .pp-highlight-band-demo-card {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    padding: 22px 24px;
+    border-radius: var(--pp-radius-lg);
+    background-color: var(--pp-surface);
+    color: var(--pp-ink);
+    box-shadow: var(--pp-shadow-card);
+    font-size: 18px;
+  }
+  .pp-highlight-band-demo-card .pp-mono {
+    font-size: 13px;
+    color: var(--pp-ink-3);
+  }
+}

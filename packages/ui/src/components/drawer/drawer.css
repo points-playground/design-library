@@ -1,0 +1,194 @@
+@layer components {
+  .pp-drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background-color: var(--pp-overlay);
+  }
+  .pp-drawer {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--pp-surface);
+    color: var(--pp-ink);
+    font-family: var(--pp-font-body);
+    border: 1px solid var(--pp-hairline);
+    box-shadow: var(--pp-shadow-pop);
+    overflow: hidden;
+  }
+  .pp-drawer[data-side="right"],
+  .pp-drawer[data-side="left"] {
+    width: min(calc(100vw - 24px), var(--pp-drawer-width, 420px));
+    height: 100dvh;
+  }
+  .pp-drawer[data-side="right"] {
+    border-radius: var(--pp-radius-lg) 0 0 var(--pp-radius-lg);
+    border-right: 0;
+  }
+  .pp-drawer[data-side="left"] {
+    border-radius: 0 var(--pp-radius-lg) var(--pp-radius-lg) 0;
+    border-left: 0;
+  }
+  .pp-drawer[data-side="bottom"] {
+    width: 100vw;
+    max-height: 85dvh;
+    border-radius: var(--pp-radius-lg) var(--pp-radius-lg) 0 0;
+    border-bottom: 0;
+  }
+  .pp-drawer-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 24px 24px 0;
+  }
+  .pp-drawer-heading {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+  .pp-drawer-title {
+    margin: 0;
+    font-family: var(--pp-font-display);
+    font-weight: var(--pp-weight-display);
+    letter-spacing: -0.02em;
+    font-size: 26px;
+    line-height: 32px;
+  }
+  .pp-drawer-description {
+    margin: 0;
+    color: var(--pp-ink-2);
+    font-size: 15px;
+    line-height: 20px;
+  }
+  .pp-drawer-dismiss {
+    display: inline-grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    border: 0;
+    border-radius: var(--pp-radius-sm);
+    background: transparent;
+    color: var(--pp-ink-2);
+    cursor: pointer;
+  }
+  .pp-drawer-dismiss svg {
+    width: 18px;
+    height: 18px;
+  }
+  .pp-drawer-dismiss:hover {
+    background-color: var(--pp-muted);
+    color: var(--pp-ink);
+  }
+  .pp-drawer-dismiss:focus-visible {
+    outline: 2px solid var(--pp-focus);
+    outline-offset: 2px;
+  }
+  .pp-drawer-body {
+    flex: 1;
+    overflow: auto;
+    padding: 20px 24px 24px;
+    font-size: 15px;
+    line-height: 22px;
+  }
+  .pp-drawer-footer {
+    display: flex;
+    gap: 10px;
+    padding: 16px 24px;
+    border-top: 1px solid var(--pp-hairline-soft);
+  }
+  .pp-owner-actions {
+    display: flex;
+    gap: 10px;
+  }
+  .pp-owner-call {
+    flex: 1;
+    justify-content: space-between;
+  }
+  .pp-owner-call .pp-mono {
+    font-weight: 400;
+    font-size: 13px;
+    opacity: 0.85;
+  }
+  .pp-owner-permit {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 18px;
+    padding: 14px 16px;
+    border: 1px solid var(--pp-highlight-border);
+    border-radius: var(--pp-radius);
+  }
+  .pp-owner-permit-mark {
+    display: inline-grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--pp-highlight-border);
+    border-radius: 999px;
+    color: var(--pp-highlight-ink);
+    font-family: var(--pp-font-mono);
+    font-size: 11px;
+  }
+  .pp-owner-permit-title {
+    margin: 0;
+    font-family: var(--pp-font-mono);
+    font-weight: 600;
+    font-size: 14px;
+  }
+  .pp-owner-permit-note {
+    margin: 2px 0 0;
+    color: var(--pp-ink-2);
+    font-size: 13px;
+  }
+  .pp-owner-facts {
+    margin: 18px 0 0;
+  }
+  .pp-owner-facts > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--pp-hairline);
+    font-size: 14px;
+  }
+  .pp-owner-facts dt {
+    color: var(--pp-ink-2);
+  }
+  .pp-owner-facts dd {
+    margin: 0;
+    text-align: end;
+  }
+  .pp-owner-verified {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--pp-positive);
+    font-weight: 500;
+  }
+  .pp-owner-verified::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background-color: currentColor;
+  }
+  .pp-owner-note {
+    margin-top: 18px;
+    padding: 14px 16px;
+    border-radius: var(--pp-radius);
+    background-color: var(--pp-muted);
+    font-size: 14px;
+    line-height: 20px;
+  }
+  .pp-owner-note-title {
+    margin: 0 0 4px;
+    font-weight: 600;
+    font-size: 13px;
+  }
+  .pp-owner-note p:last-child {
+    margin: 0;
+  }
+}

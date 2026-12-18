@@ -1,0 +1,81 @@
+@layer components {
+  .pp-accordion {
+    border-top: 1px solid var(--pp-hairline);
+    font-family: var(--pp-font-body);
+    color: var(--pp-ink);
+  }
+  .pp-accordion-item {
+    border-bottom: 1px solid var(--pp-hairline);
+  }
+  .pp-accordion-header {
+    margin: 0;
+    font: inherit;
+  }
+  .pp-accordion-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    width: 100%;
+    padding: 16px 2px;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 16px;
+    font-weight: var(--pp-weight-strong);
+    text-align: start;
+    cursor: pointer;
+  }
+  .pp-accordion-trigger svg {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    color: var(--pp-ink-3);
+    transition: rotate 160ms ease;
+  }
+  .pp-accordion-trigger[data-open] svg {
+    rotate: 180deg;
+  }
+  .pp-accordion-trigger:hover {
+    color: var(--pp-accent-ink);
+  }
+  .pp-accordion-trigger:focus-visible {
+    outline: 2px solid var(--pp-focus);
+    outline-offset: 2px;
+    border-radius: var(--pp-radius-sm);
+  }
+  .pp-accordion-trigger[data-disabled] {
+    color: var(--pp-ink-3);
+    cursor: not-allowed;
+  }
+  .pp-accordion-panel {
+    height: var(--accordion-panel-height);
+    overflow: hidden;
+    transition: height 200ms ease;
+  }
+  .pp-accordion-panel[data-starting-style],
+  .pp-accordion-panel[data-ending-style] {
+    height: 0;
+  }
+  .pp-accordion-content {
+    padding: 0 2px 18px;
+    color: var(--pp-ink-2);
+    font-size: 15px;
+    line-height: 23px;
+  }
+  .pp-accordion-content p {
+    margin: 0;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pp-accordion-panel,
+    .pp-accordion-trigger svg {
+      transition: none;
+    }
+  }
+}
+@layer components {
+  .pp-accordion-demo {
+    width: min(560px, 100%);
+  }
+}

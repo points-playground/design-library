@@ -1,0 +1,61 @@
+@layer components {
+  .pp-pagination-list {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .pp-pagination-link,
+  .pp-pagination-step {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-width: 36px;
+    height: 36px;
+    padding-inline: 10px;
+    border: 1px solid transparent;
+    border-radius: var(--pp-radius-sm);
+    background: transparent;
+    color: var(--pp-ink-2);
+    font-family: var(--pp-font-mono);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .pp-pagination-step {
+    font-family: inherit;
+    font-weight: 500;
+  }
+  .pp-pagination-step svg {
+    width: 16px;
+    height: 16px;
+  }
+  .pp-pagination-link:hover,
+  .pp-pagination-step:hover:not([data-disabled]) {
+    background-color: var(--pp-muted);
+    color: var(--pp-ink);
+  }
+  .pp-pagination-link[data-current] {
+    background-color: var(--pp-accent);
+    color: var(--pp-accent-fg);
+    font-weight: 600;
+  }
+  .pp-pagination-link:focus-visible,
+  .pp-pagination-step:focus-visible {
+    outline: 2px solid var(--pp-focus);
+    outline-offset: 2px;
+  }
+  .pp-pagination-step[data-disabled] {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+  .pp-pagination-ellipsis {
+    min-width: 28px;
+    text-align: center;
+    color: var(--pp-ink-3);
+  }
+}

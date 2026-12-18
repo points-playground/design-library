@@ -1,0 +1,74 @@
+@layer components {
+  .pp-checkbox-field {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .pp-checkbox-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .pp-checkbox-label {
+    font-size: 15px;
+    line-height: 20px;
+    font-weight: 500;
+    color: var(--pp-ink);
+    cursor: pointer;
+  }
+  .pp-checkbox {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    border: 1.5px solid var(--pp-control-border);
+    border-radius: 5px;
+    background-color: #ffffff;
+    color: var(--pp-accent-fg);
+    cursor: pointer;
+    transition:
+      background-color 140ms ease,
+      border-color 140ms ease;
+  }
+  .pp-checkbox:hover:not([data-disabled]) {
+    border-color: var(--pp-ink-2);
+  }
+  .pp-checkbox[data-checked],
+  .pp-checkbox[data-indeterminate] {
+    background-color: var(--pp-accent);
+    border-color: var(--pp-accent);
+  }
+  .pp-checkbox:focus-visible {
+    outline: 2px solid var(--pp-focus);
+    outline-offset: 2px;
+  }
+  .pp-checkbox[data-disabled] {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  .pp-checkbox-indicator {
+    display: inline-flex;
+  }
+  .pp-checkbox-indicator svg {
+    width: 14px;
+    height: 14px;
+  }
+  .pp-checkbox-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 4px;
+  }
+  .pp-checkbox-option {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 15px;
+    color: var(--pp-ink);
+    cursor: pointer;
+  }
+}

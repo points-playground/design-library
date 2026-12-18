@@ -1,0 +1,636 @@
+{
+  "count": 35,
+  "components": [
+    {
+      "slug": "accordion",
+      "name": "Accordion",
+      "category": "Overlays and feedback",
+      "description": "Shows and hides sections from their headings, like pricing questions under a plan. Each trigger sits in a real heading so screen reader heading navigation reaches it.",
+      "usedBy": [
+        "opening-radar",
+        "park-slip-maps",
+        "estate-comp"
+      ],
+      "uiSdk": [
+        "@ui-sdk/react/accordion"
+      ],
+      "behaviors": [
+        "disclosure",
+        "panel height animation"
+      ],
+      "source": "packages/ui/src/components/accordion/accordion.demo.tsx"
+    },
+    {
+      "slug": "avatar",
+      "name": "Avatar",
+      "category": "Primitives",
+      "description": "A person or permit shown as a photo with an initials fallback, named for screen readers and agents.",
+      "usedBy": [
+        "opening-radar",
+        "park-slip-maps"
+      ],
+      "uiSdk": [
+        "@ui-sdk/react/avatar"
+      ],
+      "behaviors": [],
+      "source": "packages/ui/src/components/avatar/avatar.demo.tsx"
+    },
+    {
+      "slug": "badge",
+      "name": "Badge",
+      "category": "Primitives",
+      "description": "A short status label. Highlight marks what is new, positive confirms a real result, secondary flags a find, tag names a source.",
+      "usedBy": [
+        "opening-radar",
+        "iron-sniper",
+        "park-slip-maps",
+        "estate-comp"
+      ],
+      "uiSdk": [
+        "@ui-sdk/react/primitive"
+      ],
+      "behaviors": [
+        "renderElement"
+      ],
+      "source": "packages/ui/src/components/badge/badge.demo.tsx"
+    },
+    {
+      "slug": "button",
+      "name": "Button",
+      "category": "Primitives",
+      "description": "Runs an action. Returns a promise to stay pending, keeps focus when disabled, and takes the theme's accent or its single call to action.",
+      "usedBy": [
+        "opening-radar",
+        "iron-sniper",
+        "park-slip-maps",
+        "estate-comp"
+      ],
+      "uiSdk": [
+        "@ui-sdk/react/button"
+      ],
+      "behaviors": [],
+      "source": "packages/ui/src/components/button/button.demo.tsx"
+    },
+    {
+      "slug": "callout-panel",
+      "name": "Callout panel",
+      "category": "Data and product patterns",
+      "description": "A named section for the one thing that matters next: a booking card, a settlement, a dockmaster or a note. Five tones, all on solid fills.",
+      "usedBy": [
+        "opening-radar",
+        "park-slip-maps",
+        "estate-comp"
+      ],
+      "uiSdk": [
+        "@ui-sdk/react/primitive",
+        "@ui-sdk/react/button"
+      ],
+      "behaviors": [],
+      "source": "packages/ui/src/patterns/callout-panel/callout-panel.demo.tsx"
+    },
+    {
+      "slug": "checkbox",
+      "name": "Checkbox",
+      "category": "Forms and inputs",
+      "description": "Chooses options one at a time or as a group, with a label beside each box and the group named by its field.",
+      "usedBy": [
+        "opening-radar",
+        "iron-sniper",
+        "estate-comp"
+      ],
+      "uiSdk": [
+        "@ui-sdk/react/checkbox",
+        "@ui-sdk/react/field"
+      ],
+      "behaviors": [],
+      "source": "packages/ui/src/components/checkbox/checkbox.demo.tsx"
+    },
+    {
+      "slug": "combobox",
+      "name": "Combobox",
+      "category": "Forms and inputs",
+      "description": "Searches a long list as you type and puts the chosen label in the input, with an empty state when nothing matches.",
+      "usedBy": [
+        "iron-sniper",
+        "park-slip-maps",
+        "estate-comp"
+      ],
+      "uiSdk": [
+        "@ui-sdk/react/combobox"
+      ],
+      "behaviors": [],
+      "source": "packages/ui/src/components/combobox/combobox.demo.tsx"
+    },
+    {
+      "slug": "command-palette",
+      "name": "Command palette",
+      "category": "Navigation and search",
+      "description": "A dialog with a searchable command list, opened from anywhere with Command or Control and K. The Studio uses it to jump between components.",
+      "usedBy": [
+        "opening-radar",
+        "iron-sniper",
+        "park-slip-maps",
+        "estate-comp"
+      ],
+      "uiSdk": [
+        "@ui-sdk/react/dialog",
+        "@ui-sdk/react/command"
+      ],
+      "behaviors": [
+        "createListbox",
+        "Shortcuts",
+        "createFocusRecovery"
+      ],
+      "source": "packages/ui/src/components/command-palette/command-palette.demo.tsx"
+    },
+    {
+      "slug": "dialog",
+      "name": "Dialog",
+      "category": "Overlays and feedback",
+      "description": "A focused task over the page. Traps Tab, closes on Escape and returns focus to its trigger. Confirming buttons carry data-agent-confirm so an agent has to ask first.",
+      "usedBy": [
+        "opening-radar",
+        "iron-sniper",
+        "park-slip-maps",
+        "estate-comp"
+      ],
+      "uiSdk": [
+        "@ui-sdk/react/dialog"
+      ],
+      "behaviors": [
+        "createPopup",
+        "focus trap",
+        "focus return"
+      ],
+      "source": "packages/ui/src/components/dialog/dialog.demo.tsx"
+    },
+    {
+      "slug": "drawer",
+      "name": "Drawer",
+      "category": "Overlays and feedback",
+      "description": "A sheet from an edge for detail beside a list, like the owner profile behind a selected filing. Drags closed, traps focus and returns it to the row that opened it.",
+      "usedBy": [
+        "opening-radar",
+        "iron-sniper",
+        "estate-comp"
+      ],
+      "uiSdk": [
+        "@ui-sdk/react/drawer"
+      ],
+      "behaviors": [
+        "createPopup",
+        "bindDrag",
+        "focus trap",
+        "focus return"
+      ],
+      "source": "packages/ui/src/components/drawer/drawer.demo.tsx"
+    },
+    {
+      "slug": "dropdown-menu",
+      "name": "Dropdown menu",
+      "category": "Overlays and feedback",
+      "description": "Row actions from a button. Each row gets its own menu with a trigger named for that row, so a person and an agent both know which filing they are acting on.",
+      "usedBy": [
+        "opening-radar",
+        "iron-sniper",
+        "estate-comp"
+      ],
+      "uiSdk": [
+        "@ui-sdk/react/menu"
+      ],
+      "behaviors": [
+        "createPopup",
+        "createRovingFocus",
+        "createTypeahead"
+      ],
+      "source": "packages/ui/src/components/dropdown-menu/dropdown-menu.demo.tsx"
+    },
+    {
+      "slug": "empty-state",
+      "name": "Empty state",
+      "category": "Data and product patterns",
+      "description": "Says why a list is empty and offers the one action that fills it again.",
+      "usedBy": [
+        "opening-radar",
+        "iron-sniper",
+        "park-slip-maps",
+        "estate-comp"
+      ],
+      "uiSdk": [
+        "@ui-sdk/react/button"
+      ],
+      "behaviors": [],
+      "source": "packages/ui/src/patterns/empty-state/empty-state.demo.tsx"
+    },
+    {
+      "slug": "filter-bar",
+      "name": "Filter bar",
+      "category": "Data and product patterns",
+      "description": "Toggle chips for narrowing a list, with one tab stop, arrow keys between chips, and a Clear all that hands focus back to the first chip when it leaves.",
+      "usedBy": [
+        "iron-sniper",
+        "opening-radar"
+      ],
+      "uiSdk": [
+        "@ui-sdk/core",
+        "@ui-sdk/react/primitive"
+      ],
+      "behaviors": [
+        "definePrimitive",
+        "createRovingFocus",
+        "createSelection",
+        "createFocusRecovery",
+        "createChange"
+      ],
+      "source": "packages/ui/src/patterns/filter-bar/filter-bar.demo.tsx"
+    },
+    {
+      "slug": "highlight-band",
+      "name": "Highlight band",
+      "category": "Data and product patterns",
+      "description": "A full-bleed solid band in the theme's contrast color behind a section heading, with white cards overlapping its lower edge.",
+      "usedBy": [
+        "opening-radar",
+        "iron-sniper"
+      ],
+      "uiSdk": [
+        "@ui-sdk/react/primitive"
+      ],
+      "behaviors": [],
+      "source": "packages/ui/src/patterns/highlight-band/highlight-band.demo.tsx"
+    },
+    {
+      "slug": "number-input",
+      "name": "Number input",
+      "category": "Forms and inputs",
+      "description": "Steps, clamps and formats a number, with buttons that repeat while held and a currency or unit format.",
+      "usedBy": [
+        "iron-sniper",
+        "park-slip-maps",
+        "estate-comp"
+      ],
+      "uiSdk": [
+        "@ui-sdk/react/field",
+        "@ui-sdk/react/number-input"
+      ],
+      "behaviors": [],
+      "source": "packages/ui/src/components/number-input/number-input.demo.tsx"
+    },
+    {
+      "slug": "pagination",
+      "name": "Pagination",
+      "category": "Navigation and search",
+      "description": "Pages through long result sets, like all 1,042 lots of a sale or 38 ranked machines, with steps that stay focusable at the ends.",
+      "usedBy": [
+        "estate-comp",
+        "iron-sniper",
+        "opening-radar"
+      ],
+      "uiSdk": [
+        "@ui-sdk/react/pagination"
+      ],
+      "behaviors": [],
+      "source": "packages/ui/src/components/pagination/pagination.demo.tsx"
+    },
+    {
+      "slug": "popover",
+      "name": "Popover",
+      "category": "Overlays and feedback",
+      "description": "Explains or edits something beside its trigger, like how an all-in auction price is built. Flips away from edges and closes on Escape or an outside press.",
+      "usedBy": [
+        "iron-sniper",
+        "park-slip-maps",
+        "estate-comp"
+      ],
+      "uiSdk": [
+        "@ui-sdk/react/popover"
+      ],
+      "behaviors": [
+        "createPopup",
+        "anchored placement"
+      ],
+      "source": "packages/ui/src/components/popover/popover.demo.tsx"
+    },
+    {
+      "slug": "price-rate-grid",
+      "name": "Price rate grid",
+      "category": "Data and product patterns",
+      "description": "A strip of priced nights where a boater picks one contiguous stay. Booked and repair nights stay reachable but can't be held, peak nights carry an amber outline, and the total updates as the range grows.",
+      "usedBy": [
+        "park-slip-maps"
+      ],
+      "uiSdk": [
+        "@ui-sdk/core",
+        "@ui-sdk/react/primitive"
+      ],
+      "behaviors": [
+        "definePrimitive",
+        "createRovingFocus",
+        "createSelection",
+        "createChange"
+      ],
+      "source": "packages/ui/src/patterns/price-rate-grid/price-rate-grid.demo.tsx"
+    },
+    {
+      "slug": "progress-bar",
+      "name": "Progress bar",
+      "category": "Primitives",
+      "description": "Shows how far a task or a split has come, with an inverse tone for deep accent panels like a settlement.",
+      "usedBy": [
+        "estate-comp",
+        "park-slip-maps"
+      ],
+      "uiSdk": [
+        "@ui-sdk/react/progress"
+      ],
+      "behaviors": [],
+      "source": "packages/ui/src/components/progress-bar/progress-bar.demo.tsx"
+    },
+    {
+      "slug": "radio-group",
+      "name": "Radio group",
+      "category": "Forms and inputs",
+      "description": "Picks one of a few visible options, with selection following the arrow keys and the group named by its field.",
+      "usedBy": [
+        "opening-radar",
+        "park-slip-maps",
+        "estate-comp"
+      ],
+      "uiSdk": [
+        "@ui-sdk/react/field",
+        "@ui-sdk/react/radio"
+      ],
+      "behaviors": [],
+      "source": "packages/ui/src/components/radio-group/radio-group.demo.tsx"
+    },
+    {
+      "slug": "rate-calendar",
+      "name": "Rate calendar",
+      "category": "Data and product patterns",
+      "description": "A month of nightly rates where a stay is picked as a range. Booked and repair nights stay focusable but can't be picked, and peak weeks carry an amber outline.",
+      "usedBy": [
+        "park-slip-maps"
+      ],
+      "uiSdk": [
+        "@ui-sdk/react/calendar"
+      ],
+      "behaviors": [
+        "Calendar range mode",
+        "Unavailable date matchers",
+        "Grid focus inside Calendar"
+      ],
+      "source": "packages/ui/src/patterns/rate-calendar/rate-calendar.demo.tsx"
+    },
+    {
+      "slug": "segmented-control",
+      "name": "Segmented control",
+      "category": "Navigation and search",
+      "description": "Picks one of a few options from a row, with an indicator that slides to the choice. The dark tone is the Iron Sniper nav pill.",
+      "usedBy": [
+        "iron-sniper",
+        "park-slip-maps",
+        "opening-radar",
+        "estate-comp"
+      ],
+      "uiSdk": [
+        "@ui-sdk/react/segmented-control"
+      ],
+      "behaviors": [
+        "createRovingFocus"
+      ],
+      "source": "packages/ui/src/components/segmented-control/segmented-control.demo.tsx"
+    },
+    {
+      "slug": "select",
+      "name": "Select",
+      "category": "Forms and inputs",
+      "description": "Picks one value from a popup list, with typeahead, a check on the chosen item and form submission by name.",
+      "usedBy": [
+        "opening-radar",
+        "iron-sniper",
+        "park-slip-maps",
+        "estate-comp"
+      ],
+      "uiSdk": [
+        "@ui-sdk/react/select"
+      ],
+      "behaviors": [],
+      "source": "packages/ui/src/components/select/select.demo.tsx"
+    },
+    {
+      "slug": "selectable-table",
+      "name": "Selectable table",
+      "category": "Data and product patterns",
+      "description": "A data grid with one tab stop, arrow keys through rows and columns, and a single selected row that drives a detail panel or drawer.",
+      "usedBy": [
+        "opening-radar",
+        "iron-sniper",
+        "estate-comp"
+      ],
+      "uiSdk": [
+        "@ui-sdk/core",
+        "@ui-sdk/react/primitive"
+      ],
+      "behaviors": [
+        "definePrimitive",
+        "createRovingFocus",
+        "createSelection",
+        "createFocusRecovery",
+        "createChange"
+      ],
+      "source": "packages/ui/src/patterns/selectable-table/selectable-table.demo.tsx"
+    },
+    {
+      "slug": "separator",
+      "name": "Separator",
+      "category": "Primitives",
+      "description": "Divides content with a cool hairline, a strong ink rule, or the double rule that closes the Estate Comp masthead.",
+      "usedBy": [
+        "opening-radar",
+        "iron-sniper",
+        "park-slip-maps",
+        "estate-comp"
+      ],
+      "uiSdk": [
+        "@ui-sdk/react/separator"
+      ],
+      "behaviors": [],
+      "source": "packages/ui/src/components/separator/separator.demo.tsx"
+    },
+    {
+      "slug": "slider",
+      "name": "Slider",
+      "category": "Forms and inputs",
+      "description": "Drags a number or a range along a track, with each thumb named and the formatted value shown beside the label.",
+      "usedBy": [
+        "iron-sniper",
+        "park-slip-maps"
+      ],
+      "uiSdk": [
+        "@ui-sdk/react/field",
+        "@ui-sdk/react/slider"
+      ],
+      "behaviors": [],
+      "source": "packages/ui/src/components/slider/slider.demo.tsx"
+    },
+    {
+      "slug": "sms-alert-card",
+      "name": "SMS alert card",
+      "category": "Data and product patterns",
+      "description": "The text a customer gets at 7 AM, rendered as the product's proof: who sent it, when, and the rows or numbers that made it worth sending.",
+      "usedBy": [
+        "opening-radar",
+        "iron-sniper"
+      ],
+      "uiSdk": [
+        "@ui-sdk/react/primitive"
+      ],
+      "behaviors": [],
+      "source": "packages/ui/src/patterns/sms-alert-card/sms-alert-card.demo.tsx"
+    },
+    {
+      "slug": "spread-metric",
+      "name": "Spread metric",
+      "category": "Data and product patterns",
+      "description": "Shows money made against a reference price in tabular mono. Emerald only ever means profit; a loss drops to neutral ink.",
+      "usedBy": [
+        "iron-sniper",
+        "estate-comp"
+      ],
+      "uiSdk": [
+        "@ui-sdk/react/primitive"
+      ],
+      "behaviors": [],
+      "source": "packages/ui/src/patterns/spread-metric/spread-metric.demo.tsx"
+    },
+    {
+      "slug": "switch",
+      "name": "Switch",
+      "category": "Forms and inputs",
+      "description": "Turns a setting on or off at once, like smart pricing or a price alert, with its label and description beside it.",
+      "usedBy": [
+        "iron-sniper",
+        "park-slip-maps"
+      ],
+      "uiSdk": [
+        "@ui-sdk/react/field",
+        "@ui-sdk/react/switch"
+      ],
+      "behaviors": [],
+      "source": "packages/ui/src/components/switch/switch.demo.tsx"
+    },
+    {
+      "slug": "tabs",
+      "name": "Tabs",
+      "category": "Navigation and search",
+      "description": "Switches between related panels with one tab selected, an underline or pill indicator that follows the selection.",
+      "usedBy": [
+        "estate-comp",
+        "opening-radar",
+        "iron-sniper"
+      ],
+      "uiSdk": [
+        "@ui-sdk/react/tabs"
+      ],
+      "behaviors": [
+        "createRovingFocus"
+      ],
+      "source": "packages/ui/src/components/tabs/tabs.demo.tsx"
+    },
+    {
+      "slug": "text-area-field",
+      "name": "Text area field",
+      "category": "Forms and inputs",
+      "description": "Multi-line notes with a label, description and error, growing with its text when autoResize is on.",
+      "usedBy": [
+        "opening-radar",
+        "park-slip-maps",
+        "estate-comp"
+      ],
+      "uiSdk": [
+        "@ui-sdk/react/field",
+        "@ui-sdk/react/textarea"
+      ],
+      "behaviors": [],
+      "source": "packages/ui/src/components/text-area-field/text-area-field.demo.tsx"
+    },
+    {
+      "slug": "text-field",
+      "name": "Text field",
+      "category": "Forms and inputs",
+      "description": "A labelled single-line input with an optional icon, a description and an error the Field announces with the control.",
+      "usedBy": [
+        "opening-radar",
+        "iron-sniper",
+        "park-slip-maps",
+        "estate-comp"
+      ],
+      "uiSdk": [
+        "@ui-sdk/react/field",
+        "@ui-sdk/react/input"
+      ],
+      "behaviors": [],
+      "source": "packages/ui/src/components/text-field/text-field.demo.tsx"
+    },
+    {
+      "slug": "toast",
+      "name": "Toast",
+      "category": "Overlays and feedback",
+      "description": "Says something happened without taking focus: a text sent, a slip held, a settlement paid. Stacks, pauses on hover and focus, and offers one action like Undo.",
+      "usedBy": [
+        "opening-radar",
+        "iron-sniper",
+        "park-slip-maps",
+        "estate-comp"
+      ],
+      "uiSdk": [
+        "@ui-sdk/react/toast"
+      ],
+      "behaviors": [
+        "announce",
+        "swipe to dismiss",
+        "timer pause on focus"
+      ],
+      "source": "packages/ui/src/components/toast/toast.demo.tsx"
+    },
+    {
+      "slug": "tooltip",
+      "name": "Tooltip",
+      "category": "Overlays and feedback",
+      "description": "Names an icon-only button or adds a short hint, on hover and on keyboard focus. Plain text only; anything interactive belongs in a popover.",
+      "usedBy": [
+        "opening-radar",
+        "iron-sniper",
+        "park-slip-maps",
+        "estate-comp"
+      ],
+      "uiSdk": [
+        "@ui-sdk/react/tooltip"
+      ],
+      "behaviors": [
+        "createPopup",
+        "hover intent"
+      ],
+      "source": "packages/ui/src/components/tooltip/tooltip.demo.tsx"
+    },
+    {
+      "slug": "top-nav",
+      "name": "Top nav",
+      "category": "Navigation and search",
+      "description": "The product header in all four Pa6 layouts: an underlined bar under a 6px strip, a charcoal pill nav, a floating search pill, and a serif masthead closed by a double rule.",
+      "usedBy": [
+        "opening-radar",
+        "iron-sniper",
+        "park-slip-maps",
+        "estate-comp"
+      ],
+      "uiSdk": [
+        "@ui-sdk/react/button",
+        "@ui-sdk/react/separator",
+        "@ui-sdk/react/avatar"
+      ],
+      "behaviors": [],
+      "source": "packages/ui/src/components/top-nav/top-nav.demo.tsx"
+    }
+  ]
+}

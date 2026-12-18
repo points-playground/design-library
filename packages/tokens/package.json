@@ -1,0 +1,25 @@
+{
+  "name": "@pp/tokens",
+  "version": "0.1.0",
+  "description": "Pa6 crisp-white design tokens for the four points-playground product themes",
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "files": [
+    "dist",
+    "src/themes.css"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./themes.css": "./src/themes.css"
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json"
+  }
+}

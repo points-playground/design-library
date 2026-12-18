@@ -1,0 +1,32 @@
+@layer components {
+  .pp-tooltip {
+    box-sizing: border-box;
+    max-width: 260px;
+    padding: 6px 10px;
+    background-color: var(--pp-ink);
+    color: #ffffff;
+    border-radius: var(--pp-radius-sm);
+    font-family: var(--pp-font-body);
+    font-size: 13px;
+    line-height: 18px;
+    font-weight: 500;
+    transition: opacity 100ms ease;
+  }
+  .pp-tooltip[data-starting-style],
+  .pp-tooltip[data-ending-style] {
+    opacity: 0;
+  }
+  .pp-tooltip-icon-button {
+    width: 36px;
+    padding-inline: 0;
+  }
+  .pp-tooltip-icon-button svg {
+    width: 18px;
+    height: 18px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pp-tooltip {
+      transition: none;
+    }
+  }
+}
