@@ -1,3 +1,5 @@
+"use client"
+
 import { renderElement, type PartProps } from "@ui-sdk/react/primitive"
 import { createContext, useContext, type HTMLAttributes, type ReactNode } from "react"
 import { cx } from "../../lib/cx"
