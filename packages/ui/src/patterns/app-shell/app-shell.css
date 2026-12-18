@@ -1,0 +1,388 @@
+@layer components {
+  .pp-app-shell {
+    --pp-app-shell-sidebar-width: 248px;
+    --pp-shell-side-bg: var(--pp-surface);
+    --pp-shell-side-fg: var(--pp-ink);
+    --pp-shell-side-muted: var(--pp-ink-2);
+    --pp-shell-side-label: var(--pp-ink-3);
+    --pp-shell-side-line: var(--pp-hairline);
+    --pp-shell-side-hover: var(--pp-muted);
+    --pp-shell-side-current-bg: var(--pp-selected-bg);
+    --pp-shell-side-current-fg: var(--pp-accent-ink);
+    container-type: inline-size;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-height: var(--pp-app-shell-min-height, 100dvh);
+    background-color: var(--pp-bg);
+    color: var(--pp-ink);
+    font-family: var(--pp-font-body);
+  }
+  .pp-app-shell[data-sidebar-tone="dark"] {
+    --pp-shell-side-bg: var(--pp-dark-bg);
+    --pp-shell-side-fg: var(--pp-dark-fg);
+    --pp-shell-side-muted: var(--pp-dark-muted);
+    --pp-shell-side-label: var(--pp-dark-muted);
+    --pp-shell-side-line: var(--pp-dark-hairline);
+    --pp-shell-side-hover: var(--pp-dark-raised);
+    --pp-shell-side-current-bg: var(--pp-dark-raised);
+    --pp-shell-side-current-fg: var(--pp-dark-fg);
+  }
+  .pp-app-shell-strip {
+    flex: none;
+    height: 6px;
+    background-color: var(--pp-accent);
+  }
+  .pp-app-shell-frame {
+    display: grid;
+    grid-template-columns: var(--pp-app-shell-sidebar-width) minmax(0, 1fr);
+    flex: 1;
+    min-height: 0;
+  }
+  .pp-app-shell-column {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .pp-app-shell-sidebar {
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    align-self: start;
+    box-sizing: border-box;
+    height: 100%;
+    max-height: 100dvh;
+    min-height: var(--pp-app-shell-min-height, 100dvh);
+    border-inline-end: 1px solid var(--pp-shell-side-line);
+    background-color: var(--pp-shell-side-bg);
+    color: var(--pp-shell-side-fg);
+    overflow-y: auto;
+  }
+  .pp-app-shell[data-strip] .pp-app-shell-sidebar {
+    min-height: calc(var(--pp-app-shell-min-height, 100dvh) - 6px);
+  }
+  .pp-app-shell-brand {
+    display: flex;
+    align-items: center;
+    min-height: 64px;
+    margin: 0;
+    padding-inline: 20px;
+    font-size: inherit;
+    font-weight: inherit;
+  }
+  .pp-app-shell-brand a {
+    color: inherit;
+    text-decoration: none;
+    border-radius: var(--pp-radius-sm);
+  }
+  .pp-app-shell-brand a:focus-visible {
+    outline: 2px solid var(--pp-focus);
+    outline-offset: 3px;
+  }
+  .pp-app-shell-brand-inner {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    white-space: nowrap;
+  }
+  .pp-app-shell-mark {
+    width: 14px;
+    height: 14px;
+    border-radius: 4px;
+    background-color: var(--pp-accent);
+  }
+  .pp-app-shell-name {
+    font-family: var(--pp-font-display);
+    font-size: 17px;
+    font-weight: var(--pp-weight-strong);
+    letter-spacing: -0.02em;
+  }
+
+  .pp-app-shell-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    flex: 1;
+    padding: 8px 12px 16px;
+  }
+  .pp-app-shell-nav-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .pp-app-shell-nav-label {
+    margin: 0;
+    padding: 0 10px 4px;
+    color: var(--pp-shell-side-label);
+    font-size: 12px;
+    font-weight: 500;
+  }
+  .pp-app-shell-nav-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .pp-app-shell-nav-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 36px;
+    padding: 0 10px;
+    border: 0;
+    border-radius: var(--pp-radius-sm);
+    background-color: transparent;
+    color: var(--pp-shell-side-muted);
+    font: inherit;
+    font-size: 14px;
+    text-align: start;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      background-color 120ms ease,
+      color 120ms ease,
+      transform 60ms ease;
+  }
+  .pp-app-shell-nav-item:hover {
+    background-color: var(--pp-shell-side-hover);
+    color: var(--pp-shell-side-fg);
+  }
+  .pp-app-shell-nav-item:active {
+    transform: translateY(1px);
+  }
+  .pp-app-shell-nav-item:focus-visible {
+    outline: 2px solid var(--pp-focus);
+    outline-offset: -2px;
+  }
+  .pp-app-shell[data-sidebar-tone="dark"] .pp-app-shell-nav-item:focus-visible {
+    outline-color: var(--pp-dark-fg);
+  }
+  .pp-app-shell-nav-item[data-current] {
+    background-color: var(--pp-shell-side-current-bg);
+    color: var(--pp-shell-side-current-fg);
+    font-weight: 600;
+  }
+  .pp-app-shell-nav-item[data-current]::before {
+    content: "";
+    position: absolute;
+    inset-block: 8px;
+    inset-inline-start: 0;
+    width: 3px;
+    border-radius: 0 2px 2px 0;
+    background-color: var(--pp-accent);
+  }
+  .pp-app-shell-nav-icon {
+    flex: none;
+    width: 16px;
+    height: 16px;
+  }
+  .pp-app-shell-nav-text {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .pp-app-shell-nav-badge {
+    min-width: 20px;
+    padding: 1px 6px;
+    border-radius: var(--pp-radius-pill);
+    background-color: var(--pp-muted);
+    color: var(--pp-ink-2);
+    font-family: var(--pp-font-mono);
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+    text-align: center;
+  }
+  .pp-app-shell[data-sidebar-tone="dark"] .pp-app-shell-sidebar .pp-app-shell-nav-badge {
+    background-color: var(--pp-dark-raised);
+    color: var(--pp-dark-fg);
+  }
+  .pp-app-shell-sidebar-footer {
+    padding: 12px;
+    border-top: 1px solid var(--pp-shell-side-line);
+  }
+
+  .pp-app-shell-account {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 48px;
+    padding: 6px 8px;
+    border: 1px solid transparent;
+    border-radius: var(--pp-radius);
+    background-color: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+    transition:
+      background-color 120ms ease,
+      border-color 120ms ease,
+      transform 60ms ease;
+  }
+  .pp-app-shell-account[data-compact] {
+    width: auto;
+    min-height: 0;
+    padding: 4px;
+    border-radius: var(--pp-radius-pill);
+  }
+  .pp-app-shell-account:hover {
+    background-color: var(--pp-shell-side-hover);
+  }
+  .pp-app-shell-account[data-open] {
+    border-color: var(--pp-shell-side-line);
+    background-color: var(--pp-shell-side-hover);
+  }
+  .pp-app-shell-account:active {
+    transform: translateY(1px);
+  }
+  .pp-app-shell-account:focus-visible {
+    outline: 2px solid var(--pp-focus);
+    outline-offset: 1px;
+  }
+  .pp-app-shell[data-sidebar-tone="dark"] .pp-app-shell-sidebar .pp-app-shell-account:focus-visible {
+    outline-color: var(--pp-dark-fg);
+  }
+  .pp-app-shell[data-sidebar-tone="dark"] .pp-app-shell-sidebar .pp-avatar {
+    background-color: var(--pp-dark-raised);
+    color: var(--pp-dark-fg);
+    box-shadow: inset 0 0 0 1px var(--pp-dark-muted);
+  }
+  .pp-app-shell-account-text {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+    line-height: 1.25;
+  }
+  .pp-app-shell-account-name {
+    overflow: hidden;
+    font-size: 14px;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .pp-app-shell-account-email {
+    overflow: hidden;
+    color: var(--pp-shell-side-muted);
+    font-size: 12px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .pp-app-shell-header .pp-app-shell-account-email {
+    color: var(--pp-ink-2);
+  }
+  .pp-app-shell-account-chevron {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    color: var(--pp-shell-side-muted);
+  }
+  .pp-app-shell-account-label {
+    padding: 6px 10px 8px;
+    color: var(--pp-ink-3);
+    font-size: 12px;
+  }
+
+  .pp-app-shell-header {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 64px;
+    padding-inline: clamp(16px, 3cqi, 32px);
+    border-bottom: 1px solid var(--pp-hairline);
+    background-color: var(--pp-surface);
+  }
+  .pp-app-shell-menu {
+    display: none;
+  }
+  .pp-app-shell-header-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+    min-width: 0;
+    font-size: 15px;
+    font-weight: 500;
+  }
+  .pp-app-shell-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .pp-app-shell-main {
+    box-sizing: border-box;
+    flex: 1;
+    width: 100%;
+    padding: clamp(20px, 3cqi, 40px) clamp(16px, 3cqi, 40px) 48px;
+  }
+  .pp-app-shell-main[data-width="wide"] > * {
+    max-width: 1200px;
+    margin-inline: auto;
+  }
+  .pp-app-shell-main[data-width="narrow"] > * {
+    max-width: 720px;
+    margin-inline: auto;
+  }
+
+  .pp-drawer.pp-app-shell-drawer {
+    --pp-drawer-width: 300px;
+    --pp-shell-side-fg: var(--pp-ink);
+    --pp-shell-side-muted: var(--pp-ink-2);
+    --pp-shell-side-label: var(--pp-ink-3);
+    --pp-shell-side-line: var(--pp-hairline);
+    --pp-shell-side-hover: var(--pp-muted);
+    --pp-shell-side-current-bg: var(--pp-selected-bg);
+    --pp-shell-side-current-fg: var(--pp-accent-ink);
+    width: min(calc(100vw - 48px), 300px);
+  }
+  .pp-app-shell-drawer-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-inline-end: 12px;
+  }
+  .pp-app-shell-drawer .pp-app-shell-nav {
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .pp-app-shell-drawer-header,
+  .pp-app-shell-drawer .pp-app-shell-sidebar-footer {
+    flex: none;
+    background-color: var(--pp-surface);
+  }
+}
+
+@layer components {
+  @container (max-width: 860px) {
+    .pp-app-shell-frame {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .pp-app-shell-sidebar {
+      display: none;
+    }
+    .pp-app-shell-menu {
+      display: inline-flex;
+      margin-inline-start: -8px;
+    }
+    .pp-app-shell-header {
+      min-height: 56px;
+    }
+  }
+}

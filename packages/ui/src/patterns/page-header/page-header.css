@@ -1,0 +1,69 @@
+@layer components {
+  .pp-page-header {
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    color: var(--pp-ink);
+  }
+  .pp-page-header[data-divider] {
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--pp-hairline);
+  }
+  .pp-page-header-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px 24px;
+  }
+  .pp-page-header-heading {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+  }
+  .pp-page-header-title-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+  }
+  .pp-page-header-title {
+    margin: 0;
+    font-family: var(--pp-font-display);
+    font-size: 28px;
+    font-weight: var(--pp-weight-display);
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+  }
+  .pp-page-header-status {
+    display: inline-flex;
+  }
+  .pp-page-header-description {
+    margin: 0;
+    max-width: 64ch;
+    color: var(--pp-ink-2);
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  .pp-page-header-actions {
+    display: flex;
+    flex: none;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+}
+
+@layer components {
+  @container (max-width: 560px) {
+    .pp-page-header-row {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .pp-page-header-title {
+      font-size: 24px;
+    }
+  }
+}

@@ -1,0 +1,154 @@
+@layer components {
+  .pp-card.pp-auth-card {
+    --pp-card-pad: clamp(20px, 6vw, 32px);
+    gap: 20px;
+    width: 100%;
+    max-width: 420px;
+  }
+  .pp-auth-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--pp-font-display);
+    font-size: 17px;
+    font-weight: var(--pp-weight-strong);
+    letter-spacing: -0.02em;
+  }
+  .pp-auth-step {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin: 0;
+  }
+  .pp-auth-heading {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .pp-auth-title {
+    margin: 0;
+    font-family: var(--pp-font-display);
+    font-size: 24px;
+    font-weight: var(--pp-weight-display);
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+  }
+  .pp-auth-description {
+    margin: 0;
+    color: var(--pp-ink-2);
+    font-size: 14px;
+    line-height: 1.55;
+  }
+  .pp-auth-email {
+    color: var(--pp-ink);
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+  .pp-auth-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 8px;
+    margin-top: -6px;
+  }
+  .pp-auth-links .pp-button[data-variant="ghost"] {
+    padding-inline: 8px;
+    color: var(--pp-accent-ink);
+  }
+  .pp-auth-links .pp-button[data-disabled] {
+    color: var(--pp-ink-2);
+    opacity: 1;
+  }
+  .pp-auth-preview,
+  .pp-auth-footer {
+    color: var(--pp-ink-2);
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .pp-auth-card .pp-button[data-pending] {
+    cursor: progress;
+  }
+  .pp-auth-card .pp-button[data-pending][data-disabled] {
+    opacity: 0.8;
+  }
+
+  .pp-otp {
+    gap: 8px;
+  }
+  .pp-otp-input {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: fit-content;
+    max-width: 100%;
+  }
+  .pp-otp-group {
+    display: flex;
+    gap: 6px;
+  }
+  .pp-otp-slot {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: clamp(34px, 9.5vw, 46px);
+    height: 52px;
+    border: 1px solid var(--pp-control-border);
+    border-radius: var(--pp-radius-sm);
+    background-color: var(--pp-surface);
+    color: var(--pp-ink);
+    font-family: var(--pp-font-mono);
+    font-size: 22px;
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+    transition:
+      border-color 120ms ease,
+      box-shadow 120ms ease;
+  }
+  .pp-otp-input:hover:not([data-disabled]) .pp-otp-slot {
+    border-color: var(--pp-control-border-hover);
+  }
+  .pp-otp-slot[data-filled] {
+    border-color: var(--pp-ink-2);
+  }
+  .pp-otp-slot[data-active] {
+    border-color: var(--pp-focus);
+    box-shadow: 0 0 0 1px var(--pp-focus);
+  }
+  .pp-otp [data-invalid] .pp-otp-slot,
+  .pp-otp-input[aria-invalid="true"] .pp-otp-slot,
+  .pp-otp[data-invalid] .pp-otp-slot {
+    border-color: var(--pp-danger);
+  }
+  .pp-otp-slot[data-disabled] {
+    background-color: var(--pp-muted);
+    color: var(--pp-ink-2);
+  }
+  .pp-otp-slot[data-fake-caret]::after {
+    content: "";
+    position: absolute;
+    width: 1.5px;
+    height: 22px;
+    background-color: var(--pp-ink);
+    animation: pp-otp-caret 1s steps(2, start) infinite;
+  }
+  .pp-otp-separator {
+    display: inline-flex;
+    color: var(--pp-ink-3);
+  }
+  .pp-otp-separator svg {
+    width: 14px;
+    height: 14px;
+  }
+  @keyframes pp-otp-caret {
+    to {
+      visibility: hidden;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pp-otp-slot[data-fake-caret]::after {
+      animation: none;
+    }
+  }
+}

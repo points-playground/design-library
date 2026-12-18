@@ -49,3 +49,10 @@
 @import "./patterns/plan-card/plan-card.css";
 @import "./patterns/stat-group/stat-group.css";
 @import "./patterns/media-frame/media-frame.css";
+@import "./components/share-link-bar/share-link-bar.css";
+@import "./patterns/app-shell/app-shell.css";
+@import "./patterns/auth-card/auth-card.css";
+@import "./patterns/page-header/page-header.css";
+@import "./patterns/timeline/timeline.css";
+@import "./patterns/hero-split/hero-split.css";
+@import "./patterns/feature-grid/feature-grid.css";

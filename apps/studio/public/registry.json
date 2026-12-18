@@ -1,5 +1,5 @@
 {
-  "count": 50,
+  "count": 57,
   "components": [
     {
       "slug": "accordion",
@@ -60,6 +60,47 @@
         "async action"
       ],
       "source": "packages/ui/src/components/alert-dialog/alert-dialog.demo.tsx"
+    },
+    {
+      "slug": "app-shell",
+      "name": "App shell",
+      "category": "Navigation and search",
+      "description": "The signed-in /app workspace frame: a white or charcoal sidebar with grouped nav, a header with actions, an account menu with sign out, and a left sheet on narrow screens.",
+      "usedBy": [
+        "opening-radar",
+        "iron-sniper"
+      ],
+      "uiSdk": [
+        "@ui-sdk/react/drawer",
+        "@ui-sdk/react/menu",
+        "@ui-sdk/react/primitive"
+      ],
+      "behaviors": [
+        "Left sheet under 860px",
+        "Nav closes the sheet"
+      ],
+      "source": "packages/ui/src/patterns/app-shell/app-shell.demo.tsx"
+    },
+    {
+      "slug": "auth-card",
+      "name": "Auth card",
+      "category": "Forms and inputs",
+      "description": "Two-step passwordless sign-in for Better Auth's combined magic link and 6-digit code: email, then a one-time code with resend, plus a preview slot for zero-secret demo mode.",
+      "usedBy": [
+        "opening-radar",
+        "iron-sniper"
+      ],
+      "uiSdk": [
+        "@ui-sdk/react/otp-input",
+        "@ui-sdk/react/field",
+        "@ui-sdk/react/input",
+        "@ui-sdk/react/button"
+      ],
+      "behaviors": [
+        "Verifies on the sixth digit",
+        "Shows thrown errors inline"
+      ],
+      "source": "packages/ui/src/patterns/auth-card/auth-card.demo.tsx"
     },
     {
       "slug": "avatar",
@@ -317,6 +358,23 @@
       "source": "packages/ui/src/patterns/empty-state/empty-state.demo.tsx"
     },
     {
+      "slug": "feature-grid",
+      "name": "Feature grid",
+      "category": "Data and product patterns",
+      "description": "An editorial two or three column section of numbered steps or icon-led features under thin rules, for standalone landing pages.",
+      "usedBy": [
+        "opening-radar",
+        "iron-sniper",
+        "park-slip-maps",
+        "estate-comp"
+      ],
+      "uiSdk": [
+        "@ui-sdk/react/primitive"
+      ],
+      "behaviors": [],
+      "source": "packages/ui/src/patterns/feature-grid/feature-grid.demo.tsx"
+    },
+    {
       "slug": "filter-bar",
       "name": "Filter bar",
       "category": "Data and product patterns",
@@ -337,6 +395,23 @@
         "createChange"
       ],
       "source": "packages/ui/src/patterns/filter-bar/filter-bar.demo.tsx"
+    },
+    {
+      "slug": "hero-split",
+      "name": "Hero split",
+      "category": "Data and product patterns",
+      "description": "A standalone landing page hero: headline, short subcopy, primary and secondary actions and an honest note on the left, a product preview on the right. White or charcoal ground.",
+      "usedBy": [
+        "opening-radar",
+        "iron-sniper",
+        "park-slip-maps",
+        "estate-comp"
+      ],
+      "uiSdk": [
+        "@ui-sdk/react/button"
+      ],
+      "behaviors": [],
+      "source": "packages/ui/src/patterns/hero-split/hero-split.demo.tsx"
     },
     {
       "slug": "highlight-band",
@@ -476,6 +551,24 @@
       ],
       "behaviors": [],
       "source": "packages/ui/src/components/number-input/number-input.demo.tsx"
+    },
+    {
+      "slug": "page-header",
+      "name": "Page header",
+      "category": "Navigation and search",
+      "description": "The top of every /app page: an optional breadcrumb, one plain heading, a status badge, a short subtitle and a trailing actions slot.",
+      "usedBy": [
+        "opening-radar",
+        "iron-sniper",
+        "park-slip-maps",
+        "estate-comp"
+      ],
+      "uiSdk": [
+        "@ui-sdk/react/button",
+        "@ui-sdk/react/primitive"
+      ],
+      "behaviors": [],
+      "source": "packages/ui/src/patterns/page-header/page-header.demo.tsx"
     },
     {
       "slug": "pagination",
@@ -675,6 +768,29 @@
       "source": "packages/ui/src/components/separator/separator.demo.tsx"
     },
     {
+      "slug": "share-link-bar",
+      "name": "Share link bar",
+      "category": "Forms and inputs",
+      "description": "A read-only monospace URL with a one-press copy button that turns into a clear Copied state, and an optional open-in-new-tab button. For private proof links.",
+      "usedBy": [
+        "opening-radar",
+        "iron-sniper",
+        "estate-comp"
+      ],
+      "uiSdk": [
+        "@ui-sdk/react/field",
+        "@ui-sdk/react/input",
+        "@ui-sdk/react/button",
+        "@ui-sdk/react/tooltip"
+      ],
+      "behaviors": [
+        "Selects the URL on focus",
+        "Announces Copied",
+        "Resets after 2s"
+      ],
+      "source": "packages/ui/src/components/share-link-bar/share-link-bar.demo.tsx"
+    },
+    {
       "slug": "skeleton",
       "name": "Skeleton",
       "category": "Overlays and feedback",
@@ -841,6 +957,22 @@
       ],
       "behaviors": [],
       "source": "packages/ui/src/components/text-field/text-field.demo.tsx"
+    },
+    {
+      "slug": "timeline",
+      "name": "Timeline",
+      "category": "Data and product patterns",
+      "description": "A vertical activity feed with tabular monospace timestamps, tone dots, a source tag, body text and metadata. Carries CRM notes, alert history and scrape logs.",
+      "usedBy": [
+        "opening-radar",
+        "iron-sniper",
+        "estate-comp"
+      ],
+      "uiSdk": [
+        "@ui-sdk/react/timeline"
+      ],
+      "behaviors": [],
+      "source": "packages/ui/src/patterns/timeline/timeline.demo.tsx"
     },
     {
       "slug": "toast",

@@ -39,7 +39,11 @@
     align-items: flex-start;
     justify-content: space-between;
     gap: 16px;
-    padding: 24px 24px 0;
+    position: relative;
+    z-index: 1;
+    flex: none;
+    padding: 24px 24px 4px;
+    background-color: var(--pp-surface);
   }
   .pp-drawer-heading {
     display: flex;
@@ -87,12 +91,16 @@
   }
   .pp-drawer-body {
     flex: 1;
+    min-height: 0;
     overflow: auto;
-    padding: 20px 24px 24px;
+    overscroll-behavior: contain;
+    padding: 16px 24px 24px;
     font-size: 15px;
     line-height: 22px;
   }
   .pp-drawer-footer {
+    flex: none;
+    background-color: var(--pp-surface);
     display: flex;
     gap: 10px;
     padding: 16px 24px;

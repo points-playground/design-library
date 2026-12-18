@@ -1,0 +1,100 @@
+@layer components {
+  .pp-feature-grid {
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(24px, 4cqi, 40px);
+    color: var(--pp-ink);
+    font-family: var(--pp-font-body);
+  }
+  .pp-feature-grid-intro {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 640px;
+  }
+  .pp-feature-grid-heading {
+    margin: 0;
+    font-family: var(--pp-font-display);
+    font-size: clamp(26px, 3.4cqi, 36px);
+    font-weight: var(--pp-weight-display);
+    letter-spacing: -0.03em;
+    line-height: 1.12;
+    text-wrap: balance;
+  }
+  .pp-feature-grid-description {
+    margin: 0;
+    color: var(--pp-ink-2);
+    font-size: 16px;
+    line-height: 1.55;
+  }
+  .pp-feature-grid-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 clamp(20px, 3cqi, 40px);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .pp-feature-grid[data-columns="2"] .pp-feature-grid-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pp-feature-grid-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 20px 0 28px;
+    border-top: 1px solid var(--pp-hairline);
+  }
+  .pp-feature-grid-number {
+    color: var(--pp-accent-ink);
+    font-family: var(--pp-font-mono);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+  }
+  .pp-feature-grid-icon {
+    display: inline-flex;
+    color: var(--pp-accent-ink);
+  }
+  .pp-feature-grid-icon svg {
+    width: 20px;
+    height: 20px;
+  }
+  .pp-feature-grid-title {
+    margin: 4px 0 0;
+    font-size: 17px;
+    font-weight: var(--pp-weight-strong);
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+  }
+  .pp-feature-grid-text {
+    margin: 0;
+    color: var(--pp-ink-2);
+    font-size: 15px;
+    line-height: 1.55;
+  }
+  .pp-feature-grid-meta {
+    margin-top: 4px;
+    color: var(--pp-ink-3);
+    font-size: 13px;
+  }
+}
+
+@layer components {
+  @container (max-width: 760px) {
+    .pp-feature-grid-list,
+    .pp-feature-grid[data-columns="2"] .pp-feature-grid-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @container (max-width: 480px) {
+    .pp-feature-grid-list,
+    .pp-feature-grid[data-columns="2"] .pp-feature-grid-list {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .pp-feature-grid-item {
+      padding-bottom: 20px;
+    }
+  }
+}

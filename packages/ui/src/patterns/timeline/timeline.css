@@ -1,0 +1,155 @@
+@layer components {
+  .pp-timeline {
+    container-type: inline-size;
+    --pp-timeline-time-width: 96px;
+    --pp-timeline-gap: 20px;
+    display: flex;
+    flex-direction: column;
+    color: var(--pp-ink);
+    font-family: var(--pp-font-body);
+  }
+  .pp-timeline[data-density="compact"] {
+    --pp-timeline-gap: 12px;
+  }
+  .pp-timeline-item {
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--pp-timeline-time-width) 16px minmax(0, 1fr);
+    grid-template-areas: "time marker content";
+    column-gap: 14px;
+    padding-bottom: var(--pp-timeline-gap);
+    border-radius: var(--pp-radius-sm);
+    outline: none;
+  }
+  .pp-timeline-item:focus-visible {
+    outline: 2px solid var(--pp-focus);
+    outline-offset: 4px;
+  }
+  .pp-timeline-time {
+    grid-area: time;
+    padding-top: 2px;
+    color: var(--pp-ink-3);
+    font-family: var(--pp-font-mono);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+    line-height: 18px;
+    text-align: end;
+    white-space: nowrap;
+  }
+  .pp-timeline-marker {
+    grid-area: marker;
+    justify-self: center;
+    box-sizing: border-box;
+    width: 10px;
+    height: 10px;
+    margin-top: 6px;
+    border: 2px solid var(--pp-surface);
+    border-radius: 999px;
+    background-color: var(--pp-control-border);
+    box-shadow: 0 0 0 1px var(--pp-control-border);
+  }
+  .pp-timeline-item[data-tone="accent"] .pp-timeline-marker {
+    background-color: var(--pp-accent);
+    box-shadow: 0 0 0 1px var(--pp-accent);
+  }
+  .pp-timeline-item[data-tone="positive"] .pp-timeline-marker {
+    background-color: var(--pp-positive);
+    box-shadow: 0 0 0 1px var(--pp-positive);
+  }
+  .pp-timeline-item[data-tone="warning"] .pp-timeline-marker {
+    background-color: var(--pp-warning-border);
+    box-shadow: 0 0 0 1px var(--pp-warning-border);
+  }
+  .pp-timeline-item[data-tone="danger"] .pp-timeline-marker {
+    background-color: var(--pp-danger);
+    box-shadow: 0 0 0 1px var(--pp-danger);
+  }
+  .pp-timeline-item[data-tone="info"] .pp-timeline-marker {
+    background-color: var(--pp-info);
+    box-shadow: 0 0 0 1px var(--pp-info);
+  }
+  .pp-timeline-connector {
+    position: absolute;
+    top: 20px;
+    bottom: 2px;
+    left: calc(var(--pp-timeline-time-width) + 14px + 7.5px);
+    width: 1px;
+    background-color: var(--pp-hairline);
+  }
+  .pp-timeline-item:last-child .pp-timeline-connector,
+  .pp-timeline-item[data-last] .pp-timeline-connector {
+    display: none;
+  }
+  .pp-timeline-content {
+    grid-area: content;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+  .pp-timeline-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 10px;
+  }
+  .pp-timeline-title {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 20px;
+  }
+  .pp-timeline-source {
+    display: inline-flex;
+    align-items: center;
+    padding: 0 6px;
+    border: 1px solid var(--pp-hairline);
+    border-radius: var(--pp-radius-sm);
+    color: var(--pp-ink-2);
+    font-size: 12px;
+    line-height: 18px;
+  }
+  .pp-timeline-body {
+    color: var(--pp-ink-2);
+    font-size: 14px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+  .pp-timeline-body > :first-child {
+    margin-top: 0;
+  }
+  .pp-timeline-body > :last-child {
+    margin-bottom: 0;
+  }
+  .pp-timeline-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    color: var(--pp-ink-3);
+    font-family: var(--pp-font-mono);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer components {
+  @container (max-width: 480px) {
+    .pp-timeline-item {
+      grid-template-columns: 16px minmax(0, 1fr);
+      grid-template-areas:
+        "marker time"
+        "marker content";
+      column-gap: 12px;
+    }
+    .pp-timeline-time {
+      padding-top: 0;
+      text-align: start;
+    }
+    .pp-timeline-marker {
+      margin-top: 4px;
+    }
+    .pp-timeline-connector {
+      top: 18px;
+      left: 7.5px;
+    }
+  }
+}

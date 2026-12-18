@@ -40,11 +40,17 @@ const TEXT_PAIRS: [string, string][] = [
   ["nav-muted", "nav-bg"],
   ["accent-ink", "bg"],
   ["accent-ink", "selected-bg"],
+  ["dark-fg", "dark-bg"],
+  ["dark-muted", "dark-bg"],
+  ["dark-muted", "dark-raised"],
+  ["on-dark-cta-fg", "on-dark-cta"],
+  ["on-dark-cta-fg", "on-dark-cta-hover"],
 ]
 
 const EDGE_PAIRS: [string, string][] = [
   ["control-border", "bg"],
   ["focus", "bg"],
+  ["on-dark-cta", "dark-bg"],
 ]
 
 describe.each(THEME_IDS)("%s tokens", (id) => {

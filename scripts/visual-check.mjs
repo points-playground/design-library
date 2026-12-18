@@ -321,6 +321,115 @@ try {
   await all.click()
   check("select all picks every enabled filing", (await page.locator(".pp-table-detail").innerText()).startsWith("6 owners"))
   await shot("20-selectable-table-multiple")
+  // v0.1.5 app and landing primitives: screenshots in the two product themes plus key interactions.
+  for (const [slug, theme, radios] of [
+    ["app-shell", "bistro-burgundy", []],
+    ["app-shell", "forge-ochre", ["Product:iron-sniper", "dark"]],
+    ["auth-card", "bistro-burgundy", []],
+    ["auth-card", "forge-ochre", ["code"]],
+    ["timeline", "bistro-burgundy", []],
+    ["timeline", "forge-ochre", ["alert-log"]],
+    ["share-link-bar", "bistro-burgundy", []],
+    ["hero-split", "bistro-burgundy", []],
+    ["hero-split", "forge-ochre", ["Product:iron-sniper", "dark"]],
+    ["hero-split", "bistro-burgundy", ["dark"]],
+    ["feature-grid", "forge-ochre", ["icon"]],
+    ["page-header", "bistro-burgundy", []],
+  ]) {
+    await go(`/components/${slug}?theme=${theme}`)
+    for (const step of radios) {
+      const [label, option] = step.includes(":") ? step.split(":") : [null, step]
+      if (label) {
+        await page.getByRole("form", { name: "Controls" }).getByRole("combobox", { name: label }).click()
+        await page.getByRole("option", { name: option, exact: true }).click()
+      } else await page.getByRole("radio", { name: option, exact: true }).click()
+    }
+    await page.evaluate(() => window.scrollTo(0, 0))
+    await shot(`30-${slug}-${theme}${radios.length ? `-${radios.join("-").replace(/:/g, "-")}` : ""}`)
+  }
+  await go("/components/auth-card?theme=bistro-burgundy")
+  const authCanvas = page.getByRole("region", { name: /Live canvas/ })
+  await authCanvas.getByRole("textbox", { name: "Email" }).fill("dana@ruizfoods.com")
+  await authCanvas.getByRole("button", { name: "Send sign-in code & link" }).click()
+  await authCanvas.getByRole("heading", { name: "Check your email" }).waitFor()
+  await page.keyboard.type("123")
+  await shot("31-auth-card-code-step")
+  await page.keyboard.type("456")
+  await authCanvas.getByText("That code did not match", { exact: false }).waitFor()
+  check("auth card shows a rejected code inline", await authCanvas.getByText("That code did not match", { exact: false }).isVisible())
+  await authCanvas.getByRole("textbox", { name: "Verification code" }).fill("000000")
+  await authCanvas.getByRole("heading", { name: "Signed in" }).or(authCanvas.getByText("Signed in")).first().waitFor()
+  check("auth card verifies the preview code", await authCanvas.getByText("is signed in", { exact: false }).isVisible())
+
+  await go("/components/share-link-bar?theme=forge-ochre")
+  const shareCanvas = page.getByRole("region", { name: /Live canvas/ })
+  await shareCanvas.getByRole("button", { name: "Copy link" }).click()
+  await shareCanvas.getByRole("button", { name: "Copied" }).waitFor({ timeout: 1500 }).catch(() => {})
+  check("share link bar shows Copied", await shareCanvas.getByRole("button", { name: "Copied" }).isVisible())
+  check("share link bar copies the URL", (await page.evaluate(() => navigator.clipboard.readText())).includes("/r/austin-tx"))
+  await shot("32-share-link-bar-copied")
+
+  await go("/components/app-shell?theme=bistro-burgundy")
+  const shellCanvas = page.getByRole("region", { name: /Live canvas/ })
+  await shellCanvas.getByRole("button", { name: /^Account: / }).click()
+  await page.getByRole("menuitem", { name: "Sign out" }).waitFor()
+  await shot("33-app-shell-account-menu")
+  await page.keyboard.press("Escape")
+
+  // Every component in every theme: visible text meets 4.5:1 (3:1 when large) against its painted ground.
+  const contrastFailures = []
+  let contrastScanned = 0
+  for (const slug of ["components", "patterns"].flatMap((dir) => readdirSync(join(root, "packages/ui/src", dir)))) {
+    await go(`/components/${slug}?view=compare`)
+    const misses = await page.getByRole("region", { name: /Live canvas/ }).evaluate((root) => {
+      const parse = (css) => {
+        const m = css.match(/[\d.]+/g)?.map(Number) ?? [0, 0, 0, 0]
+        return { rgb: m.slice(0, 3), a: m.length > 3 ? m[3] : 1 }
+      }
+      const lum = ([r, g, b]) => {
+        const f = (c) => ((c /= 255) <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4)
+        return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b)
+      }
+      const ratio = (x, y) => {
+        const [hi, lo] = [lum(x), lum(y)].sort((p, q) => q - p)
+        return (hi + 0.05) / (lo + 0.05)
+      }
+      const ground = (el) => {
+        const layers = []
+        for (let node = el; node; node = node.parentElement) {
+          const bg = parse(getComputedStyle(node).backgroundColor)
+          if (bg.a > 0) layers.push(bg)
+          if (bg.a >= 1) break
+        }
+        let rgb = [255, 255, 255]
+        for (const layer of layers.reverse()) rgb = rgb.map((c, i) => c * (1 - layer.a) + layer.rgb[i] * layer.a)
+        return rgb
+      }
+      const out = []
+      let scanned = 0
+      for (const el of root.querySelectorAll("*")) {
+        const text = [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())
+        if (!text || el.closest("[aria-hidden='true'], .pp-visually-hidden, [data-disabled], [disabled], [aria-disabled='true'], input, textarea")) continue
+        const style = getComputedStyle(el)
+        if (style.visibility !== "visible" || el.getClientRects().length === 0) continue
+        let faded = false
+        for (let node = el; node && node !== root; node = node.parentElement) if (Number(getComputedStyle(node).opacity) < 1) faded = true
+        if (faded) continue
+        const fg = parse(style.color)
+        const bg = ground(el)
+        const color = fg.rgb.map((c, i) => c * fg.a + bg[i] * (1 - fg.a))
+        const size = parseFloat(style.fontSize)
+        const large = size >= 24 || (size >= 18.66 && Number(style.fontWeight) >= 700)
+        const r = ratio(color, bg)
+        scanned++
+        if (r < (large ? 3 : 4.5)) out.push(`${el.closest("[data-theme]")?.getAttribute("data-theme")} "${el.textContent.trim().slice(0, 30)}" ${r.toFixed(2)}`)
+      }
+      return { out, scanned }
+    })
+    contrastScanned += misses.scanned
+    for (const miss of misses.out) contrastFailures.push(`${slug}: ${miss}`)
+  }
+  check(`text contrast across every component in all 4 themes: ${contrastScanned} text nodes, ${contrastFailures.length} misses`, contrastScanned > 1000 && contrastFailures.length === 0, contrastFailures.slice(0, 40).join("; "))
   await page.evaluate(() => localStorage.removeItem("pp-design-library-theme"))
 } catch (error) {
   problems.push(`script error: ${error.stack ?? error}`)
@@ -424,6 +533,21 @@ try {
       await shot("12-opening-radar-drawer", false)
       await page.keyboard.press("Escape")
 
+      await open("/components/app-shell?theme=forge-ochre")
+      await page.getByRole("region", { name: /Live canvas/ }).getByRole("button", { name: "Open navigation" }).click()
+      const navSheet = page.getByRole("dialog", { name: "Opening Radar" })
+      await navSheet.waitFor({ state: "visible" })
+      await page.waitForTimeout(600)
+      const navBox = await navSheet.boundingBox()
+      check("mobile app shell nav sheet opens from the left edge", !!navBox && navBox.x >= -1 && navBox.x < 4, JSON.stringify(navBox))
+      await shot("14-app-shell-nav-sheet", false)
+      await page.keyboard.press("Escape")
+      await navSheet.waitFor({ state: "hidden" })
+      for (const slug of ["auth-card", "hero-split", "timeline", "share-link-bar", "feature-grid"]) {
+        await open(`/components/${slug}?theme=bistro-burgundy`)
+        await shot(`15-${slug}`)
+      }
+
       await open("/compositions/estate-comp")
       await page.getByRole("button", { name: "Send the settlement" }).click()
       const confirm = page.getByRole("dialog", { name: /Send the settlement/ })
@@ -443,6 +567,7 @@ try {
 await new Promise((resolve) => server.close(resolve))
 
 console.log(`checks passed: ${checks.filter((c) => c.ok).length}/${checks.length}`)
+for (const c of checks) if (c.name.startsWith("text contrast")) console.log(c.name)
 console.log(`screenshots: ${shots.length} in ${outDir}`)
 if (problems.length) {
   console.log(`problems (${problems.length}):\n${problems.map((p) => `  ${p}`).join("\n")}`)
