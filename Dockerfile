@@ -10,6 +10,9 @@ COPY . .
 RUN npm run build
 
 FROM nginxinc/nginx-unprivileged:alpine AS runtime
+USER root
+RUN apk upgrade --no-cache
+USER 101
 COPY docker/nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /app/apps/studio/dist /usr/share/nginx/html
 USER 101
