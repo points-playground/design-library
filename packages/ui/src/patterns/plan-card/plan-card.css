@@ -36,6 +36,12 @@
     font-size: 14px;
     color: var(--pp-ink-2);
   }
+  .pp-plan-card-cadence {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--pp-ink-3);
+  }
   .pp-plan-card-features {
     display: flex;
     flex-direction: column;

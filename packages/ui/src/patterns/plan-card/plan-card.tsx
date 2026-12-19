@@ -33,6 +33,7 @@ export function PlanCard({
   ...props
 }: PlanCardProps) {
   const per = period ?? cadence
+  const cadenceLine = period !== undefined && cadence ? cadence : null
   return (
     <Card
       {...props}
@@ -49,6 +50,7 @@ export function PlanCard({
           <span className="pp-plan-card-amount">{price}</span>
           {per ? <span className="pp-plan-card-period">{per}</span> : null}
         </p>
+        {cadenceLine ? <p className="pp-plan-card-cadence">{cadenceLine}</p> : null}
         {description ? <CardDescription>{description}</CardDescription> : null}
       </CardHeader>
       <ul className="pp-plan-card-features">

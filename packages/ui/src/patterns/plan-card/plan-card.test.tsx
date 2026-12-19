@@ -41,3 +41,25 @@ test("PricingCard is an alias that accepts cadence and a heading level", () => {
   expect(screen.getByText("per estate")).toBeInTheDocument()
   expect(container.firstElementChild).not.toHaveAttribute("data-featured")
 })
+
+test("cadence alone sits beside the price like period", () => {
+  const { container } = render(<PlanCard name="Per sale" price="$39" cadence="per estate" features={["Sold comps"]} />)
+  expect(screen.getByText("per estate")).toHaveClass("pp-plan-card-period")
+  expect(container.querySelector(".pp-plan-card-cadence")).toBeNull()
+})
+
+test("cadence with a period renders as its own billing line", () => {
+  render(
+    <PlanCard
+      name="Founding Annual"
+      price="$79"
+      period="/yr"
+      cadence="Billed once a year, then $99/yr"
+      features={["Unlimited trips"]}
+    />,
+  )
+  expect(screen.getByText("/yr")).toHaveClass("pp-plan-card-period")
+  const line = screen.getByText("Billed once a year, then $99/yr")
+  expect(line).toHaveClass("pp-plan-card-cadence")
+  expect(line.tagName).toBe("P")
+})
