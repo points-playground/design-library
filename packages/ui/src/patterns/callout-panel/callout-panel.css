@@ -69,7 +69,8 @@
   }
   .pp-callout-panel[data-tone="deep"] {
     background-color: var(--pp-accent-deep);
-    color: #ffffff;
+    /* accent-fg is the tested text pair for accent-deep: white on burgundy, teal and claret, charcoal on ochre. */
+    color: var(--pp-accent-fg);
     border-radius: var(--pp-radius);
     padding: 28px;
   }
@@ -78,7 +79,7 @@
     font-weight: 500;
   }
   .pp-callout-panel[data-tone="deep"] .pp-callout-panel-description {
-    color: rgb(255 255 255 / 0.86);
+    color: color-mix(in srgb, var(--pp-accent-fg) 86%, transparent);
   }
   .pp-callout-meter {
     display: flex;
